@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createAutoPlayback} from '../apps/studio-web/intro/auto-playback.js';
+import {sceneScrollDistance} from '../apps/studio-web/intro/intro-controls.js';
 
 function reader() {
   const previous={document:globalThis.document,raf:globalThis.requestAnimationFrame,cancel:globalThis.cancelAnimationFrame};
@@ -55,5 +56,27 @@ test('hidden, paused and reduced-motion scenes release scheduling in both direct
     document.hidden=false;r.playback.update({reduced:true});assert.equal(r.value,1);
     r.scroll(.1,0);r.step(300);assert.equal(r.value,1);assert.equal(r.pending.size,0);
     r.playback.update({reduced:false});r.step(300);assert.equal(r.value,1);assert.equal(r.pending.size,0);
+  }finally{r.close();}
+});
+
+test('space scene approach slows large wheel steps before they skip the scene',()=>{
+  const approach={top:950,bottom:1750,progress:0,holding:false};
+  assert.equal(sceneScrollDistance(100,800,[approach]),100);
+  assert.equal(sceneScrollDistance(1600,800,[approach]),854);
+  assert.equal(sceneScrollDistance(-1600,800,[approach]),-1600);
+  assert.equal(sceneScrollDistance(1600,800,[{...approach,top:-900,bottom:100}]),1600);
+  const visible={...approach,top:100,bottom:850};
+  assert(sceneScrollDistance(100,800,[visible])<sceneScrollDistance(100,800,[{...visible,progress:.9}]));
+  assert.equal(sceneScrollDistance(100,800,[{...visible,holding:true}]),25);
+});
+
+test('playback holds the result briefly and removes the hold on replay',()=>{
+  const r=reader();try{
+    r.scroll(.1,0);r.step(1400);
+    assert.equal(r.value,1);
+    assert(Number(r.element.dataset.playbackHoldUntil)>0);
+    r.playback.restart('photo');
+    assert.equal(r.element.dataset.playbackHoldUntil,undefined);
+    assert.equal(r.value,0);
   }finally{r.close();}
 });

@@ -234,9 +234,12 @@ h1 span,h2 span {
 .chapter-rail {
   position:fixed;
   z-index:40;
-  top:calc(var(--chrome) + 10px);
-  right:var(--gutter);
-  width:216px;
+  top:var(--rail-top,calc(var(--chrome) + 10px));
+  left:var(--rail-left,auto);
+  width:min(216px,calc(100vw - 24px));
+  max-height:var(--rail-height,70svh);
+  overflow-y:auto;
+  overscroll-behavior:contain;
   border-radius:20px;
   padding:8px;
   background:#fbfbfcf5;
@@ -967,6 +970,7 @@ h1 span,h2 span {
 }
 .start-actions {
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:center;
   gap:28px;
@@ -2382,6 +2386,11 @@ html[data-chapter="start"]:not([data-paused="true"]) .start-glow { animation-pla
   .screen-phases li { padding-inline:4px; }
 }
 @media(max-width:760px) {
+  .chrome .chrome-cta:not(.browser-cta) { display:none; }
+  .chrome-actions { gap:clamp(2px,1.5vw,10px); }
+  .chrome .browser-cta { padding-inline:8px; }
+  #chapter-menu { min-width:0; white-space:nowrap; }
+  .start-actions { gap:12px; }
   .story-layout { grid-template-columns:1fr; gap:16px; }
   .story-copy { position:relative; top:auto; }
   .story-copy-content { min-height:0; }
@@ -3267,10 +3276,11 @@ html[data-immersive] .chapter-rail a:is(:hover,:focus-visible,[aria-current]) {
   max-height:820px;
 }
 #space-stage .space-spin {
-  cursor:ew-resize;
   touch-action:pan-y;
   background:radial-gradient(ellipse at 50% 43%,#444747,#242829 61%,#171c1e);
 }
+#space-stage .space-spin[data-orbit-position] { cursor:grab; }
+#space-stage .space-spin[data-dragging] { cursor:grabbing; }
 #space-stage .space-spin .spin-orbit {
   position:absolute;
   inset:3% 0;

@@ -13,4 +13,4 @@
 python scripts/build_intro.py build/intro
 ```
 
-`build/intro` 包含产品介绍、在线修图和修图离线版。更新站点时，在 GitHub Actions 手动运行 `Publish Intro`。
+`build/intro` 包含产品介绍、浏览器工作台和单文件离线版。更新站点时，在 GitHub Actions 手动运行 `Publish Intro`。

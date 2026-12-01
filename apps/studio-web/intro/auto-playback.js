@@ -41,6 +41,9 @@ export function createAutoPlayback({ listen }) {
           const targetRate = 1 + (scene.maxRate - 1) * ease * (1 - scene.value);
           scene.rate += (targetRate - scene.rate) * (1 - Math.exp(-delta / 180));
           scene.value = clamp(scene.value + delta / scene.duration * scene.rate);
+          if (scene.value >= 1 && scene.hold && scene.element) {
+            scene.element.dataset.playbackHoldUntil = String(now + scene.hold);
+          }
         }
       }
       publish(scene);
@@ -57,8 +60,8 @@ export function createAutoPlayback({ listen }) {
   listen(document, 'visibilitychange', notify);
   listen(document.getElementById('intro-scroll'), 'load', notify, { capture: true });
   return {
-    register(id, { duration = 5000, maxRate = 3.2, ready: isReady, render, element }) {
-      const scene = { duration: Math.max(1, duration), defaultDuration: duration, maxRate, ready: isReady, render, element,
+    register(id, { duration = 5000, maxRate = 3.2, hold = 450, ready: isReady, render, element }) {
+      const scene = { duration: Math.max(1, duration), defaultDuration: duration, maxRate, hold, ready: isReady, render, element,
         value: reduced ? 1 : 0, rate: 1, drawn: -1, wasPlaying: false, started: false,
         visible: false, distance: 0, position: null, review: false, target: 0, anchor: null };
       scenes.set(id, scene); publish(scene, true);
@@ -105,7 +108,16 @@ export function createAutoPlayback({ listen }) {
       scene.rate = 1;
       scene.review = false;
       scene.anchor = null;
+      if (scene.element) delete scene.element.dataset.playbackHoldUntil;
       publish(scene, true);
+      schedule();
+    },
+    finish(id) {
+      const scene = scenes.get(id);
+      if (!scene || destroyed) return;
+      scene.value = scene.target = 1;
+      scene.review = false;
+      publish(scene);
       schedule();
     },
     notify,

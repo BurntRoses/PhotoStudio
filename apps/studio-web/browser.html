@@ -4,74 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>PhotoStudio · 浏览器修图</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #111317; color: #f6f6f7; font: 15px/1.5 system-ui, sans-serif; }
-    header, main { max-width: 1440px; margin: auto; }
-    header { padding: 16px clamp(14px, 3vw, 36px); border-bottom: 1px solid #30343b; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-    h1 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0 auto 0 0; }
-    h1 small, .offline { color: #aeb6c1; font-size: 13px; font-weight: 500; }
-    input, button, select, .open { font: inherit; }
-    button, select, .open { min-height: 40px; padding: 7px 14px; border: 1px solid #444951; border-radius: 7px; background: #24282e; color: inherit; cursor: pointer; }
-    button:disabled, select:disabled { opacity: .45; cursor: default; }
-    #save { background: #d9eeff; border-color: transparent; color: #102432; font-weight: 650; }
-    .open { position: relative; display: grid; place-items: center; }
-    .open input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-    input[type=range] { width: 100%; accent-color: #a8d9ff; margin: 4px 0 0; height: 32px; cursor: pointer; }
-    :focus-visible, .open:focus-within { outline: 2px solid #aedaff; outline-offset: 3px; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 270px); gap: clamp(14px, 2vw, 28px); padding: clamp(14px, 3vw, 36px); }
-    .viewer { min-width: 0; }
-    #stage { display: grid; place-items: center; min-height: clamp(240px, 63vh, 760px); padding: 8px; background: #090b0d; border: 1px solid #30343b; border-radius: 12px; text-align: center; }
-    #stage[data-drop] { border-color: #a8d9ff; }
-    #empty { max-width: 26em; color: #aeb6c1; padding: 12px; }
-    #empty strong { display: block; color: #fff; font-size: 20px; }
-    #picture { position: relative; max-width: 100%; --split: 50%; background: repeating-conic-gradient(#282c31 0% 25%, #1b1e22 0% 50%) 0 0 / 18px 18px; }
-    [hidden] { display: none !important; }
-    canvas { display: block; width: 100%; height: auto; }
-    #edited { clip-path: inset(0 0 0 var(--split)); }
-    #original { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-    #divider { position: absolute; inset: 0 auto 0 var(--split); border-left: 2px solid white; filter: drop-shadow(0 0 2px #000); pointer-events: none; }
-    #picture[data-edge] #divider { display: none; }
-    .compare, .action-row { display: flex; align-items: center; gap: 12px; }
-    .compare { padding: 6px 0; color: #cbd0d6; }
-    .compare span { white-space: nowrap; }
-    aside { min-width: 0; padding: 15px; background: #191c21; border: 1px solid #30343b; border-radius: 12px; align-self: start; }
-    aside h2 { margin: 0; font-size: 16px; }
-    .action-row { justify-content: space-between; margin-bottom: 12px; }
-    fieldset { padding: 0; margin: 0 0 14px; border: 0; min-width: 0; }
-    fieldset label { display: flex; justify-content: space-between; align-items: center; }
-    output, #dimensions { color: #aeb6c1; font-variant-numeric: tabular-nums; }
-    .status { min-height: 1.5em; margin: 8px 0 0; overflow-wrap: anywhere; color: #cbd0d6; }
-    .status[data-error] { color: #ffb7a8; }
-    .export select, .export button { flex: 1; }
-    .notice { color: #aeb6c1; margin: 0; font-size: 13px; }
-    @media (max-width: 740px) { main { grid-template-columns: minmax(0, 1fr); } #stage { min-height: 220px; } }
-  </style>
+  <title>PhotoStudio · 浏览器工作台</title>
+  <link rel="stylesheet" href="./src/tokens.css">
+  <link rel="stylesheet" href="./browser-workbench.css">
 </head>
 <body>
-  <header>
-    <h1><svg width="25" height="25" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g stroke="#80B2FF" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path opacity=".42" d="M12 30v16a6 6 0 0 0 6 6h16"/><path opacity=".7" d="M21 21v16a6 6 0 0 0 6 6h16"/><path d="M30 12h16a6 6 0 0 1 6 6v16H36a6 6 0 0 1-6-6V12Zm8 14 5-5"/></g></svg>PhotoStudio <small>浏览器修图</small></h1>
-    <label class="open">打开照片<input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="打开照片"></label>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="adjust-icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M9 15v6"/></symbol>
+    <symbol id="stack-icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="trails-icon" viewBox="0 0 24 24"><path d="M3 18A15 15 0 0 1 18 3M7 20A13 13 0 0 1 20 7M12 21a9 9 0 0 1 9-9M4 3v4M2 5h4"/></symbol>
+    <symbol id="import-icon" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="export-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="photo-icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M15 8h1"/></symbol>
+  </svg>
+  <header class="topbar">
+    <h1><img src="./assets/brand-mark.svg" width="25" height="25" alt="">PhotoStudio <span>浏览器工作台</span></h1>
+    <div class="top-actions">
+      <button id="import" type="button"><svg><use href="#import-icon"/></svg>导入</button>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <select id="format" aria-label="导出格式" disabled><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select>
+      <button id="save" class="primary" type="button" disabled><svg><use href="#export-icon"/></svg>导出</button>
+    </div>
   </header>
-  <main>
+  <main class="workspace">
+    <aside class="tools" aria-label="处理工具">
+      <h2>处理工具</h2>
+      <div class="tool-list">
+        <button data-tool="develop" aria-pressed="true"><svg><use href="#adjust-icon"/></svg>照片调整</button>
+        <button data-tool="average" aria-pressed="false"><svg><use href="#stack-icon"/></svg>平均堆栈</button>
+        <button data-tool="max" aria-pressed="false"><svg><use href="#trails-icon"/></svg>星轨合成</button>
+      </div>
+      <div class="desktop-tools">
+        <h2>桌面版工具</h2>
+        <p>曝光融合、焦点堆栈、全景与三维</p>
+        <a href="https://github.com/BurntRoses/PhotoStudio/blob/main/docs/operations/DESKTOP.md">打开桌面版指南 ↗</a>
+      </div>
+    </aside>
     <section class="viewer" aria-label="照片预览">
-      <div id="stage">
-        <div id="empty"><strong>打开或拖入一张照片</strong>JPEG、PNG 或 WebP，在此设备上处理。</div>
-        <div id="picture" hidden>
-          <canvas id="edited" aria-label="调整后的照片"></canvas>
-          <canvas id="original" aria-label="原片对比"></canvas>
-          <div id="divider" aria-hidden="true"></div>
+      <div class="viewer-toolbar">
+        <ol class="workflow" aria-label="处理步骤">
+          <li data-phase="import" aria-current="step">素材</li>
+          <li data-phase="process">处理</li>
+          <li data-phase="export">导出</li>
+        </ol>
+        <div class="comparison" role="group" aria-label="画布视图">
+          <button data-view="original" type="button" aria-pressed="false" disabled>原图</button>
+          <button data-view="compare" type="button" aria-pressed="true" disabled>对比</button>
+          <button data-view="result" type="button" aria-pressed="false" disabled>结果</button>
         </div>
       </div>
-      <div class="compare" id="compare" hidden>
-        <span>原片</span><input type="range" id="split" min="0" max="100" value="50" aria-label="原片在画面中的比例"><span>调整后</span>
+      <div id="stage">
+        <div id="empty"><svg><use href="#photo-icon"/></svg><strong>导入照片开始处理</strong><p>拖入或选择 JPEG、PNG、WebP 照片</p><button id="empty-import" type="button">选择照片</button></div>
+        <div id="picture" data-view="compare" hidden>
+          <canvas id="original" aria-label="原片"></canvas>
+          <canvas id="edited" aria-label="处理结果"></canvas>
+          <span id="divider" aria-hidden="true"></span>
+        </div>
       </div>
-      <p class="status" id="dimensions"></p>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="canvas-footer">
+        <p id="dimensions"></p>
+        <div id="compare" hidden><label for="split">对比分界</label><input type="range" id="split" min="0" max="100" value="50"></div>
+      </div>
     </section>
-    <aside aria-labelledby="develop-title">
-      <div class="action-row"><h2 id="develop-title">调整</h2><button id="reset" type="button" disabled>重置</button></div>
+    <aside class="inspector" aria-labelledby="tool-title">
+      <div class="panel-heading"><h2 id="tool-title">照片调整</h2><button id="reset" type="button" disabled>重置</button></div>
       <fieldset id="controls" disabled>
         <label for="exposure">曝光 <output for="exposure">0.00 EV</output></label><input type="range" id="exposure" min="-2" max="2" step="0.05" value="0">
         <label for="highlights">高光 <output for="highlights">0</output></label><input type="range" id="highlights" min="-100" max="100" value="0">
@@ -79,188 +75,21 @@
         <label for="contrast">对比度 <output for="contrast">0</output></label><input type="range" id="contrast" min="-100" max="100" value="0">
         <label for="saturation">饱和度 <output for="saturation">0</output></label><input type="range" id="saturation" min="-100" max="100" value="0">
       </fieldset>
-      <div class="action-row export">
-        <select id="format" aria-label="导出格式" disabled><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select>
-        <button id="save" type="button" disabled>导出照片</button>
+      <div id="merge" hidden>
+        <p id="merge-rule"></p>
+        <div class="merge-actions">
+          <button id="process" class="primary" type="button">生成预览</button>
+          <button id="confirm" type="button" hidden>确认结果</button>
+        </div>
       </div>
-      <p class="notice">按原尺寸导出，不覆盖原图。导出文件不保留相机信息。</p>
+      <p class="notice">照片只在本机处理。</p>
     </aside>
+    <section class="assets" aria-label="照片序列">
+      <div class="asset-toolbar"><h2>照片序列 <span id="asset-count">0</span></h2><button id="remove" type="button" disabled>移出当前照片</button></div>
+      <div id="filmstrip" aria-label="已导入照片"></div>
+    </section>
   </main>
-  <script>
-    'use strict';
-    const byId = id => document.getElementById(id);
-    const fileInput = byId('file'), stage = byId('stage'), picture = byId('picture');
-    const original = byId('original'), edited = byId('edited'), split = byId('split');
-    const controls = byId('controls'), save = byId('save'), format = byId('format');
-    const sliders = [...controls.querySelectorAll('input')];
-    const originalContext = original.getContext('2d', { willReadFrequently: true });
-    const editedContext = edited.getContext('2d');
-    const readLinear = Float32Array.from({ length: 256 }, (_, channel) => {
-      const value = channel / 255;
-      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-    });
-    const linearScale = 8192;
-    const encode = Uint8ClampedArray.from({ length: linearScale + 1 }, (_, index) => {
-      const value = index / linearScale;
-      return 255 * (value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055);
-    });
-    const clamp = value => Math.max(0, Math.min(1, value));
-    const byte = value => encode[Math.round(clamp(value) * linearScale)];
-    const values = () => sliders.map(input => Number(input.value));
-    let photo, preview, previewFrame = 0, loadSequence = 0, busy = false, loading = false;
-
-    function adjust(pixels, settings) {
-      if (!settings.some(Boolean)) return;
-      const [exposure, highlights, shadows, contrast, saturation] = settings;
-      const gain = 2 ** exposure, slope = 2 ** (contrast / 100), chroma = 1 + saturation / 100;
-      for (let offset = 0; offset < pixels.length; offset += 4) {
-        const red = readLinear[pixels[offset]] * gain;
-        const green = readLinear[pixels[offset + 1]] * gain;
-        const blue = readLinear[pixels[offset + 2]] * gain;
-        const luminance = red * .2126 + green * .7152 + blue * .0722;
-        const level = clamp(luminance);
-        const tone = (level - .18) * (slope - 1) +
-          .45 * (shadows / 100 * (1 - level) ** 3 + highlights / 100 * level ** 3);
-        pixels[offset] = byte(luminance + (red - luminance) * chroma + tone);
-        pixels[offset + 1] = byte(luminance + (green - luminance) * chroma + tone);
-        pixels[offset + 2] = byte(luminance + (blue - luminance) * chroma + tone);
-      }
-    }
-
-    function notice(text, error = false) {
-      const status = byId('status');
-      status.textContent = text;
-      status.toggleAttribute('data-error', error);
-    }
-
-    function updateControls() {
-      controls.disabled = format.disabled = save.disabled = byId('reset').disabled = !photo || loading || busy;
-      fileInput.disabled = busy;
-    }
-
-    function compare() {
-      picture.style.setProperty('--split', `${split.value}%`);
-      picture.toggleAttribute('data-edge', split.value === '0' || split.value === '100');
-    }
-
-    function render() {
-      cancelAnimationFrame(previewFrame);
-      if (!preview) return;
-      const settings = values();
-      sliders.forEach((input, index) => {
-        document.querySelector(`output[for="${input.id}"]`).value = index === 0 ? `${settings[index].toFixed(2)} EV` : settings[index];
-      });
-      previewFrame = requestAnimationFrame(() => {
-        const frame = new ImageData(new Uint8ClampedArray(preview.data), preview.width, preview.height);
-        adjust(frame.data, settings);
-        editedContext.putImageData(frame, 0, 0);
-      });
-    }
-
-    async function openPhoto(file) {
-      if (!file || busy) return;
-      const sequence = ++loadSequence;
-      notice('');
-      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) &&
-          (file.type || !/\.(jpe?g|png|webp)$/i.test(file.name))) {
-        loading = false;
-        updateControls();
-        notice('请选择 JPEG、PNG 或 WebP 照片。', true);
-        return;
-      }
-      loading = true;
-      updateControls();
-      const url = URL.createObjectURL(file);
-      try {
-        const image = new Image();
-        image.src = url;
-        await image.decode();
-        if (sequence !== loadSequence) return;
-        const width = image.naturalWidth, height = image.naturalHeight;
-        if (!width || !height || width * height > 24000000 || Math.max(width, height) > 8192) {
-          throw new Error('请选择不超过 2400 万像素、单边不超过 8192 像素的照片。');
-        }
-        const ratio = Math.min(1, 1400 / Math.max(width, height));
-        original.width = edited.width = Math.max(1, Math.round(width * ratio));
-        original.height = edited.height = Math.max(1, Math.round(height * ratio));
-        originalContext.drawImage(image, 0, 0, original.width, original.height);
-        preview = originalContext.getImageData(0, 0, original.width, original.height);
-        photo = { image, width, height, name: file.name.replace(/\.[^.]+$/, '') || 'PhotoStudio' };
-        picture.style.width = `${Math.min(1400, 700 * width / height)}px`;
-        byId('dimensions').textContent = `${file.name} · ${width} × ${height}`;
-        byId('empty').hidden = true;
-        picture.hidden = byId('compare').hidden = false;
-        sliders.forEach(input => { input.value = 0; });
-        format.value = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-        split.value = 50;
-        compare();
-        render();
-      } catch (error) {
-        if (sequence === loadSequence) notice(error.name === 'Error' ? error.message : '无法读取这张照片。', true);
-      } finally {
-        URL.revokeObjectURL(url);
-        if (sequence === loadSequence) {
-          loading = false;
-          updateControls();
-        }
-      }
-    }
-
-    async function exportPhoto() {
-      if (!photo || busy || loading) return;
-      busy = true;
-      updateControls();
-      notice('正在导出原尺寸照片…');
-      const canvas = document.createElement('canvas');
-      try {
-        const { image, width, height, name } = photo;
-        const settings = values(), mime = format.value;
-        canvas.width = width;
-        canvas.height = height;
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        if (!context) throw new Error('Canvas unavailable');
-        context.drawImage(image, 0, 0, width, height);
-        if (settings.some(Boolean)) {
-          for (let top = 0; top < height; top += 128) {
-            const frame = context.getImageData(0, top, width, Math.min(128, height - top));
-            adjust(frame.data, settings);
-            context.putImageData(frame, 0, top);
-            await new Promise(resolve => setTimeout(resolve, 0));
-          }
-        }
-        if (mime === 'image/jpeg') {
-          context.globalCompositeOperation = 'destination-over';
-          context.fillStyle = '#fff';
-          context.fillRect(0, 0, width, height);
-        }
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, .94));
-        if (!blob || blob.type !== mime) throw new Error('Export unavailable');
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `${name}-PhotoStudio.${mime === 'image/png' ? 'png' : 'jpg'}`;
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60_000);
-        notice(`已导出 ${width} × ${height} 照片。`);
-      } catch {
-        notice('导出失败。请尝试较小的照片或切换导出格式。', true);
-      } finally {
-        canvas.width = canvas.height = 1;
-        busy = false;
-        updateControls();
-      }
-    }
-
-    fileInput.addEventListener('change', () => { openPhoto(fileInput.files[0]); fileInput.value = ''; });
-    stage.addEventListener('dragover', event => { event.preventDefault(); stage.setAttribute('data-drop', ''); });
-    stage.addEventListener('dragleave', event => { if (!stage.contains(event.relatedTarget)) stage.removeAttribute('data-drop'); });
-    stage.addEventListener('drop', event => { event.preventDefault(); stage.removeAttribute('data-drop'); openPhoto(event.dataTransfer.files[0]); });
-    controls.addEventListener('input', render);
-    split.addEventListener('input', compare);
-    save.addEventListener('click', exportPhoto);
-    byId('reset').addEventListener('click', () => { sliders.forEach(input => { input.value = 0; }); render(); });
-  </script>
+  <footer id="status" role="status" aria-live="polite"></footer>
+  <script src="./browser-workbench.js"></script>
 </body>
 </html>

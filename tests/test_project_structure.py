@@ -43,4 +43,10 @@ def test_pages_build_keeps_only_the_editor_download(tmp_path):
     }
     assert 'href="./photo.html"' in (tmp_path / 'index.html').read_text(encoding='utf-8')
     assert 'href="./PhotoStudio-Browser.html" download' in (tmp_path / 'photo.html').read_text(encoding='utf-8')
-    assert (tmp_path / 'PhotoStudio-Browser.html').read_bytes() == (ROOT / 'apps/studio-web/browser.html').read_bytes()
+    offline = (tmp_path / 'PhotoStudio-Browser.html').read_text(encoding='utf-8')
+    assert '<script src=' not in offline
+    assert '<link rel="stylesheet"' not in offline
+    assert 'src="data:image/svg+xml;base64,' in offline
+    assert 'async function generatePreview()' in offline
+    assert (tmp_path / 'browser-workbench.js').is_file()
+    assert (tmp_path / 'intro-controls.js').is_file()
