@@ -35,3 +35,11 @@ export function setupChapterMenu(button, nav, listen) {
   listen(window, 'pagehide', () => close());
   return { close, place };
 }
+
+export function setupMediaCredits(button, dialog) {
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => button.focus({ preventScroll: true }));
+}

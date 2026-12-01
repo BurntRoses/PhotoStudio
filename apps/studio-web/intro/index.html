@@ -169,26 +169,34 @@
     </section>
 
     <section class="chapter start" id="start" data-chapter="start" data-label="开始使用" data-tone="light" aria-labelledby="start-title"><div class="start-glow" aria-hidden="true"></div><div class="camera-capture-glow" aria-hidden="true"></div><div class="material-camera material-camera-closing" data-camera-ornament><img data-embedded-src="assets/product/camera-elevation-side.png" alt="" width="1600" height="1152" loading="lazy"><button class="camera-trigger" type="button" aria-label="按下相机快门"></button></div><div class="start-layout wrap" data-reveal><img class="start-mark" data-embedded-src="assets/brand-mark.svg" alt="" width="72" height="72"><h2 id="start-title" data-reveal-beat>下一组，<br><span>你的照片。</span></h2><p>开源、免费，本机处理。</p><div class="start-actions" data-reveal-beat><a class="action" data-open-studio href="https://github.com/BurntRoses/PhotoStudio#下载与运行">下载 PhotoStudio<svg><use href="#arrow"/></svg></a><a class="text-action" href="https://github.com/BurntRoses/PhotoStudio">GitHub<svg><use href="#arrow"/></svg></a></div></div></section>
-    <footer class="media-credits" aria-label="摄影署名">
-      <a href="https://www.eso.org/public/videos/uhd_yb_paranal_01/">银河：ESO/B. Tafreshi</a>
-      <details><summary>素材署名与许可</summary>
-        <p><a href="https://zenodo.org/records/7425676">星轨：Fabrizio Melandri / IAU OAE</a> · 累积合成 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Cloud_timelapse_in_New_Mexico.webm">时间切片：John Fowler</a> · 选帧 · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
-        <p><a href="https://www.pexels.com/video/skateboarding-trick-at-outdoor-skatepark-ramp-37225874/">运动轨迹：Reinis Brūzītis</a> · 配准与主体合成 · <a href="https://www.pexels.com/license/">Pexels License</a></p>
-        <p>银河使用相邻帧配准、平均和影调调整 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://huggingface.co/datasets/khangly/z30-moon-burst">月面：Khang Ly</a> · 月盘对齐与堆栈 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Abstract_Sandstone_Curves.jpg">峡谷：Eric Kilby</a> · 影调调整 · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg">优胜美地：David Iliff</a> · 工作台截图取景 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">衍生图 CC BY-SA 4.0</a></p>
-        <p><a href="https://data.mendeley.com/datasets/89bhydjkzv/1">全景：Maria Aguiar、Tiago Alves、Leonardo Honorio、Ivo Junior、Vinicius Vidal</a> · 投影与拼接 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Rotierende_Joy-Con_2_mit_Grip_20250606_C1413FIX.webm">360° 序列：PantheraLeo1359531</a> · 角度取样与循环 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://data.public.lu/en/datasets/3d-reconstruction-of-a-fossil-vre-gca04-via-photogrammetry/">化石：MNHNL / VRE GCa04</a> · 网格重建及补面 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Hindesite_-_Lily_-_Focus_Stacking_(by).ogv">焦点融合：hindesite</a> · 取帧及合成 · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
-        <p><a href="https://github.com/cmcguinness/focusstack/tree/4159421da9503b6a75de1cc4003e6b9ebd3e5ee8/Input">戒指：Charles McGuinness</a> · 缩放、配准与堆栈 · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night,_Shinjuku,_Tokyo,_Japan.jpg">细节比较：Basile Morin</a> · 模糊及补偿 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
-        <p><a href="https://zenodo.org/records/7861544">曝光融合：Zolliker Peter、Sprow Iris</a> · RAW 解码及融合 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-      </details>
+    <footer class="media-credits">
+      <button type="button" id="open-media-credits" aria-haspopup="dialog" aria-controls="media-credits-dialog">素材署名与许可</button>
     </footer>
   </main>
+  <dialog class="media-credits-dialog" id="media-credits-dialog" aria-labelledby="media-credits-title">
+    <div class="media-credits-panel">
+      <header class="media-credits-header">
+        <h2 id="media-credits-title">素材署名与许可</h2>
+        <form method="dialog"><button type="submit" aria-label="关闭素材署名与许可" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+      </header>
+      <ul class="media-credits-list">
+        <li><div><a href="https://zenodo.org/records/7425676">星轨：Fabrizio Melandri / IAU OAE</a><span>累积合成</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Cloud_timelapse_in_New_Mexico.webm">时间切片：John Fowler</a><span>选帧</span></div><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li><div><a href="https://www.pexels.com/video/skateboarding-trick-at-outdoor-skatepark-ramp-37225874/">运动轨迹：Reinis Brūzītis</a><span>配准与主体合成</span></div><a href="https://www.pexels.com/license/">Pexels License</a></li>
+        <li><div><a href="https://www.eso.org/public/videos/uhd_yb_paranal_01/">银河：ESO/B. Tafreshi</a><span>相邻帧配准、平均和影调调整</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://huggingface.co/datasets/khangly/z30-moon-burst">月面：Khang Ly</a><span>月盘对齐与堆栈</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Abstract_Sandstone_Curves.jpg">峡谷：Eric Kilby</a><span>影调调整</span></div><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg">优胜美地：David Iliff</a><span>工作台截图取景</span></div><a href="https://creativecommons.org/licenses/by-sa/4.0/">衍生图 CC BY-SA 4.0</a></li>
+        <li><div><a href="https://data.mendeley.com/datasets/89bhydjkzv/1">全景：Maria Aguiar、Tiago Alves、Leonardo Honorio、Ivo Junior、Vinicius Vidal</a><span>投影与拼接</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Rotierende_Joy-Con_2_mit_Grip_20250606_C1413FIX.webm">360° 序列：PantheraLeo1359531</a><span>角度取样与循环</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://data.public.lu/en/datasets/3d-reconstruction-of-a-fossil-vre-gca04-via-photogrammetry/">化石：MNHNL / VRE GCa04</a><span>网格重建及补面</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Hindesite_-_Lily_-_Focus_Stacking_(by).ogv">焦点融合：hindesite</a><span>取帧及合成</span></div><a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+        <li><div><a href="https://github.com/cmcguinness/focusstack/tree/4159421da9503b6a75de1cc4003e6b9ebd3e5ee8/Input">戒指：Charles McGuinness</a><span>缩放、配准与堆栈</span></div><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></li>
+        <li><div><a href="https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night,_Shinjuku,_Tokyo,_Japan.jpg">细节比较：Basile Morin</a><span>模糊及补偿</span></div><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li><div><a href="https://zenodo.org/records/7861544">曝光融合：Zolliker Peter、Sprow Iris</a><span>RAW 解码及融合</span></div><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      </ul>
+    </div>
+  </dialog>
 <!--
 PhotoStudio MIT
 MIT License
