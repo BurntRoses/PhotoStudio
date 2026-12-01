@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createAutoPlayback} from '../apps/studio-web/intro/auto-playback.js';
-import {sceneScrollDistance} from '../apps/studio-web/intro/intro-controls.js';
+import {filmProgress, spaceProgress, turntableFrame} from '../apps/studio-web/intro/scroll-scenes.js';
 
 function reader() {
   const previous={document:globalThis.document,raf:globalThis.requestAnimationFrame,cancel:globalThis.cancelAnimationFrame};
@@ -59,24 +59,31 @@ test('hidden, paused and reduced-motion scenes release scheduling in both direct
   }finally{r.close();}
 });
 
-test('space scene approach slows large wheel steps before they skip the scene',()=>{
-  const approach={top:950,bottom:1750,progress:0,holding:false};
-  assert.equal(sceneScrollDistance(100,800,[approach]),100);
-  assert.equal(sceneScrollDistance(1600,800,[approach]),854);
-  assert.equal(sceneScrollDistance(-1600,800,[approach]),-1600);
-  assert.equal(sceneScrollDistance(1600,800,[{...approach,top:-900,bottom:100}]),1600);
-  const visible={...approach,top:100,bottom:850};
-  assert(sceneScrollDistance(100,800,[visible])<sceneScrollDistance(100,800,[{...visible,progress:.9}]));
-  assert.equal(sceneScrollDistance(100,800,[{...visible,holding:true}]),25);
+test('film develops on approach and completes before leaving the center',()=>{
+  assert.equal(filmProgress(-1,0),0);
+  assert(filmProgress(-.2,0)>0);
+  assert(filmProgress(0,0)>.5);
+  assert.equal(filmProgress(.29,0),1);
+  assert(filmProgress(.27,0)<1&&filmProgress(.27,1)>0);
+  assert(filmProgress(.60,1)>0);
+  assert.equal(filmProgress(.6,0),1);
+  assert(filmProgress(1.15,1)>filmProgress(.9,1));
 });
 
-test('playback holds the result briefly and removes the hold on replay',()=>{
-  const r=reader();try{
-    r.scroll(.1,0);r.step(1400);
-    assert.equal(r.value,1);
-    assert(Number(r.element.dataset.playbackHoldUntil)>0);
-    r.playback.restart('photo');
-    assert.equal(r.element.dataset.playbackHoldUntil,undefined);
-    assert.equal(r.value,0);
-  }finally{r.close();}
+test('space effect reaches result before its centered stage unpins at either height',()=>{
+  for(const viewport of [420,836]){
+    const travel=viewport*.8;
+    assert.equal(spaceProgress(-viewport*.25,viewport,travel),0);
+    assert(spaceProgress(0,viewport,travel)>0);
+    assert(spaceProgress(travel*.5,viewport,travel)>.5);
+    assert.equal(spaceProgress(travel-viewport*.12,viewport,travel),1);
+  }
+});
+
+test('turntable frame selection wraps in either direction without blending',()=>{
+  assert.equal(turntableFrame(0,120),0);
+  assert.equal(turntableFrame(1,120),0);
+  assert.equal(turntableFrame(.999,120),119);
+  assert.equal(turntableFrame(-.001,120),119);
+  assert.equal(turntableFrame(1.5,120),60);
 });

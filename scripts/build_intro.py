@@ -25,7 +25,7 @@ def build(output):
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-    for filename in ('intro.css', 'intro.js', 'auto-playback.js', 'intro-controls.js', 'turntable-motion.js'):
+    for filename in ('intro.css', 'intro.js', 'auto-playback.js', 'intro-controls.js', 'scroll-scenes.js'):
         shutil.copy2(INTRO / filename, output / filename)
     shutil.copytree(INTRO / 'LICENSES', output / 'LICENSES', dirs_exist_ok=True)
     shutil.copy2(INTRO.parent / 'assets' / 'app-icon.svg', output / 'app-icon.svg')

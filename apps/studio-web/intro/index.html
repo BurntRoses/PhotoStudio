@@ -149,11 +149,11 @@
     <section class="chapter space" id="space" data-chapter="space" data-label="空间影像" data-tone="dark" aria-labelledby="space-title">
       <div class="section-heading wrap" data-reveal><h2 id="space-title" data-reveal-beat>空间影像</h2></div>
       <div class="space-layout space-gallery wrap" id="space-stage">
-        <figure class="space-scene space-scene-panorama" data-space-card="panorama"><div class="spatial-media space-panorama" data-space-panel="panorama">
+        <div class="space-scene space-scene-panorama" data-space-card="panorama"><figure class="space-shot"><div class="spatial-media space-panorama" data-space-panel="panorama">
           <div class="pano-map" aria-hidden="true"></div><img class="pano-finish" id="panorama-photo" data-embedded-src="assets/immersive/panorama/final.webp" alt="五张照片球面投影并融合后的全景" loading="lazy">
-        </div><figcaption><h3><svg class="icon" aria-hidden="true"><use href="#tool-panorama"/></svg>全景拼接</h3></figcaption></figure>
-        <figure class="space-scene space-scene-spin" data-space-card="spin"><div class="spatial-media space-spin" data-space-panel="spin"><canvas class="spin-orbit" aria-hidden="true"></canvas><div class="spin-preview" aria-hidden="true"></div><div class="spin-contact" aria-hidden="true"></div></div><figcaption><h3><svg class="icon" aria-hidden="true"><use href="#tool-spin360"/></svg>360° 序列</h3></figcaption></figure>
-        <figure class="space-scene space-scene-cloud" data-space-card="cloud" id="reconstruction">
+        </div><figcaption><h3>全景拼接</h3></figcaption></figure></div>
+        <div class="space-scene space-scene-spin" data-space-card="spin"><figure class="space-shot"><div class="spatial-media space-spin" data-space-panel="spin"><img class="spin-orbit spin-poster" data-embedded-src="assets/intro-refined/turntable-poster.webp" alt="" loading="lazy"><canvas class="spin-orbit" aria-hidden="true" hidden></canvas></div><figcaption><h3>360° 序列</h3></figcaption></figure></div>
+        <div class="space-scene space-scene-cloud" data-space-card="cloud" id="reconstruction"><figure class="space-shot">
           <div id="reconstruction-panel" data-step="fusion">
             <div class="spatial-media reconstruction-stage" data-space-panel="cloud">
               <img class="reconstruction-frame" data-evidence="matches" alt="同一化石的两张照片与匹配的特征点" hidden>
@@ -164,7 +164,7 @@
             </div>
           </div>
           <figcaption><h3>三维重建</h3></figcaption>
-        </figure>
+        </figure></div>
       </div>
     </section>
 
@@ -180,7 +180,7 @@
         <p><a href="https://commons.wikimedia.org/wiki/File:Abstract_Sandstone_Curves.jpg">峡谷：Eric Kilby</a> · 影调调整 · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
         <p><a href="https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg">优胜美地：David Iliff</a> · 工作台截图取景 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">衍生图 CC BY-SA 4.0</a></p>
         <p><a href="https://data.mendeley.com/datasets/89bhydjkzv/1">全景：Maria Aguiar、Tiago Alves、Leonardo Honorio、Ivo Junior、Vinicius Vidal</a> · 投影与拼接 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:BEEVERYCREATIVE_BEETHEFIRST_(360%C2%B0_turntable_view).webm">360° 序列：Creative Tools</a> · 角度取样与循环 · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+        <p><a href="https://commons.wikimedia.org/wiki/File:Rotierende_Joy-Con_2_mit_Grip_20250606_C1413FIX.webm">360° 序列：PantheraLeo1359531</a> · 角度取样与循环 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         <p><a href="https://data.public.lu/en/datasets/3d-reconstruction-of-a-fossil-vre-gca04-via-photogrammetry/">化石：MNHNL / VRE GCa04</a> · 网格重建及补面 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         <p><a href="https://commons.wikimedia.org/wiki/File:Hindesite_-_Lily_-_Focus_Stacking_(by).ogv">焦点融合：hindesite</a> · 取帧及合成 · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
         <p><a href="https://github.com/cmcguinness/focusstack/tree/4159421da9503b6a75de1cc4003e6b9ebd3e5ee8/Input">戒指：Charles McGuinness</a> · 缩放、配准与堆栈 · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></p>
@@ -2308,43 +2308,17 @@ assets/showcase/focus/LICENSE
   "assets/intro-refined/trails-11.webp": "./assets/intro-refined/trails-11.webp",
   "assets/intro-refined/trails-12.webp": "./assets/intro-refined/trails-12.webp",
   "assets/intro-refined/trails-13.webp": "./assets/intro-refined/trails-13.webp",
-  "assets/intro-refined/orbit-motion.gz": "./assets/intro-refined/orbit-motion.gz",
-  "assets/intro-refined/orbit-00.webp": "./assets/intro-refined/orbit-00.webp",
-  "assets/intro-refined/orbit-01.webp": "./assets/intro-refined/orbit-01.webp",
-  "assets/intro-refined/orbit-02.webp": "./assets/intro-refined/orbit-02.webp",
-  "assets/intro-refined/orbit-03.webp": "./assets/intro-refined/orbit-03.webp",
-  "assets/intro-refined/orbit-04.webp": "./assets/intro-refined/orbit-04.webp",
-  "assets/intro-refined/orbit-05.webp": "./assets/intro-refined/orbit-05.webp",
-  "assets/intro-refined/orbit-06.webp": "./assets/intro-refined/orbit-06.webp",
-  "assets/intro-refined/orbit-07.webp": "./assets/intro-refined/orbit-07.webp",
-  "assets/intro-refined/orbit-08.webp": "./assets/intro-refined/orbit-08.webp",
-  "assets/intro-refined/orbit-09.webp": "./assets/intro-refined/orbit-09.webp",
-  "assets/intro-refined/orbit-10.webp": "./assets/intro-refined/orbit-10.webp",
-  "assets/intro-refined/orbit-11.webp": "./assets/intro-refined/orbit-11.webp",
-  "assets/intro-refined/orbit-12.webp": "./assets/intro-refined/orbit-12.webp",
-  "assets/intro-refined/orbit-13.webp": "./assets/intro-refined/orbit-13.webp",
-  "assets/intro-refined/orbit-14.webp": "./assets/intro-refined/orbit-14.webp",
-  "assets/intro-refined/orbit-15.webp": "./assets/intro-refined/orbit-15.webp",
-  "assets/intro-refined/orbit-16.webp": "./assets/intro-refined/orbit-16.webp",
-  "assets/intro-refined/orbit-17.webp": "./assets/intro-refined/orbit-17.webp",
-  "assets/intro-refined/orbit-18.webp": "./assets/intro-refined/orbit-18.webp",
-  "assets/intro-refined/orbit-19.webp": "./assets/intro-refined/orbit-19.webp",
-  "assets/intro-refined/orbit-20.webp": "./assets/intro-refined/orbit-20.webp",
-  "assets/intro-refined/orbit-21.webp": "./assets/intro-refined/orbit-21.webp",
-  "assets/intro-refined/orbit-22.webp": "./assets/intro-refined/orbit-22.webp",
-  "assets/intro-refined/orbit-23.webp": "./assets/intro-refined/orbit-23.webp",
-  "assets/intro-refined/orbit-24.webp": "./assets/intro-refined/orbit-24.webp",
-  "assets/intro-refined/orbit-25.webp": "./assets/intro-refined/orbit-25.webp",
-  "assets/intro-refined/orbit-26.webp": "./assets/intro-refined/orbit-26.webp",
-  "assets/intro-refined/orbit-27.webp": "./assets/intro-refined/orbit-27.webp",
-  "assets/intro-refined/orbit-28.webp": "./assets/intro-refined/orbit-28.webp",
-  "assets/intro-refined/orbit-29.webp": "./assets/intro-refined/orbit-29.webp",
-  "assets/intro-refined/orbit-30.webp": "./assets/intro-refined/orbit-30.webp",
-  "assets/intro-refined/orbit-31.webp": "./assets/intro-refined/orbit-31.webp",
-  "assets/intro-refined/orbit-32.webp": "./assets/intro-refined/orbit-32.webp",
-  "assets/intro-refined/orbit-33.webp": "./assets/intro-refined/orbit-33.webp",
-  "assets/intro-refined/orbit-34.webp": "./assets/intro-refined/orbit-34.webp",
-  "assets/intro-refined/orbit-35.webp": "./assets/intro-refined/orbit-35.webp",
+  "assets/intro-refined/turntable-0.webp": "./assets/intro-refined/turntable-0.webp",
+  "assets/intro-refined/turntable-1.webp": "./assets/intro-refined/turntable-1.webp",
+  "assets/intro-refined/turntable-2.webp": "./assets/intro-refined/turntable-2.webp",
+  "assets/intro-refined/turntable-3.webp": "./assets/intro-refined/turntable-3.webp",
+  "assets/intro-refined/turntable-4.webp": "./assets/intro-refined/turntable-4.webp",
+  "assets/intro-refined/turntable-5.webp": "./assets/intro-refined/turntable-5.webp",
+  "assets/intro-refined/turntable-6.webp": "./assets/intro-refined/turntable-6.webp",
+  "assets/intro-refined/turntable-7.webp": "./assets/intro-refined/turntable-7.webp",
+  "assets/intro-refined/turntable-8.webp": "./assets/intro-refined/turntable-8.webp",
+  "assets/intro-refined/turntable-9.webp": "./assets/intro-refined/turntable-9.webp",
+  "assets/intro-refined/turntable-poster.webp": "./assets/intro-refined/turntable-poster.webp",
   "assets/intro-refined/galaxy-12.webp": "./assets/intro-refined/galaxy-12.webp",
   "assets/intro-refined/galaxy-0.webp": "./assets/intro-refined/galaxy-0.webp",
   "assets/intro-refined/moon-partial.webp": "./assets/intro-refined/moon-partial.webp",
@@ -2360,14 +2334,7 @@ assets/showcase/focus/LICENSE
   "assets/intro-finish/track-layer-1.webp": "./assets/intro-finish/track-layer-1.webp",
   "assets/intro-finish/track-guide-0.webp": "./assets/intro-finish/track-guide-0.webp",
   "assets/intro-finish/track-guide-1.webp": "./assets/intro-finish/track-guide-1.webp",
-  "assets/intro-finish/track.json": "./assets/intro-finish/track.json",
-  "assets/intro-finish/spin-0.webp": "./assets/intro-finish/spin-0.webp",
-  "assets/intro-finish/spin-1.webp": "./assets/intro-finish/spin-1.webp",
-  "assets/intro-finish/spin-2.webp": "./assets/intro-finish/spin-2.webp",
-  "assets/intro-finish/spin-3.webp": "./assets/intro-finish/spin-3.webp",
-  "assets/intro-finish/spin-4.webp": "./assets/intro-finish/spin-4.webp",
-  "assets/intro-finish/spin-5.webp": "./assets/intro-finish/spin-5.webp",
-  "assets/intro-finish/spin-6.webp": "./assets/intro-finish/spin-6.webp"
+  "assets/intro-finish/track.json": "./assets/intro-finish/track.json"
 }
 </script>
 <script type="module" src="./intro.js"></script>

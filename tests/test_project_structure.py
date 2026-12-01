@@ -50,3 +50,7 @@ def test_pages_build_keeps_only_the_editor_download(tmp_path):
     assert 'async function generatePreview()' in offline
     assert (tmp_path / 'browser-workbench.js').is_file()
     assert (tmp_path / 'intro-controls.js').is_file()
+    assert (tmp_path / 'scroll-scenes.js').is_file()
+    sequence = tmp_path / 'assets' / 'intro-refined'
+    assert len(list(sequence.glob('turntable-?.webp'))) == 10
+    assert not list(sequence.glob('orbit-*'))
