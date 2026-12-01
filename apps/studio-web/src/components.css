@@ -1,0 +1,329 @@
+/* Radix Themes 3.3.0 is loaded before this adapter. Native commands use the
+   source library's solid/soft/ghost hierarchy; all borders have one owner.
+   No selected underline, directional edge or extra selection ring. */
+.professional-workbench :where(button:not(.rt-reset)) {
+  min-height: var(--control-height);
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--surface2);
+  color: var(--text);
+  font: 13px/1.5 var(--font);
+  box-shadow: none;
+  filter: none;
+  transition: background-color var(--motion-fast), color var(--motion-fast), opacity var(--motion-fast);
+}
+.professional-workbench :where(button:not(.rt-reset):hover:not(:disabled)) { background: var(--hover); }
+.professional-workbench :where(button:not(.rt-reset):active:not(:disabled)) { background: var(--surface3); filter: none; }
+.professional-workbench button.accent-btn:not(.rt-reset) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.professional-workbench button.accent-btn:not(.rt-reset):hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 90%, var(--text)); }
+.professional-workbench button:disabled:not(.rt-reset) { opacity: .4; cursor: default; box-shadow: none; }
+.professional-workbench :where(.quiet-button,.workflow-back,.workflow-method,.workflow-heading-actions button,.result-actions button,.history-actions button,.viewer-tools button,.library-scope,.information-tabs button,.view-switch button,.workflow-stages button,.histogram-channels button,.rating-control button,.flag-control button,.workspace-tabs button,.fixed-panel-head button):not(.rt-reset) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.professional-workbench :is(.brand,.toolbar>button,#new-task) { background: transparent; }
+.professional-workbench :where(.quiet-button,.workflow-back,.workflow-method,.workflow-heading-actions button,.result-actions button,.history-actions button,.viewer-tools button,.library-scope,.workspace-tabs button,.fixed-panel-head button,.brand,.toolbar>button):hover:not(:disabled) { background: var(--hover); }
+.professional-workbench :is(.view-switch,.histogram-channels,.segmented) {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--field-bg);
+}
+.professional-workbench :is(.view-switch,.histogram-channels,.segmented) button {
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.professional-workbench :is(.histogram-channels,.segmented) button[aria-pressed=true] {
+  background: var(--surface3);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: none;
+}
+.professional-workbench .histogram-channels button { flex: 1; padding-inline: 4px; }
+.professional-workbench .histogram-channels { display: flex; width: 100%; }
+.professional-workbench .view-switch button.active { color: var(--text); font-weight: 600; }
+.professional-workbench .view-switch button { width: 64px; flex: none; padding-inline: 6px; }
+.professional-workbench .viewer-tools button[aria-pressed=true] { background: var(--surface3); color: var(--text); }
+.professional-workbench button.tool-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-icon);
+  min-width: var(--control-icon);
+  height: var(--control-icon);
+  min-height: var(--control-icon);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.professional-workbench button.tool-button[aria-pressed=true],.professional-workbench button.tool-button.holding { color: var(--text); background: var(--selection-bg); }
+.professional-workbench button.tool-button:hover:not(:disabled) { color: var(--text); background: var(--hover); }
+.professional-workbench button.tool-button .icon { width: 16px; height: 16px; }
+/* Native and original Radix controls share a short surface response. Their
+   checked/focus models remain owned by the actual control. */
+body.professional-workbench :is(button,a[href],summary,[role=menuitem],[role=option])[data-press]:not(:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button)) {
+  background-color: color-mix(in srgb,var(--press-base,transparent),var(--text) 14%);
+  transition: background-color 70ms var(--ease-out),color var(--motion-fast) var(--ease-out);
+}
+.rt-SelectItem,.rt-DropdownMenuItem,.rt-SegmentedControlItem,.rt-SelectTrigger { transition: background-color var(--motion-fast) var(--ease-out),color var(--motion-fast) var(--ease-out); }
+/* Native focus has a filled surface. Library controls below have their own
+   scoped adapters; neither system draws a keyboard or selection ring. */
+.professional-workbench :where(button,a,input,textarea,summary,canvas,[tabindex]):not(:where(.ps-radix-theme *,.ps-radix-theme,.radix-themes *,.radix-themes,.native-select-source)):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.professional-workbench :is(button,a[href],summary):not(:where(.ps-radix-theme *,.radix-themes *)):focus-visible { background-color: var(--focus-bg); color: var(--text); }
+.professional-workbench button.accent-btn:focus-visible { background: color-mix(in srgb,var(--accent) 78%,var(--text)); color: var(--accent-ink); }
+.professional-workbench [role=tab]:not(:where(.ps-radix-theme *,.radix-themes *)):focus-visible { background: var(--focus-bg); color: var(--text); }
+.professional-workbench :is(.check,.edit-section):has(>input:focus-visible,>canvas:focus-visible) { background: var(--focus-bg); border-radius: 5px; }
+.professional-workbench :is(input,textarea):not(:where(.ps-radix-theme *,.radix-themes *,.parameter-number input,.search input)):focus-visible { background-color: var(--focus-bg); }
+.professional-workbench :is(input:not([type]),input[type=text],input[type=search],input[type=number],textarea):not(:where(.ps-radix-theme *,.radix-themes *,.parameter-number input,.search input)) {
+  background: var(--field-bg);
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  color: var(--text);
+  min-height: 32px;
+  padding: 5px 8px;
+  font: 13px/1.5 var(--font);
+  box-shadow: none;
+}
+.professional-workbench .parameter-number {
+  background: var(--field-bg);
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  box-shadow: none;
+}
+.professional-workbench .parameter-number:focus-within { background: var(--surface3); border-color: transparent; }
+.professional-workbench .parameter-number:has(input:focus-visible) { outline: none; background: var(--focus-bg); }
+.professional-workbench .parameter-number input {
+  min-height: 28px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.professional-workbench .parameter-number input:focus-visible { outline: none; box-shadow: none; }
+.professional-workbench .parameter-track::before,.professional-workbench .parameter-track::after { top: 9px; height: 3px; border-radius: 2px; }
+.professional-workbench .parameter-track::after { background: var(--accent); }
+.professional-workbench .parameter-track .parameter-neutral { top: 7px; height: 7px; width: 1px; background: var(--line-strong); }
+.professional-workbench .parameter-slider::-webkit-slider-thumb { width: 10px; height: 12px; border: 0; border-radius: 3px; background: var(--text); box-shadow: none; }
+.professional-workbench .parameter-slider::-moz-range-thumb { width: 10px; height: 12px; border: 0; border-radius: 3px; background: var(--text); box-shadow: none; }
+.professional-workbench .parameter-slider:focus-visible::-webkit-slider-thumb { background: var(--accent); box-shadow: none; }
+.professional-workbench .parameter-slider:focus-visible::-moz-range-thumb { background: var(--accent); box-shadow: none; }
+.professional-workbench input[aria-invalid=true] { border-color: var(--danger); }
+.professional-workbench .search { height: 32px; border: 1px solid var(--field-edge); background: var(--field-bg); border-radius: var(--control-radius); }
+.professional-workbench .search input { border: 0; background: transparent; box-shadow: none; font-size: 13px; }
+.professional-workbench .search:has(input:focus-visible) { outline: none; background: var(--focus-bg); }
+.professional-workbench .search input:focus-visible { outline: none; }
+.professional-workbench :is(input[type=checkbox],input[type=radio]) { width: 14px; height: 14px; flex: none; accent-color: var(--accent); }
+.professional-workbench .help-button { min-height: 22px; height: 22px; min-width: 22px; width: 22px; padding: 0; font-size: 12px; background: transparent; color: var(--muted); border: 0; }
+.professional-workbench .help-button[aria-expanded=true] { color: var(--accent); }
+/* Map the original library to the photography palette. No global selectors
+   enter this subtree. Original card and segmented-control CSS remains active. */
+.ps-radix-theme {
+  min-height: 0;
+  --default-font-family: var(--font);
+  --default-font-size: 13px;
+  --font-size-1: 12px;
+  --font-size-2: 13px;
+  --font-size-3: 14px;
+  --gray-1: var(--canvas);
+  --gray-2: var(--bg);
+  --gray-3: var(--surface);
+  --gray-4: var(--surface2);
+  --gray-5: var(--surface3);
+  --gray-6: var(--line);
+  --gray-7: var(--line-strong);
+  --gray-8: var(--line-strong);
+  --gray-9: var(--muted);
+  --gray-10: var(--muted);
+  --gray-11: var(--muted);
+  --gray-12: var(--text);
+  --gray-a2: var(--hover);
+  --gray-a3: var(--hover);
+  --gray-a4: transparent;
+  --focus-8: var(--outline);
+  --focus-a2: var(--selection-bg);
+  --color-surface: var(--field-bg);
+  --color-panel: var(--surface);
+  --color-panel-solid: var(--surface);
+  --color-panel-translucent: var(--surface);
+  --cursor-menu-item: default;
+  --segmented-control-transition-duration: 160ms;
+  font: 13px/1.5 var(--font);
+  color: var(--text);
+}
+.ps-select-host,.ps-select-host>.ps-radix-theme { display: contents; }
+.native-select-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.professional-workbench .ps-select-host .rt-SelectTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 1;
+  font: 13px/1.5 var(--font);
+  color: var(--text);
+  text-align: start;
+  height: 32px;
+  min-height: 32px;
+  max-width: 100%;
+  width: var(--select-content-width);
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--control-radius);
+  background: var(--field-bg);
+  box-shadow: none;
+}
+.professional-workbench .ps-select-host .rt-SelectTrigger::after { content: none; }
+.professional-workbench .ps-select-host .rt-SelectTrigger:focus-visible { outline: none; background: var(--focus-bg); box-shadow: none; }
+.professional-workbench .ps-select-host .rt-SelectTrigger:is(:hover,[data-state=open]):not(:disabled) { background: var(--surface2); }
+.professional-workbench .ps-select-host .rt-SelectTrigger[data-disabled] { opacity: .4; cursor: default; }
+.rt-SelectTriggerInner { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-SelectContent.select-listbox {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  z-index: var(--layer-menu);
+  overflow: hidden;
+  width: auto;
+  min-width: var(--radix-select-trigger-width);
+  max-width: min(420px,calc(100vw - 16px));
+  max-height: var(--radix-select-content-available-height);
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: var(--panel-shadow);
+  transform-origin: var(--radix-select-content-transform-origin);
+  animation: ps-menu-in 160ms var(--ease-out);
+}
+.rt-SelectContent .rt-ScrollAreaViewport { width: 100%; height: 100%; max-height: min(280px,var(--radix-select-content-available-height)); }
+:is(.select-listbox,.stage-menu,.ps-action-menu,.format-menu) .rt-ScrollAreaScrollbar { display: none; }
+:is(.select-listbox,.stage-menu,.ps-action-menu,.format-menu) :is(.rt-ScrollAreaViewport,.rt-BaseMenuViewport),.stage-menu,.ps-action-menu { scrollbar-width: none; }
+:is(.select-listbox,.stage-menu,.ps-action-menu,.format-menu) :is(.rt-ScrollAreaViewport,.rt-BaseMenuViewport)::-webkit-scrollbar,.stage-menu::-webkit-scrollbar,.ps-action-menu::-webkit-scrollbar { display: none; }
+.rt-SelectContent .rt-SelectViewport { padding: 4px; }
+.rt-SelectContent .rt-SelectItem { min-height: 30px; height: auto; padding: 5px 28px; border-radius: 4px; font: 13px/1.5 var(--font); scroll-margin: 4px 0; overflow-wrap: anywhere; }
+.rt-SelectContent .rt-SelectItem[data-state=checked] { background: var(--selection-bg); color: var(--text); }
+.rt-SelectContent .rt-SelectItem[data-highlighted] { background: var(--selection-hover); color: var(--text); }
+.rt-SelectContent .rt-SelectItem[data-disabled] { opacity: .4; background: transparent; }
+.rt-SelectContent .rt-SelectLabel { min-height: 28px; padding: 6px 28px 4px; color: var(--muted); font-size: 12px; }
+.ps-radix-theme:has(>.select-listbox),.ps-radix-theme:has(>.rt-BaseMenuContent) { position: relative; z-index: var(--layer-menu); }
+[data-radix-popper-content-wrapper] { z-index: var(--layer-menu) !important; }
+.professional-workbench .field>.ps-select-host .select-trigger { width: 100%; }
+.professional-workbench .sequence-toolbar>.ps-select-host .select-trigger { width: 104px; flex: 0 1 104px; }
+/* Original segmented control: whole surface, no underline or directional edge. */
+.ps-panel-segments { height: 30px; border-radius: 5px; }
+.ps-information-segments { width: 100%; }
+.ps-panel-segments .rt-SegmentedControlItem { min-height: 30px; color: var(--muted); }
+.ps-panel-segments .rt-SegmentedControlItem[data-state=on] { color: var(--text); }
+.ps-panel-segments .rt-SegmentedControlItem:focus-visible { outline: none; background: var(--focus-bg); color: var(--text); }
+.ps-panel-segments .rt-SegmentedControlIndicator { box-shadow: none; }
+.ps-panel-segments .rt-SegmentedControlIndicator::before { background: var(--surface3); box-shadow: none; }
+.ps-panel-segments .rt-SegmentedControlItemSeparator { display: none; }
+/* Native workflow and comparison controls use one continuous selected surface. */
+.professional-workbench .view-switch { position: relative; isolation: isolate; }
+.ps-selection-indicator { position: absolute; inset: 0 auto auto 0; pointer-events: none; z-index: -1; background: var(--surface3); border-radius: 4px; }
+.professional-workbench .view-switch .active { background: transparent; box-shadow: none; }
+.stage-navigation { background: transparent; }
+.professional-workbench .stage-navigation .stage-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--text); font: 600 16px/32px var(--font); text-align: left; box-shadow: none; }
+.stage-trigger>.icon { width: 14px; height: 14px; color: var(--muted); }
+.professional-workbench .stage-trigger:focus-visible { outline: none; background: var(--focus-bg); }
+.ps-radix-theme .processing-choice:focus-visible { outline: none; box-shadow: none; background: var(--focus-bg); }
+.ps-radix-theme .processing-choice:focus-visible::before,.ps-radix-theme .processing-choice:focus-visible::after { box-shadow: none; outline: none; }
+.sample-info-host { display: inline-flex; }
+.sample-info-root { background: transparent; --color-background: transparent; }
+.sample-info-root .sample-info-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 6px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font: 13px/1.5 var(--font); white-space: nowrap; }
+.sample-info-root .sample-info-trigger:hover { color: var(--text); }
+.sample-info-root .sample-info-trigger:focus-visible { outline: none; box-shadow: none; color: var(--accent); }
+.sample-info-popover { width: 320px; max-width: calc(100vw - 32px); max-height: min(560px,var(--radix-popover-content-available-height)); padding: 16px; border: 0; border-radius: 8px; background: var(--surface); color: var(--text); font: 13px/1.65 var(--font); box-shadow: var(--panel-shadow); overflow: auto; overscroll-behavior: contain; animation: ps-menu-in 160ms var(--ease-out); }
+.sample-info-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -4px 0 8px; }
+.sample-info-heading h3 { margin: 0; font: 600 14px/1.5 var(--font); }
+.sample-info-heading .sample-info-close { display: grid; place-items: center; width: 28px; height: 28px; min-height: 28px; padding: 4px; border: 0; border-radius: 5px; color: var(--muted); background: transparent; }
+.sample-info-popover .icon { width: 14px; height: 14px; flex: none; }
+.sample-info-title { margin: 0 0 16px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.sample-info-popover a { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; border-radius: 3px; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.sample-info-popover a .icon { width: 12px; height: 12px; align-self: center; }
+.sample-info-popover a:hover { color: var(--accent); }
+.sample-info-popover :is(a,button):focus-visible { outline: none; box-shadow: none; background: var(--focus-bg); color: var(--text); }
+.stage-menu,.ps-action-menu { width: var(--menu-width); min-width: var(--menu-width); max-width: calc(100vw - 16px); max-height: min(360px,var(--radix-dropdown-menu-content-available-height)); overflow: auto; overscroll-behavior: contain; background: var(--surface2); color: var(--text); box-shadow: var(--panel-shadow); border: 0; border-radius: 6px; padding: 4px; }
+.ps-action-menu { position: relative; inset: auto; animation: none; }
+.ps-action-menu .rt-DropdownMenuItem { min-height: 32px; height: auto; padding: 6px 10px; white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+.ps-action-menu .rt-DropdownMenuItem[data-highlighted] { background: var(--hover); color: var(--text); }
+.ps-action-menu .rt-DropdownMenuItem { display: flex; justify-content: space-between; gap: 12px; }
+.ps-action-menu [aria-current=page] { background: var(--selection-bg); }
+.ps-action-menu .rt-DropdownMenuItem>.icon { width: 14px; height: 14px; flex: none; }
+.action-menu-host { display: contents; }
+.stage-menu .rt-DropdownMenuItem { display: flex; align-items: center; justify-content: space-between; min-height: 36px; gap: 20px; font-size: 14px; color: var(--text); }
+.stage-menu .rt-DropdownMenuItem[data-highlighted] { background: var(--hover); }
+.stage-menu .rt-DropdownMenuItem[aria-current=step] { background: var(--selection-bg); }
+.stage-menu .rt-DropdownMenuItem[data-disabled] { color: var(--muted); opacity: .45; }
+.stage-menu .rt-DropdownMenuItem .icon { width: 14px; height: 14px; }
+.professional-workbench .library-scope.active { background: var(--selection-bg); color: var(--text); }
+.professional-workbench :is(.segmented,.viewer-tools,.workflow-heading-actions) button[aria-pressed=true]:not(.rt-reset) { background: var(--selection-bg); color: var(--text); }
+.professional-workbench .library-scope.active .icon { color: var(--text); }
+.professional-workbench .workspace-tabs>button[aria-selected=true],.professional-workbench #library-tab[aria-selected=true],.professional-workbench .task-tab.active { background: var(--surface3); color: var(--text); box-shadow: none; }
+.professional-workbench :is(.thumb.active,.thumb.multi-selected,.asset-card.selected) { background: var(--selection-bg); border-color: transparent; box-shadow: none; outline: none; }
+.professional-workbench :is(.asset-open,.thumb-body):focus-visible { outline: none; }
+.professional-workbench :is(.asset-card,.thumb):has(:is(.asset-open,.thumb-body):focus-visible) { background: var(--focus-bg); }
+.asset-open:focus-visible .asset-name,.thumb-body:focus-visible .thumb-name { color: var(--text); font-weight: 600; }
+.professional-workbench button[data-feedback=success]::before { content: '✓'; position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+.professional-workbench #process-button { position: relative; }
+.professional-workbench #process-button[aria-busy=true]::after { content: ''; position: absolute; right: 12px; top: calc(50% - 6px); width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ps-spin .8s linear infinite; }
+.professional-workbench .toast { width: 440px; max-width: calc(100vw - 32px); min-height: 48px; z-index: var(--layer-notice); border: 0; border-radius: 6px; box-shadow: var(--panel-shadow); animation: none; }
+.professional-workbench .toast button:not(:last-child) { min-width: 80px; height: 32px; white-space: nowrap; }
+.professional-workbench .toast button:last-child { width: 28px; height: 28px; min-height: 28px; padding: 0; }
+.professional-workbench :is(.help-bubble,.action-hint) { position: fixed; margin: 0; inset: auto; z-index: var(--layer-tooltip); max-width: min(320px,calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 10px 12px; background: var(--surface3); color: var(--text); font: 12px/1.75 var(--font); overflow-wrap: anywhere; border: 0; border-radius: 6px; box-shadow: var(--panel-shadow); animation: none; }
+.professional-workbench .action-hint { pointer-events: none; max-width: min(260px,calc(100vw - 16px)); padding: 6px 10px; }
+.professional-workbench .stage-trigger>.icon,.professional-workbench .select-trigger>.rt-SelectIcon { transition: rotate var(--motion-fast) var(--ease-out); flex: none; }
+.professional-workbench :is(.stage-trigger,.select-trigger)[data-state=open]>.icon,.professional-workbench .select-trigger[data-state=open]>.rt-SelectIcon { rotate: 180deg; }
+@keyframes ps-menu-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes ps-spin { to { rotate: 360deg; } }
+@media(prefers-reduced-motion:reduce) {
+  .rt-SelectContent.select-listbox,.professional-workbench #process-button[aria-busy=true]::after { animation: none; }
+}
+
+.sample-space { display: flex; align-items: baseline; gap: 12px; margin: 12px 0; font-size: 12px; }
+.sample-space>span { color: var(--muted); }
+.sample-space>b { font-variant-numeric: tabular-nums; font-weight: 500; }
+.sample-attribution { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: 12px; color: var(--muted); }
+.format-filter-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; width: 98px; height: 32px; border: 0; border-radius: 5px; background: var(--field-bg); color: var(--text); font: 13px var(--font); padding: 5px 10px; }
+.format-filter-trigger .icon { width: 12px; height: 12px; }
+.format-filter-trigger:focus-visible { outline: none; background: var(--focus-bg); }
+.format-menu { width: 196px; max-height: min(440px,var(--radix-dropdown-menu-content-available-height)); overflow: auto; scrollbar-width: none; padding: 4px; border: 0; background: var(--surface2); box-shadow: var(--panel-shadow); color: var(--text); }
+.format-menu::-webkit-scrollbar { display: none; }
+.format-menu .rt-DropdownMenuItem { min-height: 28px; font: 12px/1.5 var(--font); }
+.format-menu .rt-DropdownMenuItem[data-highlighted] { background: var(--hover); color: var(--text); }
+
+/* Glyph controls express state on the existing mark, not an added surface. */
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button),
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button):is(:hover,:active,:focus-visible,[data-press],[aria-pressed=true],[aria-expanded=true],[data-state=open]) {
+  background: transparent; border-color: transparent; box-shadow: none; outline: none;
+}
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button) { color: var(--muted); }
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button):hover:not(:disabled) { color: var(--text); }
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button):is(:focus-visible,[data-press],[aria-pressed=true],[aria-expanded=true],[data-state=open]) { color: var(--accent); }
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button):focus-visible { --glyph-weight: 2.4; }
+body.professional-workbench button:is([data-feedback=glyph],.help-button,.rating-control button,.flag-control button)>.icon { stroke-width: var(--glyph-weight,1.7); transition: color var(--motion-fast) var(--ease-out),stroke-width var(--motion-fast) var(--ease-out); }
+body.professional-workbench button[data-feedback=glyph]:is([aria-expanded=true],[data-state=open]) { --info-disc-fill: currentColor; --info-mark-stroke: var(--surface); }
+body.professional-workbench .rating-control button.filled { color: var(--accent); }
+body.professional-workbench .flag-control button[data-flag=pick][aria-pressed=true] { color: var(--good); }
+body.professional-workbench .flag-control button[data-flag=reject][aria-pressed=true] { color: var(--danger); --glyph-weight: 2.6; }
+
+body.professional-workbench .help-button:focus-visible { font-weight: 600; }

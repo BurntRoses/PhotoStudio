@@ -1,0 +1,120 @@
+{
+  "method": "denoise",
+  "sources": [
+    "assets/showcase/denoise/source-0.webp",
+    "assets/showcase/denoise/source-1.webp",
+    "assets/showcase/denoise/source-2.webp"
+  ],
+  "result": "assets/showcase/denoise/result.webp",
+  "duration_ms": 9500,
+  "engine_seconds": 12.514,
+  "pack": "hdrplus-chair-burst",
+  "author": "Samuel W. Hasinoff et al. / Google Research",
+  "source": "https://hdrplusdata.org/dataset.html",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "settings": {
+    "max_edge": 1600,
+    "parameters": {
+      "denoise_stage": "render",
+      "denoise_reference_frame": 3
+    }
+  },
+  "input_files": [
+    {
+      "name": "payload_N000.dng",
+      "sha256": "b54eac7b178a282a9fb814338db0d299aea6510186c71e838209cea255514eb2"
+    },
+    {
+      "name": "payload_N001.dng",
+      "sha256": "eecc0e5d2c73a9ddd9b768bb67bd5f0d79a72b58ee8fecec93587a96917c17fd"
+    },
+    {
+      "name": "payload_N002.dng",
+      "sha256": "371b8f66039cf8d2348bb213498525986f5ea5d09843a4c3c8cdc5a50f6b1cca"
+    },
+    {
+      "name": "payload_N003.dng",
+      "sha256": "50f519d579911761980c5ed94d06feebcc8331aec7457568c8e20101d6e3c9cd"
+    },
+    {
+      "name": "payload_N004.dng",
+      "sha256": "b56f85de2e1ca7180c1f89bc869f39d8bbfb83410aeab7707d27db8dd203cfef"
+    },
+    {
+      "name": "payload_N005.dng",
+      "sha256": "b7fd9da53a6a4f214978d579cbbf9ddf1ce743f72a55ea0ccb07bcfa0a9ba4a6"
+    },
+    {
+      "name": "payload_N006.dng",
+      "sha256": "34ad8f00b67dba63a9e20e02168eaf485bb1afb5a88b7e78250d54ab4de06de4"
+    }
+  ],
+  "exports": [
+    {
+      "file": "source-0.webp",
+      "role": "input",
+      "native_dimensions": [
+        1200,
+        1600
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "d7f5b00958db3f3491b08fbd9dd59d8c4eb3d659cd1725714f3d1503f30d3eec",
+      "bytes": 315682,
+      "original": "payload_N000.dng",
+      "upscaled": false
+    },
+    {
+      "file": "source-1.webp",
+      "role": "input",
+      "native_dimensions": [
+        1200,
+        1600
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "bee7f33d2c2182e2df8a78c0864cd3b8198d761fb1551afd271c22b8391ba27b",
+      "bytes": 315156,
+      "original": "payload_N003.dng",
+      "upscaled": false
+    },
+    {
+      "file": "source-2.webp",
+      "role": "input",
+      "native_dimensions": [
+        1200,
+        1600
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "818717be6552245aee1831f24b87729dba67282e9ce1371032932b2387180d7f",
+      "bytes": 314050,
+      "original": "payload_N006.dng",
+      "upscaled": false
+    },
+    {
+      "file": "result.webp",
+      "role": "engine output",
+      "native_dimensions": [
+        1193,
+        1591
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "cd11533c2118c48d3947d128e4f1884700e7ef590eeec37a2f200fe9fe948e4f",
+      "bytes": 113398,
+      "original": "denoised.png",
+      "upscaled": false
+    }
+  ],
+  "operation_source_sha256": "06036fd03c7d2b1dd9e068b4e8bcf732afdd418f4fece45656c8c5498b781301"
+}

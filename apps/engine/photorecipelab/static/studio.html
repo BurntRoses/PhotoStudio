@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202022"><title>PhotoRecipeLab Studio — 计算摄影工作台</title>
+<link rel="stylesheet" href="/static/studio.css"><script src="/static/animations.js" defer></script><script src="/static/studio.js" defer></script></head>
+<body>
+<header class="appbar"><div class="identity"><span class="app-logo" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 8h20v15H4zM8 8l2-3h8l2 3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="15.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>PhotoRecipeLab</strong><span class="ver">STUDIO 0.9</span></div>
+<nav class="topmenu"><button id="menu-projects">项目</button><button id="menu-help">帮助</button><span class="divider"></span><span class="file-title" id="file-title">未导入素材</span></nav><div class="app-actions"><span class="online-indicator"><i></i>本地工作区</span><button id="focus-toggle" class="focus-toggle" title="专注画布（Shift+F）" aria-pressed="false">专注模式</button><button id="import-top" class="top-primary">导入照片</button></div></header>
+<div class="optionsbar"><button id="tool-toggle" class="mobile-panel-button" type="button" aria-label="显示工具模块" aria-expanded="false">工具</button><span class="tool-breadcrumb">当前模块 / <strong id="toolbar-module">包围曝光融合</strong></span><div class="tools"><button id="mode-guide" class="hidden" aria-pressed="false">原理示意</button><button id="mode-input" class="active" aria-pressed="true">原始照片</button><button id="mode-output" aria-pressed="false">处理结果</button><button id="mode-compare" aria-pressed="false">前后对比</button><button id="mode-alignment" aria-pressed="false">配准叠加</button></div><div class="zoom-controls"><button id="zoom-out" title="缩小">−</button><span id="zoom-level">100%</span><button id="zoom-in" title="放大">+</button><button id="zoom-fit">适应窗口</button></div><button id="inspector-toggle" class="mobile-panel-button" type="button" aria-label="显示属性面板" aria-expanded="false">属性</button></div>
+<div class="studio">
+  <aside class="rail"><button class="rail-icon active" id="rail-workflow" title="工作流" aria-label="工作流"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button class="rail-icon" id="rail-history" title="项目历史" aria-label="项目历史"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l4 2"/></svg></button><button class="rail-icon" id="rail-reference" title="参考图库" aria-label="参考图库"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m5 17 6-6 4 4 3-3 3 4"/></svg></button><div class="rail-space"></div><button class="rail-icon" id="rail-info" title="帮助" aria-label="帮助"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></button></aside>
+  <aside class="module-sidebar" id="module-sidebar"><div class="pane-head"><span>工作流</span><span id="module-count" class="muted">—</span></div><div class="sidebar-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="module-search" placeholder="搜索模块 / 技术" aria-label="搜索处理模块"></div><div class="category-strip" id="category-strip"></div><div class="module-list" id="module-list"></div><div class="sidebar-bottom">本地算法 · 按模块运行</div></aside>
+  <div id="left-resize" class="pane-resize left-resize" role="separator" aria-label="调整左侧面板宽度" aria-orientation="vertical" tabindex="0"></div>
+  <section class="editor"><div class="document-tabs"><div class="doc-tab active"><span class="tab-dot"></span><span id="document-title">包围曝光融合</span><small id="document-extension">工作区</small></div><span class="doc-note" id="doc-status">无已导入素材</span></div>
+    <div class="canvas-area" id="canvas-area"><div class="artboard" id="artboard">
+      <div id="main-animation" class="motion-svg main-animation hidden" data-scene="hdr_fusion" data-role="detail" aria-label="SVG 处理原理动画"></div><div class="empty-canvas" id="empty-canvas"><div class="empty-orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="14" y="24" width="92" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="48" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m22 84 24-23 18 14 15-18 20 27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>导入照片，开始编辑</strong><span>支持多帧合成、序列配准与图像增强</span><button id="empty-import" class="empty-import" type="button">选择照片</button><small>所有处理均在本机完成 · 原始文件保持不变</small></div>
+      <img id="stage-image" class="stage-image hidden" alt="导入或处理结果预览">
+      <video id="stage-video" class="stage-video hidden" controls></video>
+      <div id="compare-board" class="compare-board hidden"><img id="compare-before" alt="原始帧"><img id="compare-after" alt="处理输出"><div class="compare-split-line"></div><div class="compare-tag compare-left">原图</div><div class="compare-tag compare-right">处理后</div><input id="compare-slider" type="range" min="0" max="100" value="50" aria-label="滑动查看处理前后对比"></div>
+      <div id="alignment-board" class="alignment-board hidden">
+        <img id="alignment-reference" alt="对齐参考帧"><img id="alignment-moving" alt="匹配帧">
+        <div class="alignment-toolbar"><button id="alignment-before">对齐前</button><button id="alignment-after" class="active">对齐后</button><button id="alignment-heat">差异热图</button></div>
+        <div class="alignment-opacity"><span>参考帧 / 叠加帧</span><input type="range" id="alignment-opacity" min="0" max="100" value="50" aria-label="叠加透明度"><span id="alignment-opacity-text">50%</span></div>
+      </div><iframe id="stage-html" class="stage-html hidden" title="交互结果预览" sandbox="allow-scripts"></iframe>
+      <div class="stage-label" id="stage-label">LOCAL EDITOR</div>
+    </div></div>
+    <div class="canvas-foot"><div class="left"><span id="canvas-description">图像配准 → 多帧融合</span></div><div id="animation-controls"><button id="animate-toggle">暂停</button><input id="animate-progress" type="range" min="0" max="1000" value="0" aria-label="动画进度"></div><span id="canvas-dimensions">—</span></div>
+    <div class="filmstrip"><div class="filmstrip-title"><span>素材序列 <small id="strip-count">0 张</small></span><span class="filmstrip-help">点击缩略图预览</span></div><div class="filmstrip-items" id="filmstrip-items"><div class="film-empty">导入照片后在此查看帧序列</div></div></div>
+    <div class="console-dock collapsed" id="console-dock"><div class="dock-tabs"><button id="dock-steps" aria-expanded="false">拍摄要点</button><button id="dock-log" aria-expanded="false">任务日志</button><button id="dock-files" aria-expanded="false">输出文件</button><span class="dock-spacer"></span><button id="dock-toggle" class="dock-toggle" aria-expanded="false" aria-label="展开底部面板">展开 <span id="dock-chevron">⌃</span></button></div><div id="dock-content" class="dock-content"></div></div>
+  </section>
+  <div id="right-resize" class="pane-resize right-resize" role="separator" aria-label="调整右侧面板宽度" aria-orientation="vertical" tabindex="0"></div>
+  <aside class="inspector" id="inspector"><div class="pane-head"><span>属性检查器</span><span id="panel-method-id" class="muted">曝光</span></div><div class="inspector-tabs"><button id="tab-capture" class="active">素材</button><button id="tab-preprocess">配准</button><button id="tab-params">参数</button><button id="tab-output">输出</button></div>
+    <div class="inspector-scroll"><section id="panel-capture">
+      <div class="panel-section input-panel">
+        <span class="section-caption">01 / INPUT</span>
+        <div class="section-title-row"><h2>素材</h2><span id="panel-import-count" class="micro-pill">尚未导入</span></div>
+        <div class="file-drop" id="file-drop" role="button" tabindex="0" aria-label="拖入或选择照片">
+          <svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 18v2h16v-2"/></svg>
+          <strong>拖入照片或点击导入</strong><small>NEF / RAW / TIFF / JPEG / PNG</small>
+        </div>
+        <input type="file" id="file-picker" hidden multiple accept=".nef,.nrw,.cr2,.cr3,.arw,.dng,.raf,.orf,.rw2,.pef,.jpg,.jpeg,.png,.tiff,.tif,.webp,.bmp">
+        <div class="action-row"><button id="demo-btn">载入练习素材</button><button id="recheck-btn">重新检查</button></div>
+        <div class="input-status" id="input-status" role="status" aria-live="polite">尚未导入素材。</div>
+      </div>
+      <details class="panel-section capture-detail">
+        <summary><span>拍摄要求</span><span class="summary-hint">展开</span></summary>
+        <h2 id="guide-name">包围曝光融合</h2><p id="guide-subtitle"></p>
+        <div class="guide-meta"><span>建议素材</span><strong id="guide-shots">3–5 张</strong></div>
+        <ol id="guide-list"></ol>
+      </details>
+    </section>
+    <section id="panel-preprocess" class="hidden">
+      <div class="panel-section">
+        <span class="section-caption">02 / ALIGNMENT</span>
+        <h2>序列配准</h2><p>对齐手持拍摄的轻微偏差，检查边缘重影与裁剪区域。</p>
+        <div id="registration-section" class="registration-box">
+          <label class="select-field">配准方法<select id="registration-method"><option value="auto">自动 · ECC / ORB</option><option value="ecc">仅 ECC</option><option value="orb">仅 ORB</option></select></label>
+          <button id="registration-run" class="secondary-action" disabled>执行配准</button>
+          <div id="registration-status" class="input-status" role="status" aria-live="polite">请先导入两张以上照片。</div>
+          <button id="registration-use" class="secondary-action hidden">使用对齐后的序列</button>
+        </div>
+      </div>
+      <div class="panel-section quiet-note"><span class="section-caption">CHECK</span><p>检查配准前后透明叠加与差异热图。大视差、动态主体可能仍需人工处理。</p></div>
+    </section>
+    <section id="panel-params" class="hidden"><div class="panel-section"><span class="section-caption">GENERAL SETTINGS</span><label class="select-field">最大边长<select id="setting-edge"><option value="1600">1600 px · 快速</option><option value="3200" selected>3200 px · 标准</option><option value="0">原始尺寸</option></select></label><label class="select-field" id="setting-fps-wrap">视频帧率<select id="setting-fps"><option>24</option><option>25</option><option>30</option></select></label><label class="checkbox-row"><input id="setting-match" type="checkbox" checked><span>自动尺寸匹配</span></label><label class="checkbox-row"><input id="setting-align" type="checkbox" checked><span>自动图像配准</span></label><label class="checkbox-row"><input id="setting-crop" type="checkbox" checked><span>裁剪共同有效区域</span></label><div id="special-controls"></div></div><div class="panel-section"><span class="section-caption">PROCESSING NOTE</span><p id="processing-warning" class="warning"></p></div></section>
+    <section id="panel-output" class="hidden"><div class="panel-section"><span class="section-caption">OUTPUT</span><div id="output-status">尚未生成结果。</div><div id="output-links"></div></div><div class="panel-section"><span class="section-caption">FORMAT</span><p id="output-format-note">输出文件将保存在本地工作区；不会覆盖原照片。</p></div></section>
+    </div><div class="inspector-bottom"><div class="work-progress" id="work-progress" aria-label="工作流程"><span data-step="import" class="active">1 素材</span><span data-step="alignment">2 预处理</span><span data-step="process">3 处理</span></div><div class="task-progress" id="task-progress"><span id="task-status">等待素材</span><span id="task-state">就绪</span></div><button id="run-btn" class="run-btn" disabled>开始处理</button></div>
+  </aside>
+</div><footer class="statusbar"><span class="status-bullet"></span><span id="status-msg">就绪</span><span class="push"></span><span>CPU / LOCAL</span><span id="status-frames">0 帧</span><span id="status-app">PHOTO RECIPE LAB 0.9</span></footer>
+<div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div><div id="drawer" class="drawer hidden"><div class="drawer-inner"><div class="drawer-head"><div><span class="section-caption" id="drawer-kicker">LIBRARY</span><h2 id="drawer-title">项目历史</h2></div><button id="drawer-close" aria-label="关闭">关闭 ×</button></div><div id="drawer-content"></div></div></div>
+<script>/* Local-first desktop-inspired workstation; no third-party runtime. */</script></body></html>

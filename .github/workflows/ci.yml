@@ -1,0 +1,38 @@
+name: core-ci
+on:
+  workflow_dispatch:
+    inputs:
+      full_matrix:
+        description: 'Run all supported CI Python versions'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ${{ fromJSON(inputs.full_matrix && '["3.11","3.12","3.13"]' || '["3.12"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e './apps/engine[dev]'
+      - run: PYTHONPATH=apps/engine python -m pytest -q apps/engine/tests tests
+      - run: python scripts/export_contracts.py --check
+  test-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for file in apps/studio-web/src/*.js apps/studio-web/src/locales/*.js apps/studio-web/intro/*.js scripts/*.cjs; do node --check "$file" || exit; done
+      - run: node --test tests/*.test.mjs

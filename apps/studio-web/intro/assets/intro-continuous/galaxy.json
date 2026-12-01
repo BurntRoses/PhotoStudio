@@ -1,0 +1,95 @@
+[
+  {
+    "name": "eso-0050.png",
+    "sha256": "fc810f6fddb1e1414f74c69ebd1edaff071850bc1934de9fc6c5cb87541fb098",
+    "stellar_alignment": null
+  },
+  {
+    "name": "eso-0051.png",
+    "sha256": "6d783f97e218383f7cf16cda59337bbfb36054bd51266ef1b20e4a179c4093ce",
+    "stellar_alignment": [
+      77,
+      0.072
+    ]
+  },
+  {
+    "name": "eso-0052.png",
+    "sha256": "9f7dd385dd79d893821fb5f5b4b6147cab2c6137c16617c635d2f51c82793d10",
+    "stellar_alignment": [
+      70,
+      0.107
+    ]
+  },
+  {
+    "name": "eso-0053.png",
+    "sha256": "95151602bdb4a97b17f1c18e1583c28ab48319f4fa51806561e85e9713827610",
+    "stellar_alignment": [
+      70,
+      0.106
+    ]
+  },
+  {
+    "name": "eso-0054.png",
+    "sha256": "9c33450b8a476e9dd04a870f2bc3c84d0193b8a9893ee18716fa8cf20e56ad8d",
+    "stellar_alignment": [
+      70,
+      0.111
+    ]
+  },
+  {
+    "name": "eso-0055.png",
+    "sha256": "7f21ed2196962c711933952d192d4011e7b7a36416a8f743ebb20dc99d0e41cc",
+    "stellar_alignment": [
+      69,
+      0.103
+    ]
+  },
+  {
+    "name": "eso-0056.png",
+    "sha256": "cfcd9fe4e9c1b5752c2260b5d50c05ac026c38c2bd9ec0712defee8d3a02f25b",
+    "stellar_alignment": [
+      69,
+      0.119
+    ]
+  },
+  {
+    "name": "eso-0057.png",
+    "sha256": "325a1e874d59b477cd97a91ad0ca3250683e9618b8f3a474f28cede26f8e55ad",
+    "stellar_alignment": [
+      70,
+      0.138
+    ]
+  },
+  {
+    "name": "eso-0058.png",
+    "sha256": "e3959e31d960060d3f3116eac1ca6cb29a0b6f515d9987d703a3f1ad6928de02",
+    "stellar_alignment": [
+      69,
+      0.118
+    ]
+  },
+  {
+    "name": "eso-0059.png",
+    "sha256": "649989ddd65eceafbe356e1c6c42576cd283f4b63ecd7927da1b0aa119cb5f3b",
+    "stellar_alignment": [
+      69,
+      0.159
+    ]
+  },
+  {
+    "name": "eso-0060.png",
+    "sha256": "ff467a35b8599aeff679b3480588200ad95bd8c4b23ea86d7eda316dd4cc277c",
+    "stellar_alignment": [
+      69,
+      0.149
+    ]
+  },
+  {
+    "name": "eso-0061.png",
+    "sha256": "acbee8598d6436912090e463fbc85826ed1aa834bb2ef26da54d02a759ecff8c",
+    "stellar_alignment": [
+      69,
+      0.162
+    ]
+  }
+]

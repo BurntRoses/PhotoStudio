@@ -1,0 +1,219 @@
+{
+  "method": "moon",
+  "sources": [
+    "assets/showcase/moon/source-0.webp",
+    "assets/showcase/moon/source-1.webp",
+    "assets/showcase/moon/source-2.webp"
+  ],
+  "result": "assets/showcase/moon/result.webp",
+  "duration_ms": 9500,
+  "engine_seconds": 19.83,
+  "pack": "lunar-c8-burst",
+  "author": "Thomas Bresson / ComputerHotline",
+  "source": "https://commons.wikimedia.org/wiki/File:2012-07-26_22-00-15-moon.ogv",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "settings": {
+    "max_edge": 1600,
+    "parameters": {
+      "moon_stage": "render"
+    }
+  },
+  "input_files": [
+    {
+      "name": "lunar-0001.png",
+      "sha256": "f6707b11224011ab8ac002c26cb96ec431c9ceb214db262190fc02e3454634ed"
+    },
+    {
+      "name": "lunar-0002.png",
+      "sha256": "b21251a4a8635fd46134fd04259ae9170290d6a1c67cf1216d647b0c73e04e0a"
+    },
+    {
+      "name": "lunar-0003.png",
+      "sha256": "5e155d996c102f1f6faeec3f21b00dd7d21409d46e15f4af4db29d7eb9a9916c"
+    },
+    {
+      "name": "lunar-0004.png",
+      "sha256": "0250ef6efebed5bf4e00da2b1a126729009a7c5caa4fa1768520d7202027f9ef"
+    },
+    {
+      "name": "lunar-0005.png",
+      "sha256": "23686ddf3015fb4a5378039a4e9db558f409074bc7822b2a010adba43da7d859"
+    },
+    {
+      "name": "lunar-0006.png",
+      "sha256": "0e4e8f3acebbd9e66e8adc1bf40e3d642245dae46d0f9794dc65152ff147f5fd"
+    },
+    {
+      "name": "lunar-0007.png",
+      "sha256": "97cd532e124fab03c9fb643e07198f04e705bc71261d35209e518fed76e0c6c3"
+    },
+    {
+      "name": "lunar-0008.png",
+      "sha256": "6b720a700e2cea45fbaf462d2a5855a83dc80fa30f2fe062781531e5db7511cd"
+    },
+    {
+      "name": "lunar-0009.png",
+      "sha256": "c6be091362ed272832705ff9148e744010420acba9e3ef44ec48a668ff34a336"
+    },
+    {
+      "name": "lunar-0010.png",
+      "sha256": "23a83a2da17ff231e7fbf75d97c08590553012d393c9a02b928ae3e492d52a0a"
+    },
+    {
+      "name": "lunar-0011.png",
+      "sha256": "1220e5882aaa0a3169435abb57a3f04731434eea77e33fb0746daca7983e6d07"
+    },
+    {
+      "name": "lunar-0012.png",
+      "sha256": "cf7322ed2e5f6026df27aaa4543d108119cdd4693f4e1193240210b9865ca843"
+    },
+    {
+      "name": "lunar-0013.png",
+      "sha256": "045e535a36bd0235e32bb042c46e3f201499e2d2f60057f8c086a810bdfbe436"
+    },
+    {
+      "name": "lunar-0014.png",
+      "sha256": "b71fa4609d8a46b96326d4e2c8898852420db716378d26f90c872344f148aa4b"
+    },
+    {
+      "name": "lunar-0015.png",
+      "sha256": "20781067037f924c4fe06ada848fc53d39fc09dcabbb1ef5b81ff3bbdcf281c4"
+    },
+    {
+      "name": "lunar-0016.png",
+      "sha256": "d132565688406f8e196c8d35daf181c0d3b592c1df0700d27bbcaf69380a4012"
+    },
+    {
+      "name": "lunar-0017.png",
+      "sha256": "336dfa4571070afd47abeef632cc5b0091b4326982c591f1d4b868de241ca543"
+    },
+    {
+      "name": "lunar-0018.png",
+      "sha256": "0e0225c00bec0b5c38b8e4ea6b250ae0115b5c50a453fdae6029dc6b0c4495d9"
+    },
+    {
+      "name": "lunar-0019.png",
+      "sha256": "6a5139fe1597991266812ff1ebf0dc313b5372cadb04f6e0611d71751b64dcbf"
+    },
+    {
+      "name": "lunar-0020.png",
+      "sha256": "25722b9fdae7e61943a4c34c804d516d5fce4c98bda5a8f7c686308d6923d46c"
+    },
+    {
+      "name": "lunar-0021.png",
+      "sha256": "6254164ae797e278e7dbdbb1ab8792fbb3dce25ebf45c3e0ac653946e88d3ae2"
+    },
+    {
+      "name": "lunar-0022.png",
+      "sha256": "0c5974ca4d9123093865f6b6d8de5d453dd8f0597b917be0f97251398df0d910"
+    },
+    {
+      "name": "lunar-0023.png",
+      "sha256": "e7674802dcd118d8205fecd7b5e8dfe3e8c0ca6cd7d51b1b954cd9b9d09a916c"
+    },
+    {
+      "name": "lunar-0024.png",
+      "sha256": "f361af28ddb02095164a19f6bbd0875b4391ca5e582c43b3c236259cf7a317c7"
+    },
+    {
+      "name": "lunar-0025.png",
+      "sha256": "cd8a66b50ee71c955cd7f5e129c82ba443a1734fcbc708df40ae00571d53c186"
+    },
+    {
+      "name": "lunar-0026.png",
+      "sha256": "44ed462de4a3a543e616e6cacef5a53827eb810c779e0159b58b5386b537a569"
+    },
+    {
+      "name": "lunar-0027.png",
+      "sha256": "3d6d8ecd07ccf4436e88202139d61687a513fc436922d5f4f914a018d0ed0658"
+    },
+    {
+      "name": "lunar-0028.png",
+      "sha256": "11d428a4c62ee3e77dbe8747895dbb1a731755d17f94ed01a913a57f299fe150"
+    },
+    {
+      "name": "lunar-0029.png",
+      "sha256": "066eb7dd60da39d7872aa62fe124e95d0c877660a5dcbd9a6720ace4c610c6c5"
+    },
+    {
+      "name": "lunar-0030.png",
+      "sha256": "9f10ecd06bc39b178f9d5b768e2cd416577134cfe13fb90d1dba631391f18fb2"
+    },
+    {
+      "name": "lunar-0031.png",
+      "sha256": "78edc29fedd0ec06e8cba740dd89904f9ced4586980a8ffa0c4db86b0b11ccad"
+    },
+    {
+      "name": "lunar-0032.png",
+      "sha256": "1779cd7293fcc0b3d8354380de22efa7702ce42901275685f929fac6c55c2a52"
+    }
+  ],
+  "exports": [
+    {
+      "file": "source-0.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        900
+      ],
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "32286755eae92b01d647a9c32b8b1273eda9a668eb19d8b3df61f46aede1f165",
+      "bytes": 103608,
+      "original": "lunar-0001.png",
+      "upscaled": false
+    },
+    {
+      "file": "source-1.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        900
+      ],
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "dfe779ede37ccd1eb3a1a3ded73e3866d5030b6791664a29bd53e79639d1dcea",
+      "bytes": 102612,
+      "original": "lunar-0017.png",
+      "upscaled": false
+    },
+    {
+      "file": "source-2.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        900
+      ],
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "8ceffc21740c8f2460818df60f462acb0110b873377396492d4ece8de86653d6",
+      "bytes": 97176,
+      "original": "lunar-0032.png",
+      "upscaled": false
+    },
+    {
+      "file": "result.webp",
+      "role": "engine output",
+      "native_dimensions": [
+        1574,
+        885
+      ],
+      "dimensions": [
+        1574,
+        885
+      ],
+      "sha256": "15f33149b1a7cafa322f6eb62382c5306cb39030d08a8c80d805378b6e5980c9",
+      "bytes": 75722,
+      "original": "moon_stack.png",
+      "upscaled": false
+    }
+  ],
+  "operation_source_sha256": "58ca9cfdb960d8ca5ad2928af4e7a070e72aacb066293ca1960ecf5676150a1a"
+}

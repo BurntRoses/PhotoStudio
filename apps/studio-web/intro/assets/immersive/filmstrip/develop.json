@@ -1,0 +1,64 @@
+{
+  "method": "develop",
+  "sources": [
+    "assets/showcase/develop/source-0.webp"
+  ],
+  "result": "assets/showcase/develop/result.webp",
+  "duration_ms": 9500,
+  "engine_seconds": 1.169,
+  "pack": "hdrplus-tree-burst",
+  "author": "Samuel W. Hasinoff et al. / Google Research",
+  "source": "https://hdrplusdata.org/dataset.html",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "settings": {
+    "max_edge": 1600,
+    "edit_recipe": {
+      "adjustments": {
+        "exposure": 1.5
+      }
+    },
+    "parameters": {}
+  },
+  "input_files": [
+    {
+      "name": "payload_N000.dng",
+      "sha256": "9744f7c309c7aa278d470e497126ae58da439910f46c4c09f3021b76586689d9"
+    }
+  ],
+  "exports": [
+    {
+      "file": "source-0.webp",
+      "role": "input",
+      "native_dimensions": [
+        1200,
+        1600
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "11ecabbdb4d3d8e2fc12c12161ba797c6ce2825c95a4f33d787c6d354de17220",
+      "bytes": 374128,
+      "original": "payload_N000.dng",
+      "upscaled": false
+    },
+    {
+      "file": "result.webp",
+      "role": "engine output",
+      "native_dimensions": [
+        1200,
+        1600
+      ],
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "sha256": "c6e028f90fbf843f3dc0e7bbb68c5b250582626da1ca71361a08bd2a42560a16",
+      "bytes": 587588,
+      "original": "develop.png",
+      "upscaled": false
+    }
+  ],
+  "operation_source_sha256": "06036fd03c7d2b1dd9e068b4e8bcf732afdd418f4fece45656c8c5498b781301"
+}

@@ -1,0 +1,83 @@
+{
+  "images": 60,
+  "sparse_points": 14658,
+  "reference": 12,
+  "partner": 51,
+  "shared_tracks": 2410,
+  "shown_matches": 20,
+  "ray_track": 5375,
+  "depth_pixels": 54269,
+  "tested": 40000,
+  "verified": 39979,
+  "reference_views": 24,
+  "before_fusion": 1032542,
+  "dense_points": 480000,
+  "surface_vertices": 54055,
+  "surface_faces": 101838,
+  "surface_verified_pixels": 54241,
+  "frames": {
+    "matches": "assets/showcase/colmap3d/evidence-matches.webp",
+    "sparse": "assets/showcase/colmap3d/evidence-sparse.webp",
+    "depth": "assets/showcase/colmap3d/evidence-depth.webp"
+  },
+  "version": 1,
+  "dense_ply_sha256": "774eefcb8cd3da6f92f044b0cad9d092ee826354becde94ecae6427d7c4acee8",
+  "source": {
+    "id": "mnhnl-fossil-gca04",
+    "author": "Musée national d'histoire naturelle Luxembourg (MNHNL)",
+    "source": "https://data.public.lu/en/datasets/3d-reconstruction-of-a-fossil-vre-gca04-via-photogrammetry/",
+    "license": "CC-BY-4.0"
+  },
+  "frame_sha256": {
+    "matches": "a2ee4509188cb05262a7630099f120540e183beb6583c034e08a5ed4be67398a",
+    "sparse": "45762a3374a9a4a4aa8c62af7e245a00f665031e6077c20984d60156044597db",
+    "depth": "63c999f6a561660a9f5f0fd0f13ac3105363a80b18c068c3ccf67cae7b71202c",
+    "surface": "ed82b514ef084fecc5f7828ea62d6faeead199ad91d26df9fac8da6fb2f82912"
+  },
+  "surface_sha256": "fa6c6920938f6bf3c087b37680aa5378c5e128b5bafdbf4a978c088d9f82f5fa",
+  "model": {
+    "status": "completed",
+    "backend": "COLMAP screened Poisson with measured support trimming",
+    "input_points": 480000,
+    "oriented_points": 408705,
+    "octree_depth": 8,
+    "support_distance_world_units": 0.001075606361161947,
+    "untrimmed_faces": 220168,
+    "vertices": 110739,
+    "faces": 221474,
+    "output_file": "surface_mesh.ply",
+    "color": "interpolated vertex RGB; no texture atlas",
+    "watertight_required": true,
+    "ply": "assets/showcase/colmap3d/surface_mesh.ply",
+    "poster": "assets/showcase/colmap3d/model-poster.webp",
+    "ply_sha256": "01b95d13bb5863851fd13b63935dae2f046d25acedbb8daba14cfafbd83319e4",
+    "poster_sha256": "c273fbec887ae354a7bd8c4d71e4bf7c5c71b8b57b3b2185fe87afe40116e06a",
+    "mesh_sha256": "01b95d13bb5863851fd13b63935dae2f046d25acedbb8daba14cfafbd83319e4",
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "components": 1,
+    "volume": 0.0009207897484963208,
+    "original_vertices": 108564,
+    "method": "MeshFix closure of the measured-support Poisson surface; holes are inferred, not surveyed.",
+    "watertight": true
+  },
+  "density_holdout": {
+    "views": 9,
+    "open_edges": [
+      1975,
+      1900
+    ],
+    "geometry_support": [
+      0.9990755007704161,
+      0.9990755007704161
+    ],
+    "visible_sampled_area": [
+      0.09712727864583333,
+      0.0970458984375
+    ],
+    "front_conflict": [
+      0.0,
+      0.0
+    ]
+  }
+}

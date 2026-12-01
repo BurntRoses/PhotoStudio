@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "architecture": "EDSR baseline, 16 residual blocks, 64 features, L1 trained on DIV2K",
+  "source": "https://github.com/sanghyun-son/EDSR-PyTorch/tree/8dba5581a7502b92de9641eb431130d6c8ca5d7f",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/html/Lim_Enhanced_Deep_Residual_CVPR_2017_paper.html",
+  "license": "MIT",
+  "license_file": "licenses/EDSR-PyTorch-MIT.txt",
+  "weights_source": "Official author HTTPS model endpoints referenced by src/model/edsr.py; optional separate downloads, not bundled",
+  "models": [
+    {
+      "id": "edsr-baseline-x2",
+      "scale": 2,
+      "name": "edsr_baseline_x2-1bc95232.pt",
+      "url": "https://cv.snu.ac.kr/research/EDSR/models/edsr_baseline_x2-1bc95232.pt",
+      "bytes": 5490680,
+      "sha256": "1bc9523228fdc3b0a5ddb0d7062001e22b31bbb398ae09cfdefb97e8ee06e171"
+    },
+    {
+      "id": "edsr-baseline-x4",
+      "scale": 4,
+      "name": "edsr_baseline_x4-6b446fab.pt",
+      "url": "https://cv.snu.ac.kr/research/EDSR/models/edsr_baseline_x4-6b446fab.pt",
+      "bytes": 6081831,
+      "sha256": "6b446fab734f4de74448d2fd1f3f990f5bae726e49dc7eff2ae9cefe444a1723"
+    }
+  ]
+}

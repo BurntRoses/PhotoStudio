@@ -1,0 +1,13 @@
+{
+  "name": "photostudio-ui",
+  "private": true,
+  "type": "module",
+  "scripts": { "build:ui": "node ui/build.mjs" },
+  "dependencies": {
+    "@radix-ui/themes": "3.3.0",
+    "motion": "14.7.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": { "vite": "8.3.5" }
+}

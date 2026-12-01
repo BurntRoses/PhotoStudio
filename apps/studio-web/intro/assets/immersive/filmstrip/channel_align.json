@@ -1,0 +1,61 @@
+{
+  "method": "channel_align",
+  "sources": [
+    "assets/showcase/channel_align/source-0.webp"
+  ],
+  "result": "assets/showcase/channel_align/result.webp",
+  "duration_ms": 9500,
+  "engine_seconds": 0.496,
+  "pack": "prokudin-emir",
+  "author": "Sergei Mikhailovich Prokudin-Gorskii (1863–1944) / Library of Congress",
+  "source": "https://www.loc.gov/resource/prok.01886/",
+  "license": "Public-Domain",
+  "license_url": "https://www.loc.gov/collections/prokudin-gorskii/about-this-collection/rights-and-access/",
+  "settings": {
+    "max_edge": 1600,
+    "parameters": {
+      "max_shift": 40
+    }
+  },
+  "input_files": [
+    {
+      "name": "emir-unaligned.png",
+      "sha256": "49522452983158c9c254e804e67618b2b3ed73333053cffbb1ee20b6189c1f3f"
+    }
+  ],
+  "exports": [
+    {
+      "file": "source-0.webp",
+      "role": "input",
+      "native_dimensions": [
+        354,
+        301
+      ],
+      "dimensions": [
+        354,
+        301
+      ],
+      "sha256": "66fbba96404d4e7f37be921afe003d6e1d387c5560c717051f139c32786ce62f",
+      "bytes": 49444,
+      "original": "emir-unaligned.png",
+      "upscaled": false
+    },
+    {
+      "file": "result.webp",
+      "role": "engine output",
+      "native_dimensions": [
+        354,
+        301
+      ],
+      "dimensions": [
+        354,
+        301
+      ],
+      "sha256": "072551d2b05c5c83e8744224133ae429d1ef98a0857f99356e01460fd7dd4c2f",
+      "bytes": 46394,
+      "original": "rgb_aligned.png",
+      "upscaled": false
+    }
+  ],
+  "operation_source_sha256": "06036fd03c7d2b1dd9e068b4e8bcf732afdd418f4fece45656c8c5498b781301"
+}

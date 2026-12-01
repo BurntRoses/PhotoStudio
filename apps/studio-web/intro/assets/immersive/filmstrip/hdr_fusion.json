@@ -1,0 +1,144 @@
+{
+  "method": "hdr_fusion",
+  "sources": [
+    "assets/showcase/hdr_fusion/source-0.webp",
+    "assets/showcase/hdr_fusion/source-1.webp",
+    "assets/showcase/hdr_fusion/source-2.webp"
+  ],
+  "result": "assets/showcase/hdr_fusion/result.webp",
+  "duration_ms": 4800,
+  "engine_seconds": 3.871,
+  "pack": "empa-museum",
+  "pack_version": "1.0.0",
+  "author": "Zolliker Peter; Sprow Iris",
+  "source": "https://zenodo.org/records/7861544",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "settings": {
+    "max_edge": 1600,
+    "parameters": {
+      "hdr_reference_frame": -1,
+      "ghost_threshold": 0.1,
+      "hdr_stage": "fuse"
+    }
+  },
+  "input_files": [
+    {
+      "name": "DSC_0419.NEF",
+      "sha256": "55154c18746ab1b26fe4a65399f0d2fab275cc5511fd2294452ceb63c2f1ce3e"
+    },
+    {
+      "name": "DSC_0420.NEF",
+      "sha256": "8f647dc26d9e1d0dd27b13b3935469bcb4016194dd33e183ba9dcbac2b789a3e"
+    },
+    {
+      "name": "DSC_0421.NEF",
+      "sha256": "c7405b31e61c70a18331b7136830aab6b07e3cff87308b7cbb4755560d735998"
+    },
+    {
+      "name": "DSC_0422.NEF",
+      "sha256": "0c2cd210dfd3f28d1d7bd479e106325428c383c2e14d0622c88983af307a2e80"
+    },
+    {
+      "name": "DSC_0423.NEF",
+      "sha256": "03e119f7c194b48eadc5d0439a12e70ae4729e590defb1fe8bbfa8962824e20d"
+    },
+    {
+      "name": "DSC_0424.NEF",
+      "sha256": "04ab7f24fd277df82bc790ca1d8f2fe1f9dc32455a6ba50cd824d3e32dd53483"
+    },
+    {
+      "name": "DSC_0425.NEF",
+      "sha256": "af5c13a1a866674a02f78f9487cfe55c76f1a28c14a17e175498f96732c2afb4"
+    }
+  ],
+  "display_input_files": [
+    "DSC_0422.NEF",
+    "DSC_0423.NEF",
+    "DSC_0424.NEF"
+  ],
+  "exports": [
+    {
+      "file": "source-0.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        1074
+      ],
+      "raw_dimensions": [
+        3899,
+        2616
+      ],
+      "dimensions": [
+        1600,
+        1074
+      ],
+      "sha256": "7c875ac170d52cabb229561d3763cc1e5d55893b348bdde42fdb0b2a3db9cd44",
+      "bytes": 62538,
+      "original": "DSC_0422.NEF",
+      "upscaled": false
+    },
+    {
+      "file": "source-1.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        1074
+      ],
+      "raw_dimensions": [
+        3899,
+        2616
+      ],
+      "dimensions": [
+        1600,
+        1074
+      ],
+      "sha256": "3cc946af79bf5af7a4df77211c120b098b69e502ad7f31039fe2d32bc9e463d4",
+      "bytes": 85810,
+      "original": "DSC_0423.NEF",
+      "upscaled": false
+    },
+    {
+      "file": "source-2.webp",
+      "role": "input",
+      "native_dimensions": [
+        1600,
+        1074
+      ],
+      "raw_dimensions": [
+        3899,
+        2616
+      ],
+      "dimensions": [
+        1600,
+        1074
+      ],
+      "sha256": "bfe26d8b280276141674e716a7ffdf6924993d4883187ff2a5e1f2d2bfd8faba",
+      "bytes": 97462,
+      "original": "DSC_0424.NEF",
+      "upscaled": false
+    },
+    {
+      "file": "result.webp",
+      "role": "engine output",
+      "native_dimensions": [
+        1597,
+        1072
+      ],
+      "dimensions": [
+        1597,
+        1072
+      ],
+      "sha256": "bcc46e8785b4abf6e7518ce170140de5da55865506029a0d55ae60d4513693d9",
+      "bytes": 79136,
+      "original": "fusion.png",
+      "upscaled": false
+    }
+  ],
+  "operation_source_sha256": "58ca9cfdb960d8ca5ad2928af4e7a070e72aacb066293ca1960ecf5676150a1a",
+  "result_dimensions": [
+    1597,
+    1072
+  ],
+  "processing": "Actual current PhotoStudio hdr_fusion from all seven original NEF files; display sources are three of the same input photographs. Camera-white-balance RAW decode, no automatic brightening; default geometric registration and common crop; no editorial tone, saturation or sharpening changes."
+}

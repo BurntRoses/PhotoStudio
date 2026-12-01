@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "note": "Six original photographs of one capture set, and the transforms the engine actually measured for them. Aligned previews are a geometry interpolation from identity to the measured transform; they are not solver iterations.",
+  "author": "Charles McGuinness",
+  "license": "Apache-2.0",
+  "source": "https://github.com/cmcguinness/focusstack/tree/4159421da9503b6a75de1cc4003e6b9ebd3e5ee8/Input",
+  "reference_index": 3,
+  "registered_size": [
+    1521,
+    1141
+  ],
+  "crop_rect": [
+    22,
+    18,
+    1476,
+    1107
+  ],
+  "algorithm": "PhotoStudio focus_fusion v8",
+  "frames": [
+    {
+      "index": 0,
+      "file": "assets/showcase/focus/frames/frame-0.webp",
+      "source_file": "step0.jpg",
+      "source_sha256": "5bcfdc3e89e0ae7e407fb803d8263460a5849675ca1a7d3c0f405b857e610ca6",
+      "sha256": "c9173ef936e050d55d0efb1007b52263885b898337671bfc12568052b57b116c",
+      "bytes": 105718,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "orb",
+      "transform": [
+        [
+          0.9716606736183167,
+          0.0007826287765055895,
+          20.858049392700195
+        ],
+        [
+          -0.0007826287765055895,
+          0.9716606736183167,
+          17.5235595703125
+        ]
+      ],
+      "similarity_before": 0.8941,
+      "similarity_after": 0.9876,
+      "inliers": 816,
+      "coverage": 0.9427,
+      "quality": "high"
+    },
+    {
+      "index": 1,
+      "file": "assets/showcase/focus/frames/frame-1.webp",
+      "source_file": "step1.jpg",
+      "source_sha256": "994783064c6be1261fedf9f7e0de2ff1d264e395500662e7c721de48c50d6789",
+      "sha256": "37169ae8efc645521c1e8ea7bce6ba913aa1bcae8138818362d8d868ab82a159",
+      "bytes": 109340,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "orb",
+      "transform": [
+        [
+          0.9823939204216003,
+          -1.2737764336634427e-05,
+          13.37717056274414
+        ],
+        [
+          1.2737764336634427e-05,
+          0.9823939204216003,
+          10.196182250976562
+        ]
+      ],
+      "similarity_before": 0.9349,
+      "similarity_after": 0.9923,
+      "inliers": 1158,
+      "coverage": 0.9635,
+      "quality": "high"
+    },
+    {
+      "index": 2,
+      "file": "assets/showcase/focus/frames/frame-2.webp",
+      "source_file": "step2.jpg",
+      "source_sha256": "b3e1ce8c191ad18a6785129de64b90dc8e325ce6ed5035778f14864df7d569e4",
+      "sha256": "5066f1d9f145c8a3717e4d1f321c4f3f11e5a9915d754ee7193a41796adf5f64",
+      "bytes": 100904,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "orb",
+      "transform": [
+        [
+          0.9914101958274841,
+          3.283350815763697e-05,
+          6.295417785644531
+        ],
+        [
+          -3.283350815763697e-05,
+          0.9914101958274841,
+          4.517864227294922
+        ]
+      ],
+      "similarity_before": 0.9722,
+      "similarity_after": 0.9975,
+      "inliers": 1585,
+      "coverage": 0.9812,
+      "quality": "high"
+    },
+    {
+      "index": 3,
+      "file": "assets/showcase/focus/frames/frame-3.webp",
+      "source_file": "step3.jpg",
+      "source_sha256": "b0cbd155844eab88cc73f4213340bfa43420d7c2397f89e7736753cb55154c7b",
+      "sha256": "fa59078c01275de5b11c317b0ec4c388f902ccf9e1a2656bf9503c883229979e",
+      "bytes": 86206,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "reference",
+      "transform": null,
+      "similarity_before": null,
+      "similarity_after": 1.0,
+      "inliers": null,
+      "coverage": 1.0,
+      "quality": null
+    },
+    {
+      "index": 4,
+      "file": "assets/showcase/focus/frames/frame-4.webp",
+      "source_file": "step4.jpg",
+      "source_sha256": "0d83b1c4af436fa456cd1819fc454f0ce18735b4213bacaaa27b244c995b4f6a",
+      "sha256": "7deb0a25179f04084263aa6c680150e277965ed447f74e5171f7b22db3b37c77",
+      "bytes": 77902,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "orb",
+      "transform": [
+        [
+          1.009253740310669,
+          -0.0001403672795277089,
+          -7.627845764160156
+        ],
+        [
+          0.0001403672795277089,
+          1.009253740310669,
+          -5.498105525970459
+        ]
+      ],
+      "similarity_before": 0.9792,
+      "similarity_after": 0.9968,
+      "inliers": 1596,
+      "coverage": 1.0,
+      "quality": "high"
+    },
+    {
+      "index": 5,
+      "file": "assets/showcase/focus/frames/frame-5.webp",
+      "source_file": "step5.jpg",
+      "source_sha256": "f304bcc54c9f140ff2b656ff6f0b6d767a962cce93407e293fdacda747682eb8",
+      "sha256": "4f9df26bfa79cc317f1583251935e1d886d4acb004ba4cba982976a4d3c65abe",
+      "bytes": 76408,
+      "dimensions": [
+        1521,
+        1141
+      ],
+      "method": "orb",
+      "transform": [
+        [
+          1.0183773040771484,
+          -0.0015213568694889545,
+          -12.894156455993652
+        ],
+        [
+          0.0015213568694889545,
+          1.0183773040771484,
+          -12.221129417419434
+        ]
+      ],
+      "similarity_before": 0.9354,
+      "similarity_after": 0.9879,
+      "inliers": 800,
+      "coverage": 1.0,
+      "quality": "high"
+    }
+  ]
+}

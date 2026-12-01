@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      if (location.protocol === 'file:') location.replace(new URL('start.html', location.href));
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#262626" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/studio-assets/manifest.webmanifest" />
+    <link rel="icon" href="/studio-assets/assets/icon-192.png" />
+    <title>PhotoStudio · 摄影后处理工具箱</title>
+    <script>
+      try {
+        document.documentElement.dataset.examples = localStorage.getItem('photostudio.showExamples') === 'false' ? 'hidden' : 'visible';
+        const t = localStorage.getItem('photostudio.theme') || 'dark';
+        document.documentElement.dataset.theme =
+          t === 'system'
+            ? matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : t === 'light'
+              ? 'light'
+              : 'dark';
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/studio-assets/assets/app-icon.svg" />
+    <link rel="stylesheet" href="/studio-assets/src/vendor/prescription-ui.css" />
+    <link rel="stylesheet" href="/studio-assets/src/tokens.css" />
+    <link rel="stylesheet" href="/studio-assets/src/styles.css" />
+    <link rel="stylesheet" href="/studio-assets/src/experience.css" />
+    <link rel="stylesheet" href="/studio-assets/src/professional.css" />
+    <link rel="stylesheet" href="/studio-assets/src/components.css" />
+    <script type="module" src="/studio-assets/src/app.js"></script>
+  </head>
+  <body>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="var(--info-disc-fill,none)" />
+        <path d="M12 10v7m0-11v1" stroke="var(--info-mark-stroke,currentColor)" />
+      </symbol>
+      <symbol id="aperture" viewBox="0 0 64 64" fill="none">
+  <g stroke="#80B2FF" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path opacity=".42" d="M12 30v16a6 6 0 0 0 6 6h16"/>
+    <path opacity=".7" d="M21 21v16a6 6 0 0 0 6 6h16"/>
+    <path d="M30 12h16a6 6 0 0 1 6 6v16H36a6 6 0 0 1-6-6V12Z"/>
+    <path d="m38 26 5-5"/>
+  </g>
+</symbol>
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4" />
+      </symbol>
+      <symbol id="history" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-5v6l4 2" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="image" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="1" />
+        <circle cx="8" cy="8" r="1.5" />
+        <path d="m3 18 6-6 4 4 3-3 5 5" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m12 3 10 5-10 5L2 8l10-5Zm-10 10 10 5 10-5M2 18l10 5 10-5" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 6v6l4 3" />
+      </symbol>
+      <symbol id="focus" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10" />
+      </symbol>
+      <symbol id="align" viewBox="0 0 24 24">
+        <path d="M12 3v18M3 12h18m-5-5 5 5-5 5M7 7l-5 5 5 5" />
+      </symbol>
+      <symbol id="wave" viewBox="0 0 24 24">
+        <path d="M2 12h4l3-8 6 16 3-8h4" />
+      </symbol>
+      <symbol id="exposure" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 4a8 8 0 0 1 0 16Z" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path d="M3 3h18v18H3V3Zm0 9h18M12 3v18" />
+      </symbol>
+      <symbol id="terminal" viewBox="0 0 24 24">
+        <path d="m4 6 6 6-6 6m9 0h7" />
+      </symbol>
+      <symbol id="fit" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5M7 7h10v10H7Z" />
+      </symbol>
+      <symbol id="maximize" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5" /></symbol>
+      <symbol id="minimize" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" /></symbol>
+      <symbol id="film" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 12h18M9 12v6m6-6v6" /></symbol>
+      <symbol id="split" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 5v14" /></symbol>
+      <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h16m-4-4 4 4-4 4M21 16H5m4-4-4 4 4 4" /></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" /><circle cx="12" cy="12" r="2.5" /></symbol>
+      <symbol id="edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l1-5L16 4a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19z" /></symbol>
+      <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 4H4v16h16v-6" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="m8 4 12 8-12 8V4Z" />
+      </symbol>
+      <symbol id="settings" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M9 15v6" />
+      </symbol>
+      <symbol id="trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+      <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3h13l-3 4 3 4H5"/></symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 0 12"/></symbol>
+      <symbol id="redo" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m6-6H10a6 6 0 0 0 0 12"/></symbol>
+    </svg>
+    <div class="studio" id="studio">
+      <header class="topbar">
+        <button class="brand" id="brand" title="打开素材库">
+          <img class="icon" src="/studio-assets/assets/brand-mark.svg" width="20" height="20" alt="" /><b>PhotoStudio</b>
+        </button>
+        <span class="workspace-name" id="workspace-method">素材库</span>
+      <nav class="workspace-tabs" aria-label="工作区选项卡">
+        <button id="library-tab" role="tab" aria-selected="true">
+          <svg class="icon"><use href="#grid" /></svg>素材库
+        </button>
+        <button id="jobs-tab" role="tab" aria-selected="false"><svg class="icon"><use href="#history" /></svg>任务中心</button>
+        <div id="task-tabs" role="tablist" aria-label="任务选项卡"></div>
+        <button id="task-overflow" class="hidden" aria-label="所有任务" aria-expanded="false" title="所有任务"><svg class="icon"><use href="#list" /></svg></button>
+        <button id="new-task" aria-label="新建任务" title="新建任务（⌘/Ctrl T）">
+          <svg class="icon"><use href="#plus" /></svg>
+        </button>
+      </nav>
+        <div class="toolbar">
+          <button id="model-download-status" class="model-background-status hidden" title="模型下载状态"></button><button id="history-button" title="任务中心">
+            <svg class="icon"><use href="#history" /></svg><span>任务中心</span
+            ><span id="queue-count" class="badge hidden">0</span>
+          </button>
+          <div class="menu-anchor" hidden>
+            <button id="panels-button" aria-expanded="false" aria-controls="panels-menu">
+              <svg class="icon"><use href="#grid" /></svg><span>面板</span>
+            </button>
+            <div id="panels-menu" class="popover-menu hidden" role="menu">
+              <button data-open-panel="parameters">参数与配准</button
+              ><button data-open-panel="information">照片信息与直方图</button
+              ><button data-open-panel="output">输出文件</button
+              ><button data-open-panel="jobs">任务中心</button
+              ><button data-open-panel="logs">任务日志</button>
+              <hr />
+              <button id="reset-layout">重置布局</button>
+            </div>
+          </div>
+          <button id="settings-button" title="全局设置" aria-label="全局设置">
+            <svg class="icon"><use href="#settings" /></svg><span>设置</span>
+          </button>
+          <button id="guide-button" title="使用引导" aria-label="使用引导">?</button>
+          <span class="divider"></span
+          ><button id="import-button" title="导入照片（⌘/Ctrl O）">
+            <svg class="icon"><use href="#upload" /></svg><span>导入</span>
+          </button>
+          <button id="save-button" disabled title="导出当前任务的成品">
+            <svg class="icon"><use href="#download" /></svg><span>导出</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workbench">
+        <section id="processing-page" class="processing-page hidden" aria-label="选择处理">
+          <header class="processing-heading"><div><h1>选择处理</h1><p id="processing-source" class="soft">选择处理，进入专属工作区。</p></div><button id="processing-back" class="quiet-button">返回工作区</button></header>
+          <div class="processing-tools"><label class="search"><svg class="icon"><use href="#search"/></svg><input id="processing-search" type="search" placeholder="搜索处理方式" aria-label="搜索处理方式"></label><label id="processing-advanced-label" class="check"><input id="processing-current" type="checkbox">在当前任务内切换工具</label></div>
+          <div id="processing-catalog" class="processing-catalog"></div>
+        </section>
+        <section id="library-page" class="library-page" aria-label="素材库">
+          <aside class="library-sidebar">
+            <div class="panel-title">
+              素材库
+              <button id="new-collection" title="新建集合" aria-label="新建集合">+</button>
+            </div>
+            <button data-library-scope="all" class="library-scope active">
+              全部素材 <span id="library-total">0</span></button>
+            <button id="examples-button" data-library-scope="examples" class="library-scope">
+              <svg class="icon"><use href="#image" /></svg>示例照片<span class="sample-pill" id="sample-count"
+                >—</span
+              >
+            </button>
+            <button data-library-scope="trash" class="library-scope">
+              <svg class="icon"><use href="#trash" /></svg>回收站
+            </button>
+            <div class="section-label">集合</div>
+            <div id="collections"></div>
+            <p class="soft tiny library-hint">将所选素材添加到任务，开始处理。</p>
+          </aside>
+          <div class="library-main library-content">
+            <div class="library-heading library-title-row">
+              <h1 id="library-title">全部素材</h1>
+              <span id="asset-summary" role="status">正在读取素材…</span
+              ><button id="rename-collection" class="tool-button hidden" aria-label="重命名集合" title="重命名集合"><svg class="icon"><use href="#edit" /></svg></button
+              ><button id="delete-collection" class="tool-button hidden" aria-label="删除集合" title="删除集合"><svg class="icon"><use href="#trash" /></svg></button>
+              <div class="history-actions"><button id="library-undo" class="tool-button" title="撤销（⌘/Ctrl Z）" aria-label="撤销" disabled><svg class="icon"><use href="#undo"/></svg></button><button id="library-redo" class="tool-button" title="重做（⌘/Ctrl Shift Z）" aria-label="重做" disabled><svg class="icon"><use href="#redo"/></svg></button></div>
+            </div>
+            <div class="library-toolbar library-command-row">
+              <label class="toggle library-select-all"><input type="checkbox" id="select-assets" />全选</label>
+              <label class="search"
+                ><svg class="icon"><use href="#search" /></svg
+                ><input
+                  id="asset-search"
+                  type="search"
+                  placeholder="搜索文件名"
+                  aria-label="搜索素材" /></label
+              > <span id="asset-format-host" class="format-filter-host"></span>
+              <select id="sample-method-filter" class="hidden" aria-label="按处理类型查看"><option value="">全部处理类型</option></select>
+              <select id="asset-sort" aria-label="排序依据">
+                <option value="newest">导入时间</option><option value="name">文件名</option><option value="size">文件大小</option>
+              </select>
+              <button id="asset-sort-direction" class="tool-button sort-direction" aria-label="降序" title="降序" aria-pressed="true"><svg class="icon"><use href="#down" /></svg></button>
+              <button id="refresh-examples" class="tool-button hidden" aria-label="刷新样片" title="刷新样片"><svg class="icon"><use href="#refresh" /></svg></button>
+              <div class="segmented">
+                <button id="grid-view" class="tool-button" aria-label="网格视图" title="网格视图" aria-pressed="true">
+                  <svg class="icon"><use href="#grid" /></svg></button
+                ><button id="list-view" class="tool-button" aria-label="列表视图" title="列表视图" aria-pressed="false">
+                  <svg class="icon"><use href="#list" /></svg>
+                </button>
+              </div>
+              <div class="library-pagination">
+                <button id="asset-previous" class="tool-button" disabled aria-label="上一页" title="上一页"><svg class="icon"><use href="#left" /></svg></button><span id="asset-page">1 / 1</span><button id="asset-next" class="tool-button" disabled aria-label="下一页" title="下一页"><svg class="icon"><use href="#right" /></svg></button>
+              </div>
+              <label class="thumbnail-scale" title="缩略图大小"><svg class="icon"><use href="#grid" /></svg><input
+                id="thumbnail-size"
+                type="range"
+                min="110"
+                max="240"
+                value="158"
+                aria-label="缩略图大小"
+              /><svg class="icon"><use href="#image" /></svg></label>
+            </div>
+            <div id="library-assets" class="library-assets">
+            <div class="asset-actions">
+              <span id="selection-count">未选择素材</span
+              ><button id="asset-details-button" data-feedback="glyph" aria-label="查看图片详情" title="查看图片详情" aria-expanded="false" aria-controls="asset-details" disabled><svg class="icon"><use href="#info" /></svg><span>详情</span></button
+              ><button id="create-from-assets" disabled>新建任务</button
+              ><select id="add-to-task" aria-label="添加到已有任务" disabled>
+                <option value="">添加到任务…</option></select
+              ><select id="add-to-collection" aria-label="加入集合" disabled>
+                <option value="">加入集合…</option></select
+              ><button id="remove-from-collection" class="hidden" disabled>移出集合</button
+              ><button id="trash-assets" disabled>移到回收站</button
+              ><button id="restore-assets" class="hidden" disabled>恢复素材</button>
+            </div>
+            <p id="trash-explanation" class="trash-explanation hidden">选择素材后恢复到图库。</p>
+            <div class="asset-scroll" id="asset-scroll">
+              <div class="asset-grid" id="asset-grid" role="list" aria-label="素材列表"></div>
+              <div class="library-empty hidden" id="library-empty">
+                <svg class="icon"><use href="#image" /></svg>
+                <h2>添加第一组照片</h2>
+                <p></p>
+                <button id="library-import">导入照片</button><small>或拖入文件</small>
+              </div>
+            </div>
+
+          </div>
+          <section id="examples-page" class="examples-page hidden" aria-labelledby="library-title">
+            <p id="example-progress" class="examples-progress" role="status"></p>
+            <div id="example-scroll" class="example-scroll"><div id="example-cards" class="example-cards"></div><p id="example-empty" class="hidden soft">暂无这类示例</p></div>
+          </section>
+          </div>
+          <aside class="asset-details" id="asset-details">
+            <div class="panel-title">
+              素材详情
+              <button
+                class="help-button"
+                data-help="选择一张照片查看尺寸、位深和可读取的拍摄信息。缺失的字段以 — 显示。"
+                aria-label="素材详情说明"
+              >
+                ?</button
+              ><button id="close-asset-detail" data-feedback="glyph" aria-label="关闭素材详情"><svg class="icon"><use href="#close" /></svg></button>
+            </div>
+            <div id="asset-detail"><p class="soft">选择素材以查看详情</p></div>
+          </aside>
+        </section>
+        <div class="main-layout hidden" id="task-page">
+          <aside class="sidebar" id="sidebar" aria-label="处理模块">
+            <div class="sidebar-rail" id="sidebar-rail" inert aria-label="常用工具"><button id="sidebar-expand" aria-label="展开工具栏" title="展开工具栏（L）"><svg class="icon"><use href="#right" /></svg></button><button data-quick-method="develop" aria-label="照片调整" title="照片调整"><svg class="icon"><use href="#settings" /></svg></button><button data-quick-method="photo_cull" aria-label="自动选片" title="自动选片"><svg class="icon"><use href="#image" /></svg></button><button data-quick-method="frame_select" aria-label="帧质量评估" title="帧质量评估"><svg class="icon"><use href="#grid" /></svg></button></div>
+            <div class="sidebar-content" id="sidebar-content">
+            <div class="panel-title"><span>工具</span><small id="module-count">25</small><button id="sidebar-collapse" class="quiet-button" aria-label="收起工具栏" title="收起工具栏（L）"><svg class="icon"><use href="#left" /></svg></button></div>
+
+            <label class="search"
+              ><svg class="icon"><use href="#search" /></svg
+              ><input
+                id="module-search"
+                type="search"
+                placeholder="搜索模块"
+                aria-label="搜索处理模块"
+              /><kbd>/</kbd></label
+            >
+            <div class="category-row hidden" id="categories"></div>
+            <div hidden><select id="scene-select" aria-label="选择处理场景"></select></div><nav class="modules" id="modules" aria-label="处理工具"></nav>
+            <div class="sidebar-footer">
+              <span class="dot"></span><span id="system">连接引擎…</span
+              ><small id="performance-label">—</small>
+            </div>
+            </div>
+          </aside>
+          <main class="document-area" id="document-area">
+            <div class="doc-head"><button id="workflow-method" class="workflow-method" title="选择其他处理"><span></span><svg class="icon"><use href="#down" /></svg></button><div class="mobile-module"><select id="mobile-module" aria-label="处理模块"></select></div>
+              <div class="document-name">
+                <svg class="icon"><use href="#image" /></svg
+                ><span id="document-title">未添加素材</span>
+              </div>
+              <div class="history-actions"><button id="undo-action" class="tool-button" title="撤销（⌘/Ctrl Z）" aria-label="撤销" disabled><svg class="icon"><use href="#undo"/></svg></button><button id="redo-action" class="tool-button" title="重做（⌘/Ctrl Shift Z）" aria-label="重做" disabled><svg class="icon"><use href="#redo"/></svg></button></div>
+              <div class="view-switch" id="view-switch">
+                <button data-view="original" class="active">原图</button
+                ><button data-view="result" disabled>结果</button
+                ><button data-view="compare" disabled>对比</button>
+              </div>
+              <div class="compare-options hidden" id="compare-options" role="group" aria-label="对比方向">
+                <button id="compare-direction" class="tool-button" aria-label="上下分屏" aria-pressed="false" title="切换为上下分屏"><svg class="icon" aria-hidden="true"><use href="#split" /></svg></button>
+                <button id="compare-swap" class="tool-button" aria-label="交换左右" title="交换左右"><svg class="icon" aria-hidden="true"><use href="#swap" /></svg></button>
+              </div>
+              <button id="hold-result" class="tool-button" aria-label="按住查看原图" title="按住查看原图" aria-keyshortcuts="\" disabled><svg class="icon"><use href="#eye" /></svg></button>
+              <button id="inspector-toggle" class="tool-button" aria-label="阶段检查" title="打开当前阶段检查">
+                <svg class="icon"><use href="#settings" /></svg>
+              </button>
+              <div class="workflow-heading-actions"><button id="import-summary" class="tool-button" aria-label="素材检查" title="查看素材检查"><svg class="icon"><use href="#info" /></svg></button><button id="workflow-strip" class="tool-button" aria-label="显示或隐藏素材条" aria-pressed="true" title="显示或隐藏素材条"><svg class="icon"><use href="#film"/></svg></button><button id="workflow-focus" class="tool-button" aria-label="最大化画布" aria-pressed="false" title="最大化画布"><svg class="icon"><use href="#maximize"/></svg></button></div>
+            </div>
+            <div class="canvas-wrap" id="drop-target">
+              <section id="selection-result" class="selection-result hidden" aria-label="选片结果"></section>
+              <section id="review-canvas" class="review-canvas hidden" aria-label="阶段产物检查">
+                <div class="review-toolbar"><span id="review-caption"></span><button id="review-fit">适应</button><button id="review-actual">1:1</button><a id="review-full" target="_blank" rel="noopener">原尺寸</a><button id="review-close" aria-label="返回主画布" title="返回主画布">×</button></div>
+                <div class="review-image-scroll"><div id="review-image-wrap"><img id="review-image" alt="实际阶段检查产物" draggable="false"><img id="review-before" class="hidden" alt="对齐前叠加产物" draggable="false"><div id="review-crop" class="hidden" aria-hidden="true"></div></div></div>
+                <div id="review-replay-tools" class="review-replay-tools hidden"><button id="review-replay">回放</button><input id="review-position" type="range" min="0" max="100" value="100" aria-label="对齐前后观察位置"></div>
+              </section>
+              <div class="viewer-tools" aria-label="预览工具">
+                <button id="zoom-fit" title="适应画布（F）" aria-label="适应画布">
+                  <svg class="icon"><use href="#fit" /></svg>
+                </button>
+                <button id="zoom-out" title="缩小（−）" aria-label="缩小">
+                  <svg class="icon"><use href="#minus" /></svg>
+                </button>
+                <button id="zoom-in" title="放大（+）" aria-label="放大">
+                  <svg class="icon"><use href="#plus" /></svg>
+                </button>
+                <button id="zoom-actual" title="预览像素 100%">1:1</button>
+              </div>
+              <div class="empty" id="empty">
+                <svg class="empty-symbol icon"><use href="#aperture" /></svg>
+                <h1>打开照片序列</h1>
+                <p>选择照片，开始处理。</p>
+                <button id="empty-import">
+                  <svg class="icon"><use href="#plus" /></svg>打开本地照片
+                  <kbd>⌘ O</kbd>
+                </button>
+                <small>或将文件拖入画布 · NEF / RAW / TIFF / JPEG / PNG</small>
+              </div>
+              <div class="viewer hidden" id="viewer">
+                <div class="image-stage" id="image-stage">
+                  <canvas id="mask-overlay" class="mask-overlay hidden" aria-label="局部调整画布"></canvas>
+                  <img id="base-image" alt="原始照片" draggable="false" />
+                  <div class="overlay hidden" id="overlay">
+                    <img id="result-image" alt="处理结果" draggable="false" />
+                    <img id="edit-image" class="hidden" alt="当前调整" draggable="false" />
+                  </div>
+                  <div id="compare-line" class="compare-line hidden" role="slider" tabindex="0" aria-label="前后对比分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" title="拖动比较 · 方向键微调 · 双击居中"></div>
+                </div>
+                <video
+                  id="result-video"
+                  class="media-result hidden"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="处理输出视频"
+                ></video>
+                <iframe
+                  id="result-html"
+                  class="media-result hidden"
+                  sandbox="allow-scripts"
+                  title="交互输出预览"
+                ></iframe>
+                <div id="compare-labels" class="compare-labels hidden">
+                  <span>原图</span><span>处理结果</span>
+                </div>
+              </div>
+              <section id="run-monitor" class="run-monitor hidden" aria-label="当前运行状态">
+                <div class="run-orbit" aria-hidden="true">
+                  <svg viewBox="0 0 40 40">
+                    <circle class="orbit-track" cx="20" cy="20" r="16" />
+                    <circle class="orbit-arc" cx="20" cy="20" r="16" />
+                    <path d="M14 20l4 4 8-9" class="orbit-check" /></svg
+                  ><span></span>
+                </div>
+                <div class="run-monitor-body">
+                  <div class="run-monitor-heading">
+                    <b id="run-phase"></b><span id="run-time"></span>
+                  </div>
+                  <p id="run-detail"></p>
+                  <div id="run-stages" class="run-stages" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <button id="run-monitor-jobs" title="在任务中心查看运行">
+                  <svg class="icon"><use href="#right" /></svg>
+                </button>
+              </section>
+              <div id="preview-loading" class="preview-loading hidden" role="status">
+                <span></span>正在生成预览
+              </div>
+              <div class="canvas-note" id="canvas-note">等待导入照片</div>
+              <span class="zoom-label" id="zoom-label">适应画布</span>
+            </div>
+
+            <div class="sequence-toolbar">
+              <label class="toggle" title="选择可见照片"><input id="select-sequence" type="checkbox" /><b id="asset-count">0</b></label>
+              <select id="sequence-filter" aria-label="筛选序列"><option value="all">全部照片</option><option value="picked">已选用</option><option value="unflagged">未标记</option><option value="rejected">已拒绝</option><option value="rated">三星及以上</option><option value="included">参与处理</option><option value="excluded">已排除</option></select>
+              <div id="sequence-rating" class="rating-control" role="group" aria-label="设置星级"></div>
+              <div id="sequence-flag" class="flag-control" role="group" aria-label="设置选片标记"><button data-flag="pick" title="选用（P）" aria-label="选用"><svg class="icon"><use href="#flag"/></svg></button><button data-flag="reject" title="拒绝（X）" aria-label="拒绝"><svg class="icon"><use href="#close"/></svg></button><button data-flag="" title="清除标记（U）" aria-label="清除标记">—</button></div>
+              <span id="sequence-visible" class="soft tiny"></span>
+              <div class="sequence-navigation"><button id="previous-photo" aria-label="上一张" title="上一张（←）"><svg class="icon"><use href="#left"/></svg></button><span id="photo-position">— / —</span><button id="next-photo" aria-label="下一张" title="下一张（→）"><svg class="icon"><use href="#right"/></svg></button></div>
+              <button id="sequence-more" title="素材管理" aria-label="素材管理" popovertarget="sequence-tools">⋯</button>
+              <button id="append-assets" title="从图库添加素材" aria-label="添加素材"><svg class="icon"><use href="#plus"/></svg></button>
+            </div>
+            <div id="sequence-tools" class="sequence-tools" popover>
+              <input id="sequence-search" type="search" placeholder="文件名或标签" aria-label="搜索任务素材">
+              <div class="sequence-actions"><button id="include-sequence">参与 / 排除</button><button id="sequence-tags">标签</button><button id="remove-sequence" title="仅移出当前任务，图库中仍可使用（Delete）">移出任务</button></div>
+              <div class="sequence-actions"><button id="sequence-left" title="选中素材前移">前移</button><button id="sequence-right" title="选中素材后移">后移</button><select id="sequence-sort" aria-label="调整序列顺序"><option value="manual">手动顺序</option><option value="name">文件名</option><option value="rating">星级优先</option></select></div>
+              <span id="sequence-help" data-explain="移出任务只影响当前序列；照片仍在图库中。图库回收站用于收纳暂时不用的照片，支持恢复，已有任务仍可访问。拖动缩略图排序，⌘/Ctrl 点击多选，Shift 点击选择区间。"></span>
+              <span id="batch-state" class="soft tiny"></span>
+            </div>
+            <div class="filmstrip" id="filmstrip" aria-label="照片序列"></div>
+            <div class="run-bar">
+              <span id="action-status" role="status">添加素材后开始处理</span>
+              <div
+                class="job-progress hidden"
+                id="job-progress"
+                role="progressbar"
+                aria-label="本阶段进度"
+              >
+                <span></span>
+              </div>
+              <button id="cancel-button" class="hidden">取消运行</button
+              ><button id="process-button" class="accent-btn" disabled>
+                <svg class="icon"><use href="#play" /></svg>开始处理
+                <kbd>⌘ ↵</kbd>
+              </button>
+            </div>
+          </main>
+        </div>
+        <aside id="dock-right" class="dock-right empty-dock" aria-label="照片与参数"></aside>
+        <div id="dock-bottom" class="dock-bottom empty-dock" aria-label="底部停靠面板"></div>
+      </div>
+      <footer class="bottom">
+        <button id="log-toggle">
+          <svg class="icon"><use href="#terminal" /></svg>日志 <span id="log-count">0</span></button
+        ><span id="bottom-summary" role="status">准备就绪</span
+        ><span id="save-status">工作区已保存</span
+        ><span class="keyboard-hint">⌘ O 导入 · ⌘ ↵ 处理 · F 适应</span>
+      </footer>
+      <div id="floating-root">
+        <section
+          data-panel="parameters"
+          data-task-panel
+          data-title="调整"
+          data-default="right"
+          id="inspector"
+          class="workspace-panel"
+        >
+          <div class="panel-body">
+            <div id="workflow-check"><nav id="workflow-stages" class="workflow-stages" aria-label="处理阶段"></nav><h2 id="workflow-check-title">检查当前阶段</h2><p id="workflow-check-copy" class="soft"></p><p id="workflow-version" class="version-notice hidden"></p></div>
+            <div id="workflow-inputs" class="workflow-inputs hidden"></div>
+            <section id="workflow-process" class="workflow-process hidden" aria-label="处理过程">
+              <div class="workflow-process-head"><span class="phase-indicator" aria-hidden="true"></span><div><b id="workflow-phase"></b><p id="workflow-progress-message" role="status" aria-live="polite"></p><small id="workflow-process-note"></small></div></div>
+              <label id="workflow-process-version" class="process-version hidden"><span>运行版本</span><select id="process-run" aria-label="回看处理版本"></select></label>
+              <ol id="workflow-process-steps" class="process-steps" aria-label="引擎已报告的阶段"></ol>
+              <p id="workflow-process-observe" class="process-observe"></p>
+              <div id="workflow-process-actions" class="process-actions"></div>
+              <div id="workflow-process-log" class="process-log hidden"><details><summary>最近引擎记录 <span id="workflow-process-log-count"></span></summary><ol id="workflow-process-log-list"></ol></details></div>
+            </section>
+            <div id="workflow-preparation" class="hidden"><div id="preparation-flow"></div></div><div id="candidate-review" class="hidden"></div>
+            <div id="inspector-tabs" hidden><button data-tab="settings" class="active">参数</button></div>
+            <section id="tab-settings" class="tab-panel">
+              <h2
+                id="settings-title"
+                data-explain="每次处理使用提交时的参数。"
+              >
+                曝光融合
+              </h2>
+              <div id="photo-editor" class="hidden"></div>
+              <button id="module-reference" class="quiet-button module-reference">拍摄条件与用法</button>
+              <details class="processing-options"><summary>处理设置</summary><div class="property-row">
+                <span
+                  data-explain="预览和标准尺寸适合快速比较；原始尺寸保留输入分辨率，需要更多内存。"
+                  >输出尺寸</span
+                ><select id="resolution">
+                  <option value="1600">1600 px · 预览</option>
+                  <option value="3200" selected>3200 px · 标准</option>
+                  <option value="0">原始尺寸</option>
+                </select>
+              </div>
+              <div class="property-row" id="fps-field">
+                <span>视频帧率</span
+                ><select id="fps">
+                  <option>24</option>
+                  <option>25</option>
+                  <option>30</option>
+                </select>
+              </div>
+              <div
+                id="alignment-options" class="toggle-group"
+                data-explain="自动对齐补偿平移、旋转、轻微缩放与倾斜。曝光融合和焦点堆栈默认开启；公共区域裁剪去除空边。明显视差或主体移动需要重新选片。"
+              >
+                <label class="toggle"
+                  ><input id="auto-align" type="checkbox" checked />自动对齐</label
+                ><label class="toggle"
+                  ><input id="auto-crop" type="checkbox" checked />公共区域裁剪</label
+                ><label class="toggle"
+                  ><input id="size-match" type="checkbox" checked />尺寸匹配</label
+                >
+              </div>
+              <p class="notice hidden" id="precision-notice">
+                16 位线性合成。TIFF 输入需确认线性 RGB；预览统一转换为 sRGB 显示，导出保留线性 16
+                位数据。
+              </p>
+              </details><div id="processing-parameter-title" class="section-label processing-parameter-title">
+                参数
+                <button id="reset-parameters" title="恢复当前模块的推荐参数">重置</button>
+              </div>
+              <div id="algorithm-params" class="algorithm-params"></div>
+
+              <details class="analysis-details hidden" id="analysis-details"><summary>分析记录</summary><div id="scene-analysis" class="scene-analysis" aria-live="polite"></div></details>
+              <div id="astro-inputs" class="hidden"></div>
+            </section>
+
+
+          </div>
+        </section>
+<section data-panel="import-review" data-title="素材检查" class="workspace-panel hidden"><div class="panel-body">            <section id="tab-inspect" class="tab-panel">
+
+              <div class="property-row"><span>处理模块</span><b id="inspected-module">—</b></div>
+              <div class="property-row"><span>已导入</span><b id="inspected-count">0 张</b></div>
+              <div id="preflight" class="preflight"></div>
+
+            </section></div></section>
+        <section data-panel="capture-reference" data-title="拍摄条件" class="workspace-panel hidden"><div class="panel-body">            <section id="tab-capture" class="tab-panel">
+              <h2 id="capture-title">拍摄参考</h2>
+              <p id="capture-summary" class="soft"></p>
+              <ol id="capture-tips" class="capture-tips"></ol>
+              <div class="section-label">素材条件</div>
+              <div id="capture-checks"></div>
+            </section></div></section><section
+          data-panel="information"
+          data-task-panel
+          data-title="照片信息"
+          data-default="right"
+          class="workspace-panel"
+        >
+          <div class="panel-body">
+            <div class="information-tabs" role="tablist" aria-label="照片面板"><button role="tab" data-info-tab="histogram" aria-selected="true">直方图</button><button role="tab" data-info-tab="details" aria-selected="false">信息</button><button role="tab" data-info-tab="results" aria-selected="false">结果</button></div>
+            <section class="histogram-panel" data-info-page="histogram">
+              <div class="histogram-title">
+                <span
+                  data-explain="当前预览的 RGB 明暗与通道分布。"
+                  >预览直方图</span
+                ><small id="histogram-caption">RGB</small>
+              </div>
+              <canvas id="histogram" width="552" height="112"></canvas>
+              <div id="histogram-channels" class="histogram-channels" role="group" aria-label="直方图通道"><button data-channel="rgb" aria-pressed="true">RGB</button><button data-channel="luminance" aria-pressed="false">亮度</button><button data-channel="red" aria-pressed="false">R</button><button data-channel="green" aria-pressed="false">G</button><button data-channel="blue" aria-pressed="false">B</button></div>
+              <div id="histogram-clipping" class="histogram-clipping" title="当前预览中任一通道达到 0 或 255 的像素比例"></div>
+              <div class="image-metadata" id="image-metadata">
+                <span>—</span>
+              </div>
+            </section>
+            <div id="photo-information" class="photo-information hidden" data-info-page="details">选择照片查看信息</div><div id="information-results" data-info-page="results" class="hidden"></div>
+          </div>
+        </section>
+        <section
+          data-panel="output"
+          data-task-panel
+          data-title="输出文件"
+          data-default="right"
+          class="workspace-panel"
+        >
+          <div class="panel-body">
+            <div id="result-list" class="result-list">
+              <p class="soft">完成处理后，成品会出现在这里。</p>
+            </div>
+          </div>
+        </section>
+        <section
+          id="jobs-page" data-panel="jobs"
+          data-title="任务中心"
+          data-default="float"
+          class="workspace-panel hidden"
+        >
+          <div class="panel-body">
+            <header class="jobs-heading"><div><h1>任务中心</h1><p id="jobs-summary" class="soft"></p></div><button id="jobs-back" class="quiet-button">返回工作区</button></header>
+            <div class="center-toolbar"><div class="jobs-views"></div><input id="job-search" type="search" placeholder="搜索任务或模块" aria-label="搜索任务历史">
+              <select id="job-filter" aria-label="筛选运行记录">
+                <option value="">全部记录</option>
+                <option value="active">进行中</option>
+                <option value="finished">已完成</option>
+                <option value="failed">失败</option>
+                <option value="cancelled">已取消</option>
+                <option value="interrupted">已中断</option></select
+              ><button id="refresh-history">刷新</button><span id="job-total"></span>
+            </div>
+            <div id="recent-jobs" class="recent-jobs"></div><div id="saved-tasks" class="saved-tasks hidden"></div>
+          </div>
+        </section>
+        <section
+          data-panel="logs"
+          data-title="任务日志"
+          data-default="bottom"
+          class="workspace-panel hidden"
+        >
+          <div class="panel-body"><pre id="log-content">暂无记录</pre></div>
+        </section>
+        <section
+          data-panel="settings"
+          data-title="设置"
+          data-default="float"
+          class="workspace-panel hidden"
+        >
+          <div class="panel-body settings-body">
+            <section class="settings-group">
+              <h3>外观</h3>
+              <label class="field"><span>语言</span><select id="language-select" aria-label="Language"><option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
+              <label class="field"
+              ><span>主题</span
+              ><select id="theme-select" aria-label="界面主题">
+                <option value="dark">深色</option>
+                <option value="light">浅色</option>
+                <option value="system">跟随系统</option>
+              </select></label
+            >
+              <label class="settings-row"><span>显示示例照片</span><input id="show-examples" type="checkbox" checked /></label>
+              <div class="settings-row"><span>面板布局</span><button id="settings-reset-layout">恢复默认</button></div>
+            </section>
+            <section class="settings-group">
+              <h3>计算与缓存</h3>
+              <label class="field"
+                ><span>计算策略</span
+                ><select id="performance-mode" aria-label="计算性能策略">
+                  <option value="auto">自动</option>
+                  <option value="eco">节能</option>
+                  <option value="balanced">均衡</option>
+                  <option value="performance">高性能</option>
+                </select></label
+              >
+              <p id="performance-hint" class="soft tiny">正在检测计算设备。</p>
+              <div class="settings-row"><p class="soft tiny" id="cache-information" role="status">正在读取缓存状态。</p><button id="cache-clear">清理解码缓存</button></div>
+            </section>
+            <details class="settings-group">
+              <summary>快捷键</summary>
+              <dl class="shortcuts">
+              <dt>撤销 / 重做</dt><dd>⌘ / Ctrl Z · ⇧ ⌘ / Ctrl Z · Ctrl Y</dd>
+              <dt>星级 / 清除星级</dt><dd>1–5 / 0</dd>
+              <dt>选用 / 拒绝 / 清除标记</dt><dd>P / X / U</dd>
+              <dt>移出任务</dt><dd>Delete / Backspace</dd>
+              <dt>保存任务</dt><dd>⌘ / Ctrl S</dd>
+              <dt>导入照片</dt>
+              <dd>⌘ / Ctrl O</dd>
+              <dt>新建任务</dt>
+              <dd>⌘ / Ctrl T</dd>
+              <dt>开始处理</dt>
+              <dd>⌘ / Ctrl ↵</dd>
+              <dt>切换任务</dt>
+              <dd>Alt ← / →</dd>
+              <dt>切换照片</dt>
+              <dd>← / →</dd>
+              <dt>适应画布</dt>
+              <dd>F</dd>
+              <dt>收起 / 展开工具栏</dt>
+              <dd>L</dd>
+              <dt>关闭对话框</dt>
+              <dd>Esc</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
+      </div>
+      <input
+        id="file-input"
+        type="file"
+        multiple
+        accept=".jpg,.jpeg,.png,.tiff,.tif,.webp,.nef,.nrw,.cr2,.cr3,.arw,.dng,.raf,.orf,.rw2,.pef,.fits,.fit,.fts"
+        hidden
+      />
+      <dialog id="close-task-dialog" aria-labelledby="close-task-title"><h2 id="close-task-title">保存任务后关闭？</h2><p id="close-task-copy"></p><p class="soft tiny">放弃更改将丢失未保存的草稿。</p><div class="dialog-actions"><button id="close-task-cancel">取消</button><button id="close-task-discard">放弃更改</button><button id="close-task-save" class="accent-btn">保存并关闭</button></div></dialog>
+      <dialog id="switch-tool-dialog" aria-labelledby="switch-tool-title" aria-describedby="switch-tool-copy">
+        <h2 id="switch-tool-title"></h2>
+        <p id="switch-tool-copy" class="soft"></p>
+        <div class="tool-switch-options">
+          <button id="switch-tool-new" class="tool-switch-choice"><span class="tool-switch-icon" aria-hidden="true">＋</span><span><b>保存并新建任务</b><small id="switch-tool-new-copy"></small></span><span class="tool-switch-arrow" aria-hidden="true">↗</span></button>
+          <button id="switch-tool-current" class="tool-switch-choice"><span class="tool-switch-icon" aria-hidden="true">⇄</span><span><b>在当前任务切换</b><small>各工具的参数与结果分别保留，随时切回</small></span><span class="tool-switch-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p id="switch-tool-error" role="alert"></p>
+        <div class="dialog-actions"><span id="switch-tool-status" role="status"></span><button id="switch-tool-cancel">取消</button></div>
+      </dialog>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div id="help-bubble" class="help-bubble hidden" role="tooltip"></div>
+      <div id="tour-layer" class="tour-layer hidden">
+        <svg class="tour-mask" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <mask id="tour-cutout">
+              <rect width="100%" height="100%" fill="white" />
+              <rect id="tour-image-hole" x="0" y="0" width="0" height="0" rx="3" fill="black" /><rect id="tour-mask-hole" x="0" y="0" width="0" height="0" rx="9" fill="black" />
+            </mask>
+          </defs>
+          <rect class="tour-dim" width="100%" height="100%" mask="url(#tour-cutout)" />
+          <rect id="tour-spotlight" x="0" y="0" width="0" height="0" rx="9" />
+        </svg>
+        <div class="tour-blocker"></div>
+        <div class="tour-blocker"></div>
+        <div class="tour-blocker"></div>
+        <div class="tour-blocker"></div>
+        <div id="tour-target-shield"></div>
+        <section
+          id="tour-card"
+          class="tour-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="tour-title"
+          aria-describedby="tour-copy"
+        >
+          <header class="tour-header">
+            <small id="tour-step"></small
+            ><button id="tour-skip" aria-label="关闭使用引导">跳过引导 <span>×</span></button>
+          </header>
+          <div id="tour-art" class="tour-art" aria-hidden="true">
+            <div class="tour-photo-stack">
+              <img src="/studio-assets/assets/examples/landscape-thumb.jpg" alt="" /><img
+                src="/studio-assets/assets/examples/portrait-thumb.jpg"
+                alt=""
+              /><img src="/studio-assets/assets/examples/city-thumb.jpg" alt="" />
+            </div>
+            <div class="tour-art-workflow">
+              <span>素材</span><i></i><span>参数</span><i></i
+              ><span
+                >作品 <svg class="icon"><use href="#check" /></svg
+              ></span>
+            </div>
+          </div>
+          <nav id="tour-progress" class="tour-progress" aria-label="引导步骤"></nav>
+          <div id="tour-content" aria-live="polite" aria-atomic="true">
+            <h2 id="tour-title"></h2>
+            <p id="tour-copy"></p>
+            <div id="tour-hint" class="tour-hint"></div>
+          </div>
+          <div id="tour-models" class="tour-models hidden"></div><footer class="tour-footer">
+            <button id="tour-back">上一步</button><button id="tour-examples">打开示例照片</button
+            ><button id="tour-next" class="accent-btn">认识工作台</button>
+          </footer>
+        </section>
+      </div>
+      <dialog id="name-dialog" aria-labelledby="name-title">
+        <form method="dialog">
+          <h2 id="name-title"></h2>
+          <input id="name-value" maxlength="80" required aria-label="名称" />
+          <div>
+            <button value="cancel" formnovalidate>取消</button
+            ><button value="save" class="accent-btn">保存</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </body>
+</html>

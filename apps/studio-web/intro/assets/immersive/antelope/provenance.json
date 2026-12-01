@@ -1,0 +1,92 @@
+{
+  "author": "Eric Kilby",
+  "source": "https://commons.wikimedia.org/wiki/File:Abstract_Sandstone_Curves.jpg",
+  "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "description": "Abstract Sandstone Curves · Antelope Canyon",
+  "modifications": "PhotoStudio tone curve, radial mask and local exposure; derived assets remain CC BY-SA 2.0",
+  "original_sha256": "d519cb089af9609229a0e30073b55779613e8bb79b917854c8a87bec4ab84e8a",
+  "input": "Embedded original, 2200 × 1467 sRGB. No geometric changes.",
+  "image_size": [
+    2200,
+    1467
+  ],
+  "recipes": {
+    "tone": {
+      "version": 1,
+      "adjustments": {
+        "exposure": 0.0,
+        "contrast": 0.0,
+        "highlights": -15.0,
+        "shadows": 15.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "temperature": -2.0,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "saturation": -4.0
+      },
+      "curves": {},
+      "masks": [],
+      "input_encoding": "srgb",
+      "format": "tiff"
+    },
+    "masked": {
+      "version": 1,
+      "adjustments": {
+        "exposure": 0.0,
+        "contrast": 0.0,
+        "highlights": -15.0,
+        "shadows": 15.0,
+        "whites": 0.0,
+        "blacks": 0.0,
+        "temperature": -2.0,
+        "tint": 0.0,
+        "vibrance": 0.0,
+        "saturation": -4.0
+      },
+      "curves": {},
+      "masks": [
+        {
+          "id": "stone",
+          "name": "岩壁暗部",
+          "enabled": true,
+          "components": [
+            {
+              "type": "radial",
+              "center": [
+                0.58,
+                0.58
+              ],
+              "radius": 0.31,
+              "aspect": 1.48,
+              "hardness": 0.19,
+              "operation": "add"
+            }
+          ],
+          "adjustments": {
+            "exposure": 0.0,
+            "contrast": 0.0,
+            "highlights": 0.0,
+            "shadows": 11.0,
+            "whites": 0.0,
+            "blacks": 3.0,
+            "temperature": 0.0,
+            "tint": 0.0,
+            "vibrance": 0.0,
+            "saturation": -6.0
+          },
+          "opacity": 0.76,
+          "invert": false,
+          "feather": 0.04
+        }
+      ],
+      "input_encoding": "srgb",
+      "format": "tiff"
+    }
+  },
+  "files": {
+    "original.webp": "98490e178829dbc3554e90064c06101155307e1f018f38b06bc0b038bbb09366",
+    "tone.webp": "7478f915982ad522b1e2c2b9ae5700d2af0b824d67176608fbc5d8ba7253edb3",
+    "masked.webp": "c7530ed74c0db426512d1dea8c6832b9e9532a5e29a00001c1ccdb8a1b618b0c"
+  }
+}

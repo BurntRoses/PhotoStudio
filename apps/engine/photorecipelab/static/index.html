@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="description" content="本地计算摄影工作台。导入照片，自动对齐、自动裁剪匹配与生成结果。">
+  <title>PhotoRecipeLab — 计算摄影工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/animations.js" defer></script>
+  <script src="/static/main.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <button id="home" class="brand" type="button" aria-label="返回首页">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="20" cy="20" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 7h6l2 3h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brandcopy"><strong>PhotoRecipeLab</strong><small>Computational Photography Workstation</small></span>
+      </button>
+      <nav class="topnav" aria-label="应用导航">
+        <button class="navlink" id="nav-explore" type="button">工作流</button>
+        <button class="navlink" id="nav-projects" type="button">项目记录</button>
+        <button class="navlink" id="how" type="button">说明</button>
+        <span class="local-state"><i></i><span id="system-label">本地运行</span></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="gallery-page" class="shell gallery-page">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="hero-kicker">COMPUTATIONAL PHOTOGRAPHY</span>
+          <h1>导入一组照片。<br>输出更完整的结果。</h1>
+          <p>从拍摄要求、样例参考，到自动检查、自动对齐、自动裁剪匹配与成品导出，统一完成。</p>
+          <div class="hero-actions">
+            <button id="hero-cta" class="primary-btn" type="button">进入月面帧筛选堆栈</button>
+            <button id="how-inline" class="ghost-btn" type="button">使用说明</button>
+          </div>
+          <div class="hero-meta">
+            <span>本地处理</span><span>不覆盖原图</span><span>Apple Silicon</span>
+          </div>
+        </div>
+        <div class="hero-demo card-surface">
+          <div class="hero-demo-head"><strong>模块演示</strong><span>SVG</span></div>
+          <div class="motion-svg hero-svg" data-scene="moon" data-role="hero" role="img" aria-label="月面堆栈动态原理示意"></div>
+          <div class="hero-demo-foot"><span>月面帧筛选堆栈</span><small>对齐 · 裁剪 · 堆栈</small></div>
+        </div>
+      </section>
+
+      <section class="catalog-section card-surface">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">MODULE DIRECTORY</span>
+            <h2>工作流目录</h2>
+            <p>选择处理类型，再查看拍摄要求与自动处理能力。</p>
+          </div>
+          <div id="count" class="section-count"></div>
+        </div>
+        <div class="filters"><div id="categories" class="category-list" role="group" aria-label="模块分类"></div></div>
+        <div id="recipes" class="recipe-grid" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="projects-page" class="shell projects-page hidden">
+      <div class="projects-heading"><div><span class="section-kicker">PROJECT LIBRARY</span><h1>项目记录</h1><p>任务状态、处理参数、日志与已生成文件，均保存在本机。</p></div><button id="project-refresh" class="ghost-btn" type="button">刷新</button></div>
+      <div class="project-summary"><div class="stat-card"><small>全部任务</small><strong id="project-total">—</strong></div><div class="stat-card"><small>进行中</small><strong id="project-active">—</strong></div><div class="stat-card"><small>已完成</small><strong id="project-finished">—</strong></div></div>
+      <div class="project-bar"><div class="project-filters" id="project-filters" role="group" aria-label="筛选任务"></div><span id="project-notice" role="status"></span></div>
+      <div id="project-list" class="project-list"></div>
+      <div id="project-inspector" class="project-inspector card-surface hidden"><div class="module-head"><div><span class="section-kicker">PROJECT OUTPUT</span><h2 id="project-detail-title">结果预览</h2></div><button id="close-inspector" class="ghost-btn small" type="button">收起</button></div><div id="project-detail-content"></div><details class="log-details"><summary>处理日志</summary><pre id="project-log" class="log-output"></pre></details></div>
+    </section>
+
+    <section id="recipe-page" class="shell detail hidden">
+      <nav class="breadcrumbs" aria-label="面包屑"><button id="back" type="button">模块目录</button><span>/</span><span id="breadcrumb-current"></span></nav>
+      <section class="detail-hero">
+        <div class="detail-copy card-surface">
+          <span id="detail-tag" class="detail-tag"></span>
+          <h1 id="detail-title"></h1>
+          <p id="detail-subtitle" class="detail-subtitle"></p>
+          <div class="meta-grid">
+            <div><span class="meta-label">建议素材</span><strong id="detail-shots"></strong></div>
+            <div><span class="meta-label">输出内容</span><strong id="detail-output"></strong></div>
+          </div>
+          <p class="detail-principle" id="detail-principle"></p>
+        </div>
+        <div class="detail-demo card-surface">
+          <div class="stage-frame">
+            <div id="detail-motion" class="motion-svg detail-svg" data-role="detail" data-scene="moon" role="img" aria-label="摄影处理原理动态演示"></div>
+            <span class="stage-demo-label">原理动画 · 非实拍结果</span>
+          </div>
+          <div class="motion-console">
+            <div class="motion-row"><strong id="motion-step">处理流程</strong><span id="motion-frame">01 / 03</span></div>
+            <input id="motion-seek" type="range" min="0" max="1000" value="0" aria-label="拖动演示进度">
+            <div class="motion-row bottom"><div id="motion-phases" class="phase-list"></div><button id="motion-toggle" class="mini-btn" type="button">暂停</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="left-column">
+          <section class="module-card card-surface">
+            <div class="module-head"><div><span class="section-kicker">CAPTURE</span><h2>拍摄要求</h2></div></div>
+            <div id="guide-steps" class="guide-steps"></div>
+          </section>
+          <section class="module-card card-surface">
+            <div class="module-head"><div><span class="section-kicker">INPUT CHECK</span><h2>素材条件</h2></div></div>
+            <div id="guide-checks" class="requirements"></div>
+            <div id="detail-alert" class="condition-note"></div>
+          </section>
+          <section class="module-card card-surface">
+            <div class="module-head">
+              <div><span class="section-kicker">REFERENCE</span><h2>参考图库</h2></div>
+              <button id="toggle-search" class="ghost-btn small" type="button">打开</button>
+            </div>
+            <div id="reference-search" class="reference-search hidden">
+              <div class="searchrow"><input type="search" id="search-query" placeholder="输入关键词" aria-label="搜索参考图"><button id="search-btn" class="ghost-btn small" type="button">搜索</button></div>
+              <p class="footnote">Wikimedia Commons · 下载前请核对作者与许可</p>
+              <div id="reference-status" class="mini-status" role="status"></div>
+              <div id="reference-results" class="reference-results"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="processor card-surface" id="processor">
+          <div class="module-head"><div><span class="section-kicker">PROCESS</span><h2>导入与生成</h2></div></div>
+          <div class="progress-tabs" aria-label="制作进度"><span id="stage-1" class="stage active"><i>1</i>导入</span><span class="stage-line"></span><span id="stage-2" class="stage"><i>2</i>检查</span><span class="stage-line"></span><span id="stage-3" class="stage"><i>3</i>输出</span></div>
+          <div id="upload-area" class="upload-area" role="button" tabindex="0" aria-label="点击或拖入照片">
+            <div class="upload-graphic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 38l9-10 8 8 7-6 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <strong>拖入照片或点击选择</strong>
+            <span>支持 JPEG、PNG、TIFF 与常见 RAW</span>
+            <small>需要多张的处理模块将自动检查数量与尺寸</small>
+            <input type="file" id="photo-input" accept=".jpg,.jpeg,.png,.tif,.tiff,.webp,.bmp,.nef,.nrw,.cr2,.cr3,.arw,.dng,.raf,.orf,.rw2,.pef" multiple hidden>
+          </div>
+          <div id="orline" class="orline"><span>或</span></div>
+          <button id="try-demo" class="secondary-btn" type="button">试用示例数据</button>
+          <div id="thirdparty-dataset" class="dataset hidden"><a href="https://eth3d.ethz.ch/datasets" target="_blank" rel="noopener noreferrer">获取 3D 重建练习照片 ↗</a><small>ETH3D · 请自行核对许可</small></div>
+          <div id="selection" class="selection hidden">
+            <div class="selection-title"><strong id="file-count"></strong><button id="change-files" class="ghost-btn small" type="button">重新选择</button></div>
+            <div id="preview-strip" class="preview-strip"></div>
+            <div id="check-status" class="check-status"></div>
+          </div>
+
+          <details class="advanced" open>
+            <summary>处理设置</summary>
+            <div class="fields">
+              <label>分辨率<select id="resolution"><option value="1600">快速 · 1600 px</option><option value="3200" selected>标准 · 3200 px</option><option value="0">原始尺寸</option></select></label>
+              <label id="fps-setting">视频帧率<select id="fps"><option value="24" selected>24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select></label>
+            </div>
+            <div class="option-grid">
+              <label class="switch"><input type="checkbox" id="size-match" checked><span></span><div><strong>尺寸匹配</strong><small>等比例缩放，必要时小范围居中裁剪</small></div></label>
+              <label class="switch"><input type="checkbox" id="align-auto" checked><span></span><div><strong>自动对齐</strong><small>对齐同一主体，减少机位微偏差</small></div></label>
+              <label class="switch"><input type="checkbox" id="crop-auto" checked><span></span><div><strong>自动裁剪匹配</strong><small>按公共有效区域自动裁剪边缘</small></div></label>
+            </div>
+            <div id="special-params" class="special-params hidden">
+              <div class="special-head"><strong>算法参数</strong><small id="special-note"></small></div>
+              <div id="special-fields" class="special-fields"></div>
+            </div>
+          </details>
+
+          <button id="start" class="primary-btn wide" type="button" disabled>导入素材后开始</button>
+          <div id="job-status" class="job-status" role="status" aria-live="polite"></div>
+          <details id="current-log-details" class="log-details hidden"><summary>处理日志</summary><pre id="current-log" class="log-output"></pre></details>
+          <div id="results" class="results hidden"></div>
+          <p class="privacy-note">所有处理在本机完成，不会覆盖原文件。</p>
+        </section>
+      </section>
+
+      <div class="detail-next"><button id="detail-next" class="ghost-btn" type="button">返回模块目录</button></div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><span>PhotoRecipeLab</span><span>Local-first Computational Photography</span><span>v0.5</span></footer>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <div class="dialog-header"><h2>使用说明</h2><button id="close-help" type="button" aria-label="关闭帮助">关闭</button></div>
+    <div class="help-body">
+      <p>先选择处理模块，再根据拍摄要求准备照片。</p>
+      <p>导入后系统会做基础检查，并可在支持的模块中启用自动对齐与自动裁剪匹配。</p>
+      <p>参考图库仅用于查看作品与下载授权素材；不同来源的网络照片通常不能直接当作同一序列处理。</p>
+      <p>双击 <code>启动 PhotoRecipeLab.command</code> 即可运行。本工具默认在 <code>127.0.0.1:8765</code> 提供本地界面。</p>
+    </div>
+    <button class="primary-btn wide" id="help-done" type="button">知道了</button>
+  </dialog>
+</body>
+</html>

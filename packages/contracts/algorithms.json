@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0",
+  "modules": [
+    {
+      "id": "hdr_fusion",
+      "name": "包围曝光融合",
+      "category": "曝光",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "曝光包围照片 / 2–7 张",
+      "output_hint": "输出 SDR 融合图及配准报告，移动物体不允许出现大块双边重影",
+      "shot_guidance": [
+        "机位固定，开启曝光包围。",
+        "光圈、对焦与 ISO 保持不变。",
+        "建议拍摄 −2 / 0 / +2 EV，避免画面内主体明显移动。"
+      ],
+      "preflight_checks": [
+        "同一构图",
+        "曝光存在差异",
+        "至少一张保留高光与阴影细节"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "focus",
+      "name": "焦点堆栈",
+      "category": "堆栈",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同构图不同焦点照片 / 8–100 张",
+      "output_hint": "输出景深扩展图及每层获选的可信度可视化",
+      "shot_guidance": [
+        "三脚架固定机位，使用手动曝光。",
+        "从最近焦点逐步移动到最远焦点。",
+        "相邻焦平面保持轻微重叠，主体不要移动。"
+      ],
+      "preflight_checks": [
+        "焦点覆盖完整主体",
+        "构图一致",
+        "光线稳定"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "moon",
+      "name": "月面帧筛选堆栈",
+      "category": "天文",
+      "min_photos": 4,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "月面同倍率连拍或视频提帧 / 20–1000 帧",
+      "output_hint": "输出堆栈照片与最佳帧比例及位移质量曲线",
+      "shot_guidance": [
+        "使用长焦或望远镜，精准手动对焦。",
+        "短快门连续拍摄，避免月面高光过曝。",
+        "让月面始终处于相近大小与位置。"
+      ],
+      "preflight_checks": [
+        "月面不过曝",
+        "月亮大小相近",
+        "至少 4 张清晰可用"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "median",
+      "name": "中位数背景恢复",
+      "category": "时间",
+      "min_photos": 3,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "固定场景时间序列 / 5–50 张",
+      "output_hint": "输出背景恢复图与遮挡覆盖率估计",
+      "shot_guidance": [
+        "固定机位与构图。",
+        "让遮挡主体的人或车在不同位置出现。",
+        "曝光尽量一致。"
+      ],
+      "preflight_checks": [
+        "背景固定",
+        "遮挡位置发生变化",
+        "关键主体没有被长期遮挡"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "average",
+      "name": "时间平均合成",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "固定机位连续序列 / 8–100 张",
+      "output_hint": "输出模拟长曝光及帧平均强度参数",
+      "shot_guidance": [
+        "固定相机、曝光与焦点。",
+        "连续拍摄水流、云层或车流。",
+        "帧数越多，运动越平滑。"
+      ],
+      "preflight_checks": [
+        "机位固定",
+        "曝光近似一致",
+        "画面内有持续运动主体"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "max",
+      "name": "亮值轨迹合成",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "固定机位连续夜景 / 20–500 张",
+      "output_hint": "输出光轨图并支持热像素移除",
+      "shot_guidance": [
+        "三脚架固定机位，连续拍摄。",
+        "曝光固定，减少帧间空档。",
+        "星轨尽量避开严重光污染与月光干扰。"
+      ],
+      "preflight_checks": [
+        "机位稳定",
+        "每帧不过曝",
+        "保留完整时间顺序"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "panorama",
+      "name": "全景拼接",
+      "category": "几何",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "相邻视角有足够重叠的照片 / 3–40 张",
+      "output_hint": "输出无明显接缝的全景图、位姿和相邻匹配统计",
+      "shot_guidance": [
+        "锁定曝光、白平衡与焦距。",
+        "缓慢转动，相邻照片重叠 30%–50%。",
+        "尽量避免近物视差过强。"
+      ],
+      "preflight_checks": [
+        "相邻画面重叠充足",
+        "存在可匹配纹理",
+        "无大面积运动主体"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "timeslice",
+      "name": "时间切片",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同一视角跨时间序列 / 6–50 张",
+      "output_hint": "输出时间切片图，切片方向与宽度可设置",
+      "shot_guidance": [
+        "固定机位覆盖不同时段。",
+        "保持同一焦距和构图。",
+        "每隔数分钟拍摄一张。"
+      ],
+      "preflight_checks": [
+        "机位一致",
+        "拍摄时间覆盖足够长",
+        "按时间先后排序"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "timelapse",
+      "name": "延时序列视频",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "间隔照片 / 24–3000 张",
+      "output_hint": "输出可播放 MP4，并报告实际帧数与时长",
+      "shot_guidance": [
+        "固定机位并使用稳定的间隔拍摄。",
+        "尽量锁定曝光与白平衡。",
+        "拍摄张数越多，输出视频越长。"
+      ],
+      "preflight_checks": [
+        "图像顺序正确",
+        "尺寸一致",
+        "拍摄间隔相对均匀"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "spin360",
+      "name": "360° 物体序列",
+      "category": "几何",
+      "min_photos": 4,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "物体环绕角度序列 / 24–144 张",
+      "output_hint": "输出可离线运行的交互式 HTML 及照片包",
+      "shot_guidance": [
+        "主体居中，背景和光线保持一致。",
+        "水平绕物体一圈，按等角度拍摄。",
+        "按拍摄角度顺序导入。"
+      ],
+      "preflight_checks": [
+        "覆盖完整一周",
+        "角度均匀",
+        "主体大小基本一致"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "colmap3d",
+      "name": "自动三维重建",
+      "category": "三维",
+      "min_photos": 12,
+      "status": "external-required",
+      "quality": "beta",
+      "input": "具有视差的重叠多视角照片 / 40–500 张",
+      "output_hint": "输出真实稀疏 PLY 和相机注册率；后续网格为独立能力",
+      "shot_guidance": [
+        "围绕静止主体在低、中、高多圈拍摄。",
+        "相邻照片保持约 70% 重叠。",
+        "尽量拍摄有纹理、不反光、不透明的表面。"
+      ],
+      "preflight_checks": [
+        "视角存在真实平移",
+        "重叠充分",
+        "已安装 COLMAP"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "denoise",
+      "name": "鲁棒多帧降噪",
+      "category": "堆栈",
+      "min_photos": 3,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同曝光静态场景连拍 / 8–100 张",
+      "output_hint": "输出去噪图、参考图以及噪声评估",
+      "shot_guidance": [
+        "锁定机位、焦点和曝光。",
+        "连续拍摄同一静止主体。",
+        "尽量避免画面中出现大幅运动。"
+      ],
+      "preflight_checks": [
+        "构图高度相似",
+        "至少 3 张",
+        "主体稳定且未过曝"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "frame_select",
+      "name": "帧质量评估",
+      "category": "分析",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同一主体高速连拍 / 10–2000 帧",
+      "output_hint": "输出排序CSV、保留帧压缩包、阈值及解释",
+      "shot_guidance": [
+        "连续拍摄同一主体。",
+        "保持对焦和焦距稳定。",
+        "允许细微抖动，但应避免大幅构图变化。"
+      ],
+      "preflight_checks": [
+        "序列包含不同清晰度帧",
+        "主体基本一致",
+        "至少 2 张"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "min",
+      "name": "暗值序列合成",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同构图序列 / 3–50 张",
+      "output_hint": "输出暗值图，展示受影响像素占比",
+      "shot_guidance": [
+        "固定机位连续拍摄。",
+        "尽量保持曝光一致。",
+        "适用于亮部短暂干扰的统计合成。"
+      ],
+      "preflight_checks": [
+        "相同画面",
+        "曝光稳定",
+        "动态亮部会影响结果"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "motion_trail",
+      "name": "运动轨迹分离",
+      "category": "时间",
+      "min_photos": 4,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "静态背景加运动主体序列 / 6–40 张",
+      "output_hint": "输出运动序列合成与背景蒙版",
+      "shot_guidance": [
+        "相机固定并锁定曝光。",
+        "让运动主体经过不同的位置。",
+        "主体与背景最好有明显颜色或明暗差异。"
+      ],
+      "preflight_checks": [
+        "静态背景",
+        "前景发生位置变化",
+        "运动主体可见"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "gradient_blend",
+      "name": "时间渐变融合",
+      "category": "时间",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "固定机位日夜多时刻照片 / 6–50 张",
+      "output_hint": "输出连续光影过渡图与可编辑过渡位置",
+      "shot_guidance": [
+        "固定机位记录光照变化。",
+        "连续时间节点均匀分布。",
+        "白平衡尽量固定。"
+      ],
+      "preflight_checks": [
+        "画面基本一致",
+        "时序准确",
+        "时间跨度充分"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "deflicker",
+      "name": "延时去闪烁",
+      "category": "时间",
+      "min_photos": 4,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "延时摄影序列 / 24–3000 帧",
+      "output_hint": "输出去闪烁视频及前后亮度曲线",
+      "shot_guidance": [
+        "使用固定间隔拍摄。",
+        "避免快门和光圈的频繁突变。",
+        "画面中大面积主体尽量稳定。"
+      ],
+      "preflight_checks": [
+        "完整时间序列",
+        "曝光变化相对连续",
+        "至少 4 帧"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "clahe",
+      "name": "局部对比度增强",
+      "category": "增强",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "单张JPEG或RAW解码预览",
+      "output_hint": "输出增强图，并在100%视图验证噪声放大",
+      "shot_guidance": [
+        "准备曝光正常的照片。",
+        "保留 RAW 原片用于更高质量后期。",
+        "高感噪声较多的照片建议降低增强强度。"
+      ],
+      "preflight_checks": [
+        "图像可正常解码",
+        "避免严重过曝",
+        "高感照片注意噪声"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "astro_stretch",
+      "name": "天文非线性拉伸",
+      "category": "天文",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "天文校准后的图像 / 1 张",
+      "output_hint": "输出拉伸结果并标注校准前置要求",
+      "shot_guidance": [
+        "准备已校正或基本正确的暗背景图像。",
+        "避免过曝与严重色偏。",
+        "深空拍摄建议先做天文专业校准。"
+      ],
+      "preflight_checks": [
+        "输入图像非纯黑",
+        "尽量保留星点细节",
+        "不是暗场平场校准"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "channel_align",
+      "name": "RGB 通道配准",
+      "category": "天文",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "有彩色星点边缘偏差图 / 1 张",
+      "output_hint": "输出RGB校正图与估计的平移量",
+      "shot_guidance": [
+        "准备存在彩色边缘错位的天文照片。",
+        "图像中需有可识别星点纹理。",
+        "先完成基础去噪与正确曝光。"
+      ],
+      "preflight_checks": [
+        "星点或纹理可匹配",
+        "错位幅度有限",
+        "只校正平移"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "photo_cull",
+      "name": "自动选片",
+      "category": "分析",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "混合人像和连续拍摄照片 / 2–500 张",
+      "output_hint": "输出分组、评分依据、保留建议及可撤销选择",
+      "shot_guidance": [
+        "导入同一场景或多组照片。",
+        "先查看评分与重复帧分组。",
+        "只将结果作为初筛，表情和构图仍需人工确认。"
+      ],
+      "preflight_checks": [
+        "至少 2 张可读照片",
+        "注意近重复帧不等于同一作品",
+        "按评分表核对最终保留照片"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "deblur",
+      "name": "轻度模糊补偿",
+      "category": "增强",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "轻微拖影或细节欠锐化照片 / 1 张",
+      "output_hint": "输出补偿图和放大对比，振铃伪影必须有提示",
+      "shot_guidance": [
+        "优先选择轻微模糊的照片。",
+        "先尝试保守增强；Restormer 需单独安装模型并检查原尺寸候选。",
+        "仅在拖影方向明确时使用实验性运动反卷积。"
+      ],
+      "preflight_checks": [
+        "无法找回严重失焦丢失的信息",
+        "模型可能改变细节与颜色，分块注意力是近似",
+        "与原片并排检查边缘伪影"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "precision_average",
+      "name": "16 位线性光序列平均",
+      "category": "增强",
+      "min_photos": 2,
+      "status": "legacy-implemented",
+      "quality": "beta",
+      "input": "同构图 RAW 连拍或用户确认的线性 16-bit TIFF / 2–200 张",
+      "output_hint": "输出线性光 16-bit TIFF、正确 sRGB 显示预览、逐文件精度来源和 SHA256 缓存状态",
+      "shot_guidance": [
+        "尽量在三脚架上拍摄构图完全一致的照片。",
+        "RAW 将以相机白平衡、16 位线性数据解码。",
+        "TIFF 必须确认是未嵌 ICC 的线性 sRGB 数据。"
+      ],
+      "preflight_checks": [
+        "只支持 RAW 或无 ICC 的 16 位线性 TIFF",
+        "不自动执行配准或去鬼影",
+        "输出为未标记 transfer 的线性 TIFF，另有显示用 JPEG"
+      ],
+      "parameters_contract": "apps/engine/photorecipelab/operations.py::validate_parameters"
+    },
+    {
+      "id": "develop",
+      "name": "照片调整",
+      "category": "增强",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "development",
+      "parameters_contract": "apps/engine/photorecipelab/parameters.py",
+      "input": "RAW / TIFF / 普通照片",
+      "output_hint": "色彩配置成品及版本化编辑记录"
+    },
+    {
+      "id": "astro_stack",
+      "name": "天文校准与星点堆栈",
+      "category": "天文",
+      "min_photos": 3,
+      "status": "external-required",
+      "quality": "development",
+      "parameters_contract": "apps/engine/photorecipelab/parameters.py",
+      "input": "星空序列 / RAW 与彩色 FITS 校准组",
+      "output_hint": "线性 FITS、16 位拉伸结果与分组报告"
+    },
+    {
+      "id": "super_resolution",
+      "name": "EDSR 超分辨率放大",
+      "category": "增强",
+      "min_photos": 1,
+      "status": "legacy-implemented",
+      "quality": "development",
+      "parameters_contract": "apps/engine/photorecipelab/parameters.py",
+      "input": "单张已成片照片；RAW / JPEG / PNG / TIFF，明确 TIFF 编码；可选 torch 与倍率权重",
+      "output_hint": "2× / 4× sRGB 16 位 TIFF、PNG、同尺寸 Lanczos 对照、模型差异图与来源报告"
+    }
+  ]
+}

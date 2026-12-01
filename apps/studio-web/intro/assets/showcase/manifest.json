@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "method": "deblur",
+      "sources": [
+        "assets/showcase/deblur/source-0.webp"
+      ],
+      "result": "assets/showcase/deblur/result.webp",
+      "duration_ms": 6500
+    },
+    {
+      "method": "denoise",
+      "sources": [
+        "assets/showcase/denoise/source-0.webp",
+        "assets/showcase/denoise/source-1.webp",
+        "assets/showcase/denoise/source-2.webp"
+      ],
+      "result": "assets/showcase/denoise/result.webp",
+      "duration_ms": 9500
+    },
+    {
+      "method": "develop",
+      "sources": [
+        "assets/showcase/develop/source-0.webp"
+      ],
+      "result": "assets/showcase/develop/result.webp",
+      "duration_ms": 9500
+    },
+    {
+      "method": "focus",
+      "sources": [
+        "assets/showcase/focus/source-near.webp",
+        "assets/showcase/focus/source-far.webp"
+      ],
+      "result": "assets/showcase/focus/result.webp",
+      "duration_ms": 10500
+    },
+    {
+      "method": "hdr_fusion",
+      "sources": [
+        "assets/showcase/hdr_fusion/source-0.webp",
+        "assets/showcase/hdr_fusion/source-1.webp",
+        "assets/showcase/hdr_fusion/source-2.webp"
+      ],
+      "result": "assets/showcase/hdr_fusion/result.webp",
+      "duration_ms": 4800
+    },
+    {
+      "method": "max",
+      "sources": [
+        "assets/immersive/canopus/trail-00.webp"
+      ],
+      "result": "assets/immersive/canopus/trail-10.webp",
+      "duration_ms": 9500
+    },
+    {
+      "method": "moon",
+      "sources": [
+        "assets/showcase/moon/source-0.webp",
+        "assets/showcase/moon/source-1.webp",
+        "assets/showcase/moon/source-2.webp"
+      ],
+      "result": "assets/showcase/moon/result.webp",
+      "duration_ms": 9500
+    },
+    {
+      "method": "motion_trail",
+      "sources": [
+        "assets/intro-continuous/motion-pose-0.webp",
+        "assets/intro-continuous/motion-pose-1.webp",
+        "assets/intro-continuous/motion-pose-2.webp",
+        "assets/intro-continuous/motion-pose-3.webp",
+        "assets/intro-continuous/motion-pose-4.webp"
+      ],
+      "result": "assets/intro-continuous/motion-end.webp",
+      "duration_ms": 11000
+    },
+    {
+      "method": "panorama",
+      "sources": [
+        "assets/immersive/panorama/raw-0.webp",
+        "assets/immersive/panorama/raw-1.webp",
+        "assets/immersive/panorama/raw-2.webp",
+        "assets/immersive/panorama/raw-3.webp",
+        "assets/immersive/panorama/raw-4.webp"
+      ],
+      "result": "assets/immersive/panorama/final.webp",
+      "duration_ms": 11000
+    },
+    {
+      "method": "spin360",
+      "sources": [
+        "assets/showcase/spin360/source-0.webp",
+        "assets/showcase/spin360/source-1.webp",
+        "assets/showcase/spin360/source-2.webp"
+      ],
+      "result": "assets/showcase/spin360/source-0.webp",
+      "duration_ms": 11000
+    },
+    {
+      "method": "timeslice",
+      "sources": [
+        "assets/intro-continuous/slice-0.webp",
+        "assets/intro-continuous/slice-1.webp",
+        "assets/intro-continuous/slice-2.webp",
+        "assets/intro-continuous/slice-3.webp",
+        "assets/intro-continuous/slice-4.webp",
+        "assets/intro-continuous/slice-5.webp",
+        "assets/intro-continuous/slice-6.webp"
+      ],
+      "result": "assets/showcase/timeslice/result.webp",
+      "duration_ms": 11000
+    },
+    {
+      "method": "channel_align",
+      "sources": [
+        "assets/showcase/channel_align/source-0.webp"
+      ],
+      "result": "assets/showcase/channel_align/result.webp",
+      "duration_ms": 9500
+    }
+  ],
+  "process": {
+    "reference": "assets/showcase/registration/reference.webp",
+    "before": "assets/showcase/registration/source.webp",
+    "aligned": "assets/showcase/registration/aligned.webp",
+    "result": "assets/showcase/focus/result.webp",
+    "crop": [
+      22,
+      18,
+      1476,
+      1107
+    ],
+    "dimensions": [
+      1521,
+      1141
+    ],
+    "transform": [
+      [
+        0.9716606736183167,
+        0.0007826287765055895,
+        20.858049392700195
+      ],
+      [
+        -0.0007826287765055895,
+        0.9716606736183167,
+        17.5235595703125
+      ]
+    ]
+  },
+  "workflow": {
+    "original": "assets/immersive/antelope/original.webp",
+    "tone": "assets/immersive/antelope/tone.webp",
+    "masked": "assets/immersive/antelope/masked.webp",
+    "mask": "assets/immersive/antelope/mask-overlay.webp"
+  },
+  "review": {
+    "source": "assets/showcase/focus/source-near.webp",
+    "alternate": "assets/showcase/focus/source-far.webp",
+    "result": "assets/showcase/focus/result.webp"
+  },
+  "ending": {
+    "background": "assets/showcase/journey/masked.webp"
+  },
+  "space": {
+    "panorama": "assets/immersive/panorama/final.webp"
+  },
+  "offline": true
+}

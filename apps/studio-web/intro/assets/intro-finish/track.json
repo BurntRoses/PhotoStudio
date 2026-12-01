@@ -1,0 +1,37 @@
+{
+  "source": "https://www.pexels.com/video/skateboarding-trick-at-outdoor-skatepark-ramp-37225874/",
+  "author": "Reinis Brūzītis",
+  "license": "Pexels License",
+  "sha256": "eec6cff5111fb052544bafbf730e24c412102d49a2f4b1b5ab8dea4021f7dd53",
+  "background_frame": 30,
+  "source_size": [
+    2562,
+    1440
+  ],
+  "output_size": [
+    2530,
+    1420
+  ],
+  "frames": [
+    {
+      "index": 84,
+      "seconds": 2.8,
+      "ecc": 0.999698819207121,
+      "translation": [
+        -0.00229519116692245,
+        0.0009402198484167457
+      ],
+      "masked_percent": 13.24
+    },
+    {
+      "index": 121,
+      "seconds": 4.033333333333333,
+      "ecc": 0.9994746303747092,
+      "translation": [
+        -0.011951015330851078,
+        0.015548434108495712
+      ],
+      "masked_percent": 8.65
+    }
+  ]
+}

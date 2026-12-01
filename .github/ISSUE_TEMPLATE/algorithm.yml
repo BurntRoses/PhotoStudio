@@ -1,0 +1,18 @@
+name: Algorithm implementation
+description: Implement an algorithm from the PRD contract
+labels: [algorithm]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module ID
+      placeholder: hdr_fusion
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: Input validation, output contract, benchmark, failure cases
+    validations:
+      required: true

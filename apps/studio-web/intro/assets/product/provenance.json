@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "file": "studio.webp",
+      "bytes": 171448,
+      "sha256": "2ee9f24e16c06aae95f6ec17261174b1c59b60f37fea76c24615f3d1dec1733a",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "source_file": "../story/editing.mp4",
+      "source_sha256": "a4085c91a33595b3ecf08234d8e90ed0f49f3ae58ecf19278f980fb961ed728a",
+      "source_time_seconds": 7.0,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "software": {
+        "name": "PhotoStudio",
+        "license": "MIT"
+      },
+      "photography": {
+        "author": "David Iliff",
+        "source": "https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "modifications": "Extract one complete 1440×900 frame at 7.0 seconds from the existing original-speed UI recording; encode WebP quality 93. No crop, UI replacement, colour adjustment or retouching."
+    },
+    {
+      "file": "hero-photo.webp",
+      "bytes": 497316,
+      "sha256": "f3ed663383d4f6152cbc953726162e5dbc498243b00f57aee4701649ebb43f32",
+      "dimensions": [
+        1073,
+        475
+      ],
+      "source_file": "studio.webp",
+      "source_sha256": "2ee9f24e16c06aae95f6ec17261174b1c59b60f37fea76c24615f3d1dec1733a",
+      "source_dimensions": [
+        1440,
+        900
+      ],
+      "source_crop_xywh": [
+        29,
+        170,
+        1073,
+        475
+      ],
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photography": {
+        "author": "David Iliff",
+        "source": "https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "modifications": "Crop the exact decoded photograph rectangle from studio.webp (x29,y170,width1073,height475), encode lossless WebP. No retouching or colour change."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+coverage/
+node_modules
+dist/
+/build/
+/artifacts/
+workspace/
+/workspace
+*.log
+*.tmp
+*.nef
+*.dng
+*.arw
+*.cr2
+*.cr3
+*.rw2
+*.mp4
+*.mov
+*.tif
+*.tiff
+
+# Local-only settings, caches and private acceptance reports
+.env
+.env.*
+!.env.example
+.coverage
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+.cache/
+PhotoStudio_Mac_Acceptance*.json
+SHA256SUMS.json
+
+# Raw original and generated inspection files should stay outside repository
+*.nrw
+*.raf
+*.orf
+*.pef
+
+# Generated benchmark frame sets
+docs/quality/**/evidence/

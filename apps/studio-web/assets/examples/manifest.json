@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "portrait",
+      "title": "Samantha Cristoforetti · 肖像",
+      "tag": "棚拍肖像",
+      "description": "观察肤色、织物纹理与明暗层次。",
+      "method": "clahe",
+      "author": "Robert Markowitz / NASA",
+      "license": "Public domain",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": "https://commons.wikimedia.org/wiki/File:Samantha_Cristoforetti_official_portrait.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Samantha_Cristoforetti_official_portrait.jpg",
+      "original_size": [
+        3200,
+        4000
+      ],
+      "original_sha256": "7018a5a3dc37452bf7532436cb5924af4516fce32f1ff0c4bd7e649b7834e345",
+      "file": "portrait.jpg",
+      "poster": "portrait-thumb.jpg",
+      "sha256": "b1cc87dd889435ec4a88498fb2a6caacbc32dd6554a471b1b2cb082e24880544",
+      "bytes": 690444,
+      "size": [
+        1920,
+        2400
+      ],
+      "changes": "EXIF orientation applied; converted to sRGB when ICC is present; resized to at most 2400px; JPEG quality 90. Thumbnail cropped to 640×420. No synthetic exposures or sequence frames.",
+      "poster_center": [
+        0.5,
+        0.22
+      ]
+    },
+    {
+      "id": "lunar",
+      "title": "Buzz Aldrin · 月面",
+      "tag": "人物与环境",
+      "description": "检查高反差场景、反光材质与阴影细节。",
+      "method": "clahe",
+      "author": "Neil A. Armstrong / NASA",
+      "license": "Public domain",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Aldrin_Apollo_11.jpg",
+      "original_size": [
+        2700,
+        2700
+      ],
+      "original_sha256": "45ea884f4b47ea8f96e9a5a32c764a65b35525277aab40272b1bbff4a4a75af5",
+      "file": "lunar.jpg",
+      "poster": "lunar-thumb.jpg",
+      "sha256": "9d1465dd6d5f88933ae485813b43b474e0f4f9e8b3015b399612463aab5d7047",
+      "bytes": 1614590,
+      "size": [
+        2400,
+        2400
+      ],
+      "changes": "EXIF orientation applied; converted to sRGB when ICC is present; resized to at most 2400px; JPEG quality 90. Thumbnail cropped to 640×420. No synthetic exposures or sequence frames.",
+      "poster_center": [
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "id": "landscape",
+      "title": "优胜美地 · 日落",
+      "tag": "自然风光",
+      "description": "比较远近层次、岩石纹理与天空渐变。",
+      "method": "clahe",
+      "author": "David Iliff",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Glacier_Point_at_Sunset,_Yosemite_NP,_CA,_US_-_Diliff.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Glacier_Point_at_Sunset%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg",
+      "original_size": [
+        6000,
+        2654
+      ],
+      "original_sha256": "19711a3c1ef0349d545e7ac42a2240ae2de562d4af42f93cef8e58e05377b0fd",
+      "file": "landscape.jpg",
+      "poster": "landscape-thumb.jpg",
+      "sha256": "b7bc7be5d531b01a8a9ff107d269302b2c22d184e36ae114620ad1c0c48e79a7",
+      "bytes": 721535,
+      "size": [
+        2400,
+        1062
+      ],
+      "changes": "EXIF orientation applied; converted to sRGB when ICC is present; resized to at most 2400px; JPEG quality 90. Thumbnail cropped to 640×420. No synthetic exposures or sequence frames.",
+      "poster_center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "city",
+      "title": "东京新宿 · 夜色",
+      "tag": "城市夜景",
+      "description": "观察霓虹高光、暗部和复杂边缘。",
+      "method": "clahe",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night,_Shinjuku,_Tokyo,_Japan.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Kabukicho_red_gate_and_colorful_neon_street_signs_at_night%2C_Shinjuku%2C_Tokyo%2C_Japan.jpg",
+      "original_size": [
+        4950,
+        4411
+      ],
+      "original_sha256": "59690a42be85ea1e2cad30adb2c8ae4d3ac1dd818f2cf446722af66a4af83bfe",
+      "file": "city.jpg",
+      "poster": "city-thumb.jpg",
+      "sha256": "a7019a8d1395b3e919f68b0d2b135868c3b59e166011f0947c4e943254968e9d",
+      "bytes": 1583672,
+      "size": [
+        2400,
+        2139
+      ],
+      "changes": "EXIF orientation applied; converted to sRGB when ICC is present; resized to at most 2400px; JPEG quality 90. Thumbnail cropped to 640×420. No synthetic exposures or sequence frames.",
+      "poster_center": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

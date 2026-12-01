@@ -1,0 +1,76 @@
+/* Frontend Prescription foundations.ts: Spectrum / compact = 8, 16, 32.
+   Neutral photography surfaces are PhotoStudio's palette. All local UI layers
+   consume these roles; Radix components receive the same roles in components.css. */
+:root {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --surface: #282828;
+  --surface2: #353535;
+  --surface3: #444444;
+  --canvas: #141414;
+  --line: #343434;
+  --line-strong: #777777;
+  --text: #ededed;
+  --muted: #b3b3b3;
+  --soft: #b3b3b3;
+  --accent: #80b2ff;
+  --accent-ink: #14233b;
+  --accent-tint: #80b2ff18;
+  --good: #a2c8ac;
+  --danger: #efa1a1;
+  --outline: #9bc2ff;
+  --shadow: #0006;
+  --hover: #363636;
+  --selection-bg: #343c48;
+  --selection-hover: #414d5e;
+  --focus-bg: #3b4758;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --space-inside: 8px;
+  --space-group: 16px;
+  --space-section: 32px;
+  --control-height: 32px;
+  --control-icon: 32px;
+  --dialog-compact: 460px;
+  --dialog-tool: 560px;
+  --menu-width: 240px;
+  --layer-menu: 40;
+  --layer-tooltip: 50;
+  --layer-notice: 60;
+  --layer-drag: 70;
+  --control-radius: 5px;
+  --field-bg: #353535;
+  --field-edge: transparent;
+  --panel-shadow: 0 12px 40px #0005;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 160ms;
+  --motion-panel: 220ms;
+  font: 14px/1.5 var(--font);
+  font-synthesis: none;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #e0e0e0;
+  --surface: #f1f1f1;
+  --surface2: #e5e5e5;
+  --surface3: #d3d3d3;
+  --canvas: #c8c8c8;
+  --line: #c5c5c5;
+  --line-strong: #777777;
+  --text: #252525;
+  --muted: #555555;
+  --soft: #555555;
+  --accent: #205cae;
+  --accent-ink: #ffffff;
+  --accent-tint: #205cae14;
+  --good: #356d45;
+  --danger: #a73030;
+  --outline: #205cae;
+  --shadow: #0002;
+  --hover: #dcdcdc;
+  --selection-bg: #dce5f0;
+  --selection-hover: #ccdbea;
+  --focus-bg: #cbd8e9;
+  --field-bg: #ffffff;
+  --field-edge: transparent;
+  --panel-shadow: 0 12px 40px #0002;
+}
