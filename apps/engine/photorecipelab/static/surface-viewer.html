@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表面网格 · PhotoStudio</title>
+<style>
+  :root{color-scheme:dark;font:13px system-ui,sans-serif;color:#ecece9;background:#191a1c}
+  body{margin:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 45% 42%,#35383b,#191a1c 74%)}
+  canvas:active{cursor:grabbing}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#202124}
+  footer span{color:#c9cacc}
+  button{font:inherit;color:inherit;background:#303236;border:1px solid #525359;border-radius:4px;padding:5px 8px}
+  button:focus-visible,canvas:focus-visible{outline:2px solid #9bc3fd;outline-offset:-2px}
+</style>
+</head><body>
+<canvas id="mesh" tabindex="0" role="img" aria-label="重建的表面网格。拖动或用方向键旋转，滚轮缩放"></canvas>
+<footer><span id="status">闭合网格 · 缺失区域为估算</span><div>
+<button id="rotate" type="button" aria-pressed="true">自动旋转</button>
+<button id="fit" type="button">归位</button></div></footer>
+<script id="model" type="application/json">__PHOTOSTUDIO_MESH__</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const canvas = byId('mesh'), rotate = byId('rotate'), fit = byId('fit');
+  const gl = canvas.getContext('webgl2',{alpha:true,antialias:true});
+  if (!gl) {
+    byId('status').textContent='此设备无法预览网格，可导出 PLY 后打开。';
+    rotate.disabled=fit.disabled=true;
+    return;
+  }
+  const source = JSON.parse(byId('model').textContent);
+  byId('model').remove();
+  const bytes = base64 => Uint8Array.from(atob(base64), character => character.charCodeAt(0)).buffer;
+  const vertices = new Float32Array(bytes(source.vertex)), faces = new Uint32Array(bytes(source.faces));
+  const shader = (type, content) => {
+    const result = gl.createShader(type);
+    gl.shaderSource(result,content);
+    gl.compileShader(result);
+    return result;
+  };
+  const program = gl.createProgram();
+  const vertex = shader(gl.VERTEX_SHADER,`#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 position;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in vec3 rgb;
+    uniform vec4 camera;
+    out vec3 shadeNormal;
+    out vec3 shadeColor;
+    vec3 orbit(vec3 p){
+      float cy=cos(camera.x),sy=sin(camera.x),cx=cos(camera.y),sx=sin(camera.y);
+      vec3 yaw=vec3(cy*p.x+sy*p.z,p.y,-sy*p.x+cy*p.z);
+      return vec3(yaw.x,cx*yaw.y-sx*yaw.z,sx*yaw.y+cx*yaw.z);
+    }
+    void main(){
+      vec3 p=orbit(position);
+      shadeNormal=orbit(normal);shadeColor=rgb;
+      gl_Position=vec4(p.x*camera.z,-p.y*camera.w,-p.z*.5,1.);
+    }`);
+  const fragment = shader(gl.FRAGMENT_SHADER,`#version 300 es
+    precision highp float;
+    in vec3 shadeNormal;
+    in vec3 shadeColor;
+    out vec4 color;
+    void main(){
+      vec3 n=normalize(shadeNormal);
+      float key=max(0.,dot(n,normalize(vec3(-.5,-.65,1.))));
+      float fill=max(0.,dot(n,normalize(vec3(.85,.3,.4))));
+      color=vec4(shadeColor*(.55+.46*key+.18*fill),1.);
+    }`);
+  gl.attachShader(program,vertex);gl.attachShader(program,fragment);gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
+    byId('status').textContent='无法绘制网格，可导出 PLY 后打开。';
+    rotate.disabled=fit.disabled=true;
+    return;
+  }
+  gl.useProgram(program);
+  const buffer = gl.createBuffer(), indices = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW);
+  for(let attribute=0;attribute<3;attribute++){
+    gl.enableVertexAttribArray(attribute);
+    gl.vertexAttribPointer(attribute,3,gl.FLOAT,false,36,attribute*12);
+  }
+  gl.enable(gl.DEPTH_TEST);
+  const camera=gl.getUniformLocation(program,'camera'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let yaw=.35,pitch=.18,zoom=1,spinning=!reduced.matches,pointer,last=0,raf=0;
+  const setSpin = value => {spinning=value;rotate.setAttribute('aria-pressed',String(value));};
+  const frame = time => {
+    raf=0;
+    const ratio=Math.min(devicePixelRatio||1,2);
+    const width=Math.max(1,Math.round(canvas.clientWidth*ratio)), height=Math.max(1,Math.round(canvas.clientHeight*ratio));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    if(spinning&&!document.hidden&&last)yaw+=Math.min(time-last,32)*.00035;
+    last=time;
+    const aspect=width/height, size=.86*zoom;
+    gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(camera,yaw,pitch,size/Math.max(1,aspect),size*Math.min(1,aspect));
+    gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_INT,0);
+    if(spinning&&!document.hidden)redraw();
+  };
+  const redraw = () => {if(!raf)raf=requestAnimationFrame(frame);};
+  const stop = () => {setSpin(false);redraw();};
+  rotate.onclick=()=>{setSpin(!spinning);last=0;redraw();};
+  fit.onclick=()=>{yaw=.35;pitch=.18;zoom=1;stop();};
+  canvas.onpointerdown=event=>{
+    if(event.button!==0||pointer)return;
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+    canvas.setPointerCapture(pointer.id);stop();
+  };
+  canvas.onpointermove=event=>{
+    if(pointer?.id!==event.pointerId)return;
+    yaw+=(event.clientX-pointer.x)*.008;
+    pitch=Math.max(-1.5,Math.min(1.5,pitch+(event.clientY-pointer.y)*.008));
+    Object.assign(pointer,{x:event.clientX,y:event.clientY});redraw();
+  };
+  canvas.onlostpointercapture=()=>{pointer=null;};
+  canvas.addEventListener('wheel',event=>{
+    event.preventDefault();zoom=Math.max(.4,Math.min(3,zoom*Math.exp(-event.deltaY*.002)));stop();
+  },{passive:false});
+  canvas.onkeydown=event=>{
+    const delta={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[event.key];
+    if(!delta)return;
+    event.preventDefault();yaw+=delta[0];pitch=Math.max(-1.5,Math.min(1.5,pitch+delta[1]));stop();
+  };
+  reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
+  document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden)redraw();});
+  new ResizeObserver(redraw).observe(canvas);
+  setSpin(spinning);redraw();
+})();
+</script></body></html>

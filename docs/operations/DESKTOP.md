@@ -1,11 +1,17 @@
 # PhotoStudio 桌面版
 
-桌面版包含完整的本机处理引擎。临时修一张照片可以用 GitHub Release 中的免安装浏览器版；多帧合成、RAW、16 位 TIFF 和三维处理用桌面工作台。部分处理依赖另装的 COLMAP、Siril 或模型。
+免安装可使用[浏览器工作台](https://burntroses.github.io/PhotoStudio/photo.html)。RAW、16 位 TIFF、自动对齐和三维重建使用桌面版。
 
 ## 安装包
 
-- **macOS（Apple 芯片）**：打开 `PhotoStudio-macOS-arm64.dmg`，将 `PhotoStudio.app` 拖到「应用程序」，再从那里打开。开发构建未做 Apple 公证，不作为正式签名版本发布。
-- **Windows（x64）**：运行 `PhotoStudio-Windows-x64-Setup.exe`，完成后从「开始」菜单打开。需要 Microsoft Edge WebView2 Runtime。
+- **[macOS（Apple 芯片）](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-macOS-arm64.dmg)**：打开 DMG，把 PhotoStudio 拖入「应用程序」。构建未做 Apple 公证。
+- **[Windows（x64）](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-Windows-x64-Setup.exe)**：运行安装程序，从「开始」菜单打开。需要 Microsoft Edge WebView2 Runtime。
+
+## 三维重建
+
+macOS 可用 `brew install colmap` 安装。Windows 从 [COLMAP Releases](https://github.com/colmap/colmap/releases) 安装，并把可执行文件所在目录加入 PATH 后重启 PhotoStudio。也可用环境变量 `PRL_COLMAP` 指定可执行文件。
+
+选择「稠密点云与闭合网格」来拟合表面。遮挡部分为估算；只有通过闭合和覆盖检查才生成 PLY 网格，否则保留点云。
 
 ## 从源码运行
 

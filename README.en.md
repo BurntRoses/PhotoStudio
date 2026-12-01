@@ -4,7 +4,9 @@ PhotoStudio is a local photography workbench for combining several shots of the 
 
 ## Get PhotoStudio
 
-**[Interactive Intro](https://burntroses.github.io/PhotoStudio/)** · **[Browser workbench](https://burntroses.github.io/PhotoStudio/photo.html)** · [Desktop setup](docs/operations/DESKTOP.md) · [简体中文](README.md)
+**[Interactive Intro](https://burntroses.github.io/PhotoStudio/)** · **[Browser workbench](https://burntroses.github.io/PhotoStudio/photo.html)** · **[Desktop downloads](https://github.com/BurntRoses/PhotoStudio/releases/latest)** · [简体中文](README.md)
+
+[macOS · Apple silicon](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-macOS-arm64.dmg) · [Windows · x64](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-Windows-x64-Setup.exe) · [Offline HTML](https://burntroses.github.io/PhotoStudio/PhotoStudio-Browser.html) · [Setup](docs/operations/DESKTOP.md)
 
 Adjust photos, average a stack, or build star trails in your browser. Compare with the original and export at full size. Download an offline copy from the workbench. Use the desktop app for automatic alignment, focus stacking, panoramas, and 3D reconstruction.
 

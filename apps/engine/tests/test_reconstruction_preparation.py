@@ -174,6 +174,10 @@ def test_api_restart_retry_and_origin(preview,tmp_path,monkeypatch):
     client=TestClient(api.app);url=f'/api/jobs/{parent}/reconstruction-start'
     assert client.post(url,json={},headers={'Origin':'https://elsewhere.example'}).status_code==403
     assert client.post(url,json={'keep_frames':[0.5]*12}).status_code==422
+    monkeypatch.setattr(api,'colmap_binary',lambda:None)
+    unavailable=client.post(url,json={'keep_frames':list(range(12))})
+    assert unavailable.status_code==409 and 'COLMAP' in unavailable.json()['detail'] and not api.JOBS
+    monkeypatch.setattr(api,'colmap_binary',lambda:'colmap')
     assert client.post(url,json={'keep_frames':[0]*12}).status_code==409
     response=client.post(url,json={'keep_frames':list(range(12))});assert response.status_code==200,response.text
     job=response.json()['job_id'];assert wait(client,job)['status']=='finished'

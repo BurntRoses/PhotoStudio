@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import platform
 import shutil
 import subprocess
 import zipfile
@@ -35,7 +36,12 @@ def colmap_binary():
     if configured:
         path = Path(configured).expanduser()
         return str(path.resolve()) if path.is_file() and os.access(path, os.X_OK) else None
-    return shutil.which('colmap')
+    executable = shutil.which('colmap')
+    if not executable and platform.system() == 'Darwin':
+        for candidate in (Path('/opt/homebrew/bin/colmap'), Path('/usr/local/bin/colmap')):
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+    return executable
 
 
 def _decode_image_uncached(path: Path, max_edge: int = 3200) -> np.ndarray:
@@ -998,21 +1004,32 @@ def _run_colmap_prepared(prepared,dest,log):
         outputs.insert(0,'viewer_3d.html')
     if options.get('dense',False):
         from .reconstruction_dense import reconstruct_dense
-        dense_outputs,dense_report=reconstruct_dense(txt,images_dir,dest,int(options.get('dense_max_edge',960)),log)
+        from .surface_mesh import colmap_surface, write_surface_viewer
+        dense_outputs,dense_report=reconstruct_dense(txt,images_dir,dest,int(options.get('dense_max_edge',960)),log,
+            surface_builder=lambda source,target,depth:colmap_surface(binary,source,target,depth,log_file))
         outputs+=dense_outputs;stats['dense_reconstruction']=dense_report
         if dense_report['status']=='completed':
             stats['not_generated'].remove('dense point cloud')
+            if dense_report.get('surface_generated'):
+                stats['not_generated'].remove('mesh')
             from .cloud_viewer import write_point_viewer
             from .reconstruction_dense import read_dense_cloud
             dense_report['viewer']=write_point_viewer(read_dense_cloud(dest/'dense_cloud.ply'),dest/'viewer_dense_3d.html',
                 images_txt=txt/'images.txt',records=records,images_dir=images_dir,kind='dense')
             outputs.insert(0,'viewer_dense_3d.html')
+            if dense_report.get('surface_generated'):
+                write_surface_viewer(dest/'surface_mesh.ply',dest/'viewer_mesh_3d.html')
+                outputs.insert(0,'viewer_mesh_3d.html')
+            elif 'surface' in dense_report:
+                stats['warnings'].append(dense_report['surface']['reason'])
             (dest/'dense_reconstruction_report.json').write_text(json.dumps(dense_report,ensure_ascii=False,indent=2),encoding='utf8')
         else:stats['warnings'].append('CPU 稠密预览未形成可用点云：'+dense_report.get('reason','有效深度不足'))
         (dest/'reconstruction_report.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2),encoding='utf8')
     detail=f'COLMAP 重建：注册 {stats["registered_images"]}/{len(records)} 张照片，{stats["sparse_points"]} 个稀疏点'
     if stats.get('dense_reconstruction',{}).get('status')=='completed':
         detail+=f'，{stats["dense_reconstruction"]["accepted_points"]} 个多视角稠密采样点'
+        if stats['dense_reconstruction'].get('surface_generated'):
+            detail+='，已生成闭合网格'
     return {'outputs': outputs,
             'detail':detail,
             'registration_fraction':stats['registration_fraction'],

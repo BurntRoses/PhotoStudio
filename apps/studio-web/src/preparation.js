@@ -66,7 +66,23 @@ export function setupPreparation({root,current,settings,method,persist,toast,upd
       if(t.workflowStage==='align'||t.workflowStage==='crop')show(r,view.value);
       if(state.stage==='awaiting_registration_confirmation'){
         root.insertAdjacentHTML('beforeend',`<details class="review-frame-options"><summary>选择参与后续处理的帧</summary><p class="soft">按当前帧序选择，保留参考帧。</p>${names.map((name,n)=>`<label class="check"><input type="checkbox" data-prep-keep="${n}" ${(state.selected_frames||names.map((_,i)=>i)).includes(n)?'checked':''}>${n+1} · ${esc(name)}</label>`).join('')}<button data-prep-frames>应用选帧</button></details>`);
-        root.querySelector('[data-prep-frames]').onclick=()=>act(t,async()=>{r.state=await endpoints.selectReviewFrames(r.jobId,{revision:state.revision,keep_frames:[...root.querySelectorAll('[data-prep-keep]:checked')].map(i=>Number(i.dataset.prepKeep))});r.rect=r.state.geometry.proposed_crop_rect;});
+        const frameOptions=root.querySelector('.review-frame-options');
+        if(r.frameChoices){
+          frameOptions.open=true;
+          frameOptions.querySelectorAll('[data-prep-keep]').forEach(input=>{input.checked=r.frameChoices.includes(Number(input.dataset.prepKeep));});
+        }
+        root.querySelector('[data-prep-frames]').onclick=()=>{
+          const keep_frames=[...frameOptions.querySelectorAll('[data-prep-keep]:checked')].map(input=>Number(input.dataset.prepKeep));
+          const minimum=Math.max(2,m.min||2);
+          if(keep_frames.length<minimum){toast(`至少保留 ${minimum} 张照片`);return;}
+          if(!keep_frames.includes(state.geometry.reference_index)){toast(`请保留参考帧 ${state.geometry.reference_index+1}`);return;}
+          r.frameChoices=keep_frames;
+          return act(t,async()=>{
+            r.state=await endpoints.selectReviewFrames(r.jobId,{revision:state.revision,keep_frames});
+            r.rect=r.state.geometry.proposed_crop_rect;
+            delete r.frameChoices;
+          });
+        };
         if(state.needs_review)root.insertAdjacentHTML('beforeend',`<label class="check"><input data-prep-warning type="checkbox" ${r.acceptWarnings?'checked':''}>已检查并接受配准报告中的警告</label>`);
         const warning=root.querySelector('[data-prep-warning]');if(warning)warning.onchange=()=>{r.acceptWarnings=warning.checked;persist();updated();};
       }

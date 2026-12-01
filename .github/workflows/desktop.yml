@@ -8,6 +8,10 @@ on:
         type: choice
         options: [macos-15, windows-2022]
         default: macos-15
+      release_tag:
+        description: 'Upload the checked installer to an existing release (optional)'
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -19,6 +23,8 @@ jobs:
     name: ${{ inputs.platform }} development package
     runs-on: ${{ inputs.platform }}
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,7 +47,21 @@ jobs:
           $process = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$target`"") -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer exited with $($process.ExitCode)" }
           python scripts/smoke_desktop.py --executable "$target/PhotoStudio.exe" --report artifacts/desktop-smoke.json
+      - name: Upload release installer
+        if: inputs.release_tag != '' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            installer=artifacts/PhotoStudio-Windows-x64-Setup.exe
+          else
+            installer=artifacts/PhotoStudio-macOS-arm64.dmg
+          fi
+          gh release upload "$RELEASE_TAG" "$installer" --repo "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
+        if: inputs.release_tag == ''
         with:
           name: PhotoStudio-${{ runner.os }}-installer
           path: |
@@ -49,10 +69,3 @@ jobs:
             artifacts/*-Setup.exe
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: PhotoStudio-${{ runner.os }}-checks
-          path: artifacts/desktop-smoke.json
-          if-no-files-found: warn
-          retention-days: 3

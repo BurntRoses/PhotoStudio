@@ -449,6 +449,7 @@
               <span id="batch-state" class="soft tiny"></span>
             </div>
             <div class="filmstrip" id="filmstrip" aria-label="照片序列"></div>
+            <div id="compact-workflow" class="compact-workflow"></div>
             <div class="run-bar">
               <span id="action-status" role="status">添加素材后开始处理</span>
               <div
@@ -489,6 +490,7 @@
           <div class="panel-body">
             <div id="workflow-check"><nav id="workflow-stages" class="workflow-stages" aria-label="处理阶段"></nav><h2 id="workflow-check-title">检查当前阶段</h2><p id="workflow-check-copy" class="soft"></p><p id="workflow-version" class="version-notice hidden"></p></div>
             <div id="workflow-inputs" class="workflow-inputs hidden"></div>
+            <p id="colmap-requirement" class="notice hidden">未检测到 COLMAP，可以先检查视角。<a href="https://github.com/BurntRoses/PhotoStudio/blob/main/docs/operations/DESKTOP.md#三维重建" target="_blank" rel="noopener">安装帮助</a></p>
             <section id="workflow-process" class="workflow-process hidden" aria-label="处理过程">
               <div class="workflow-process-head"><span class="phase-indicator" aria-hidden="true"></span><div><b id="workflow-phase"></b><p id="workflow-progress-message" role="status" aria-live="polite"></p><small id="workflow-process-note"></small></div></div>
               <label id="workflow-process-version" class="process-version hidden"><span>运行版本</span><select id="process-run" aria-label="回看处理版本"></select></label>

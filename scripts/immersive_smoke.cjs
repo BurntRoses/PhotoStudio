@@ -96,18 +96,18 @@ async function main([base,output]){
     check('task center restores a confirmed output in a fresh browser workspace');
     await page.locator('#new-task').click();await page.locator('[data-processing=colmap3d]').click();
     await page.locator('#file-input').setInputFiles(Array.from({length:12},(_,i)=>({name:`view-${i}.jpg`,mimeType:'image/jpeg',buffer})));
-    await page.waitForFunction(()=>document.querySelectorAll('.thumb').length===12);await label('检查处理参数');await primary.click();await label('生成候选');await primary.click();await processCheck('3d-candidate',true);assert.match(await page.locator('#workflow-phase').innerText(),/准备三维视角/);assert.doesNotMatch(await page.locator('#workflow-process-steps').innerText(),/生成稀疏点云/);await primary.click();await label('确认视角');
+    const system=await(await page.request.get(base+'/api/system')).json();
+    await page.waitForFunction(()=>document.querySelectorAll('.thumb').length===12);await label('检查处理参数');await primary.click();await label('生成候选');await primary.click();await processCheck('3d-candidate',true);assert.match(await page.locator('#workflow-phase').innerText(),/准备三维视角/);assert.doesNotMatch(await page.locator('#workflow-process-steps').innerText(),/生成稀疏点云/);await primary.click();await label(system.colmap?'确认视角':'检查 COLMAP');
     await page.locator('#workflow-stage-menu').click();
     assert.equal(await page.locator('.stage-menu [data-stage=align]').count(),0);
     await page.keyboard.press('Escape');await page.locator('.stage-menu').waitFor({state:'hidden'});
     assert.equal(await page.locator('[data-keep]').count(),12);
-    const system=await(await page.request.get(base+'/api/system')).json();
     if(!system.colmap){
-      await primary.click();await label('按原设置重试');assert.match(await page.locator('#workflow-progress-message').innerText(),/COLMAP/);
-      await page.screenshot({path:path.join(root,'3d-failed-process.png')});
-      await primary.click();await label('按原设置重试');
-      await chooseStage(page,'inspect');await label('确认视角');
-      check('3D preparation preserves source views; missing COLMAP failure, retry and candidate revisit');
+      assert.equal(await page.locator('#colmap-requirement').isVisible(),true);
+      await primary.click();await label('检查 COLMAP');
+      assert.equal(posts.filter(post=>post.endsWith('/reconstruction-start')).length,0);
+      assert.equal(await page.locator('[data-keep]').count(),12);
+      check('3D preparation preserves the source views and blocks an unavailable COLMAP run');
     }
     await page.emulateMedia({reducedMotion:'reduce'});await page.locator('#settings-button').click();await chooseOption(page,'#theme-select','light');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');await chooseOption(page,'#theme-select','dark');await page.keyboard.press('Escape');
     assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);

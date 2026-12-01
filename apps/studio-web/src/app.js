@@ -68,6 +68,7 @@ let workspace = new Workspace(),
   editor,
   editPreview;
 let tabStrip, preparation, resultPanel, jobsPanel, workflow, candidateReview, reviewCanvas, selectionResult;
+let hasColmap=false;
 let stagePreview=null,primaryPending=false,componentFeedback=()=>{};
 let annotationQueue=Promise.resolve();
 let mountedActive=null, lastTaskId=null, jobsView='runs', holdingView=null, previewAsset=null, switchingTool=false;
@@ -238,6 +239,13 @@ function showStagePreview(data){
 function stageChanged(t){clearHold();showStagePreview(null);if(['inputs','settings'].includes(t.workflowStage))t.view='original';else if(t.result)t.view='result';preparation?.render();candidateReview?.render();renderCanvas();renderRunBar();persist();}
 function workflowAction(t=current()){
   const command=workflowCommand(t,t&&method(t),t?settings(t):{},!!t?.preparationReview&&t.preparationReview.key!==preparationKeyFor(t));
+  if(t?.methodId==='colmap3d'&&!hasColmap&&['confirm','retry'].includes(command.id)){
+    return {label:'检查 COLMAP',run:async()=>{
+      hasColmap=!!(await endpoints.system()).colmap;
+      renderRunBar();
+      toast(hasColmap?'已检测到 COLMAP，可以开始重建。':'未检测到 COLMAP，请先完成安装。');
+    }};
+  }
   if(command.id==='prepare')return preparation.action()||{label:'请检查准备状态',disabled:true};
   const actions={import:()=>$('file-input').click(),stage:()=>{t.workflowStage=command.next;stageChanged(t);},export:()=>$('save-button').click(),confirm:confirmCandidate,retry:()=>retryJob(command.runId),submit:()=>submit()};
   return {...command,run:actions[command.id]};
@@ -585,13 +593,14 @@ function renderRunBar() {
             ? preparationError || '素材检查通过'
             : t.preflight?.errors?.[0] || '添加素材后开始处理';
   status(msg, run?.status === 'failed');
-  $('save-button').disabled = !t.result?.data?.outputs?.length || !!candidateSpec(t);
+  const stale=candidateStale(t,settings(t));
+  $('save-button').disabled = !t.result?.data?.outputs?.length || !!candidateSpec(t) || stale;
   feedback?.update(t);
   workflow?.render(workspace.active);
   const action=workflowAction(t);
   $('process-button').textContent=action?.label||'检查当前阶段';$('process-button').disabled=!!action?.disabled;
   if(!active&&!t.submitting&&!t.checking){
-    const stageMessages={align:'观察参考、保留帧与实际配准结果。',crop:'检查有效区域与整数裁切。',inspect:candidateStale(t,settings(t))?'设置已改变，请重新生成候选。':'等待人工检查与确认。',result:'成品已就绪。'};
+    const stageMessages={align:'检查参考帧和对齐结果。',crop:'确认共同裁切范围。',inspect:stale?'设置已改变，请重新生成候选。':'等待人工确认。',result:stale?'当前显示上次成片。':'成品已就绪。'};
     if(t.workflowStage==='process'){
       const viewed=processRun(t),plan=processPlan(t.methodId,viewed,t);
       if(!ACTIVE.has(plan.status))status(plan.failed?viewed?.info?.error||plan.current:plan.awaitingReview?'候选已就绪，等待人工检查。':'处理已完成，等待查看结果。',plan.status==='failed');
@@ -789,8 +798,14 @@ function renderCanvas() {
   const editing=t.methodId==='develop';
   const resultItems=t.result?.snapshot?.items||[];
   const snapshotIndex=resultItems.findIndex(item=>item.assetId===t.items[t.selected]?.assetId);
-  const resultOriginal=kind==='image'&&resultItems.length
-    ? originalUrl(t,Math.max(0,snapshotIndex),2400,true) : '';
+  const prepared=t.result?.data?.preparation||t.result?.data?.focus_confirmation?.preparation;
+  const preparedReference=prepared?.review_id&&/^[a-f0-9]{16}$/.test(prepared.review_id)&&
+    !t.result?.snapshot?.confirmation?.rect;
+  const unmapped=['panorama','channel_align','registration'].includes(t.methodId)||
+    (!!t.result?.snapshot?.confirmation?.rect&&!preparedReference);
+  const resultOriginal=kind==='image'&&!unmapped
+    ? preparedReference ? `/outputs/${prepared.review_id}/crop_preview.png` : originalUrl(t,snapshotIndex,2400,true)
+    : '';
   const compareEdit=editing&&hasOriginal&&t.workflowStage!=='result';
   const canCompare=!!(compareEdit||resultOriginal);
   if ((t.view==='result'&&!hasResult)||(t.view==='compare'&&!canCompare)) t.view='original';
@@ -836,6 +851,7 @@ function renderCanvas() {
   for (const id of ['compare-line', 'compare-labels'])
     $(id).classList.toggle('hidden', !compare);
   $('compare-labels').lastElementChild.textContent=liveCompare?'当前调整':'处理结果';
+  $('compare-labels').firstElementChild.textContent=!liveCompare&&preparedReference?'对齐参考':'原图';
   $('result-video').classList.toggle('hidden', !media || kind !== 'video');
   $('result-html').classList.toggle('hidden', !media || kind !== 'html');
   document.querySelectorAll('[data-view]').forEach((b) => {
@@ -848,6 +864,7 @@ function renderCanvas() {
   $('compare-options').classList.toggle('hidden',!split);
   direction.setAttribute('aria-pressed',String(t.compareDirection==='horizontal'));
   direction.title=t.compareDirection==='horizontal'?'切换为左右分屏':'切换为上下分屏';
+  direction.setAttribute('aria-label',direction.title);
   $('compare-swap').title=t.compareDirection==='horizontal'?'交换上下':'交换左右';
   $('compare-swap').setAttribute('aria-label',$('compare-swap').title);
   const hold=$('hold-result');
@@ -859,7 +876,8 @@ function renderCanvas() {
     t.view === 'original'||(t.view==='compare'&&compareEdit)
       ? t.items[t.selected]?.name || '未添加素材'
       : `${t.result?.name || '处理结果'} · #${t.runs.find((r) => r.id === t.result?.runId)?.number || 1}`;
-  resultPanel.render(t, kind);selectionResult?.render(t);
+  const stale=candidateStale(t,settings(t));
+  resultPanel.render(t, kind, stale);selectionResult?.render(t);
   $('canvas-note').textContent =
     held?(view==='source'?'正在查看原图':'正在查看结果')
     : compare
@@ -874,7 +892,7 @@ function renderCanvas() {
   editor?.paintOverlay();
   if(showEdit)scheduleEditPreview(t,false);
   renderPhotoInformation();
-  $('save-button').disabled = !outputs.length || !!candidateSpec(t);
+  $('save-button').disabled = !outputs.length || !!candidateSpec(t) || stale;
   if(!['align','crop','inspect'].includes(t.workflowStage))showStagePreview(null);
   else if(stagePreview)showStagePreview(stagePreview);
   workflow?.render(workspace.active);candidateReview?.render();
@@ -1507,8 +1525,9 @@ function setup() {
       toast('已恢复默认布局');
     };
   $('save-button').onclick = () => {
-    if(!current()||candidateSpec(current()))return;
-    const out=exportOutput(current()?.result?.data,current()?.methodId);
+    const t=current();
+    if(!t||candidateSpec(t)||candidateStale(t,settings(t)))return;
+    const out=exportOutput(t.result?.data,t.methodId);
     if (out) {
       const a = document.createElement('a');
       a.href = out.url;
@@ -1554,6 +1573,7 @@ async function boot() {
       endpoints.system(),
       fetch('/api/scenes').then(r=>r.json()),
     ]);
+    hasColmap=!!system.colmap;
     workspace = await loadWorkspace(system.workspace_id, async saved => {
       const checks = new Map();
       for (const task of saved.tasks || []) {
@@ -1598,7 +1618,7 @@ async function boot() {
     $('review-close').onclick=()=>showStagePreview(null);
     selectionResult=new SelectionResult($('selection-result'),showStagePreview);
     candidateReview=new CandidateReview({current,settings,persist,toast,preview:showStagePreview});
-    workflow=new WorkflowShell({current,settings,method,catalog:()=>catalog,persist,navigate:activate,chooseMode:chooseProcessing,stageChanged,restoreRun:restoreJob,revealResults:()=>{panels.infoTab('results');panels.revealInformation(true);}});
+    workflow=new WorkflowShell({current,settings,method,catalog:()=>catalog,hasColmap:()=>hasColmap,persist,navigate:activate,chooseMode:chooseProcessing,stageChanged,restoreRun:restoreJob,revealResults:()=>{panels.infoTab('results');panels.revealInformation(true);}});
     panels.onFocusExit=()=>{if(current())current().focusViewing=false;workflow.render(workspace.active);persist();};
     preparation=setupPreparation({root:$('preparation-flow'),current,settings,method,persist,toast,updated:renderRunBar,preview:showStagePreview});
     setupModuleIcons();tabStrip=new TabStrip(activate);

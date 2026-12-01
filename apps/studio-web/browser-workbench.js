@@ -42,6 +42,9 @@ const byte = value => encoded[Math.round(clamp(value) * scale)];
 
 let photos = [], selected = null, mode = 'develop', view = 'original';
 let preview = null, merged = null, confirmed = false, busy = false, previewFrame = 0, dragging = null;
+const mergeResults = new Map();
+let leavingGuard = false;
+const warnBeforeLeaving = event => { event.preventDefault(); event.returnValue = ''; };
 
 function adjust(pixels, values) {
   if (!values.some(Boolean)) return;
@@ -102,6 +105,11 @@ function mergeIssue() {
 }
 
 function sync() {
+  if(leavingGuard!==Boolean(photos.length)){
+    leavingGuard=Boolean(photos.length);
+    if(leavingGuard)addEventListener('beforeunload',warnBeforeLeaving);
+    else removeEventListener('beforeunload',warnBeforeLeaving);
+  }
   const develop = mode === 'develop';
   const result = !!selected && (develop || !!merged);
   const ready = !!selected && (develop || confirmed);
@@ -114,7 +122,8 @@ function sync() {
   byId('tool-title').textContent = modes[mode].title;
   byId('merge').hidden = develop;
   const issue = develop ? '' : mergeIssue();
-  byId('merge-rule').textContent = develop ? '' : issue || `${modes[mode].detail} 使用同尺寸、已对齐的照片。`;
+  byId('merge-rule').textContent = develop ? '' : confirmed ? '合成已确认。导出为原尺寸照片。' :
+    merged ? '拖动分界线检查合成，再确认结果。' : issue || `${modes[mode].detail} 使用同尺寸、已对齐的照片。`;
   process.hidden = !!merged;
   process.disabled = busy || !!issue;
   confirm.hidden = !merged || confirmed;
@@ -167,6 +176,7 @@ function render() {
 }
 
 function invalidate() {
+  mergeResults.clear();
   merged = null;
   confirmed = false;
   view = mode === 'develop' ? 'compare' : 'original';
@@ -189,7 +199,7 @@ async function selectPhoto(photo) {
   picture.style.setProperty('--ratio', original.width / original.height);
   picture.style.setProperty('--preview-width', `${original.width}px`);
   sliders.forEach((input, index) => { input.value = values[index]; });
-  if (merged) editedContext.putImageData(merged, 0, 0);
+  if (merged&&mode!=='develop') editedContext.putImageData(merged, 0, 0);
   else render();
   sync();
 }
@@ -292,6 +302,7 @@ async function generatePreview() {
   try {
     await mergeInto(canvas, original.width, original.height);
     merged = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    mergeResults.set(mode,{preview:merged,confirmed:false});
     editedContext.putImageData(merged, 0, 0);
     view = 'compare';
     notice('预览已生成。检查对比，再确认结果。');
@@ -396,7 +407,10 @@ byId('remove').addEventListener('click', () => {
 tools.forEach(button => button.addEventListener('click', () => {
   if (mode === button.dataset.tool) return;
   mode = button.dataset.tool;
-  invalidate();
+  const cached=mergeResults.get(mode);
+  merged=cached?.preview||null;confirmed=!!cached?.confirmed;
+  view=confirmed?'result':merged||mode==='develop'?'compare':'original';
+  if(merged)editedContext.putImageData(merged,0,0);
   notice();
   render();
   sync();
@@ -406,7 +420,10 @@ controls.addEventListener('input', render);
 split.addEventListener('input', syncSplit);
 byId('reset').addEventListener('click', () => { sliders.forEach(input => { input.value = 0; }); render(); });
 process.addEventListener('click', generatePreview);
-confirm.addEventListener('click', () => { confirmed = true; view = 'result'; sync(); save.focus(); notice('已确认，可以导出。'); });
+confirm.addEventListener('click', () => {
+  confirmed=true;mergeResults.set(mode,{preview:merged,confirmed:true});
+  view='result';sync();save.focus();notice('已确认，可以导出。');
+});
 save.addEventListener('click', exportPhoto);
 
 function moveSplit(event) {

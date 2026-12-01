@@ -52,7 +52,8 @@ test('changed parameters require a fresh candidate but preserve old final export
   const changed={...settings,max_edge:3200};assert.ok(candidateStale(t,changed));
   assert.equal(workflowCommand(t,method,changed).next,'settings');
   t.workflowStage='result';t.result.snapshot.workflowConfirmation=true;
-  assert.equal(workflowCommand(t,method,changed,true).id,'export');
+  assert.equal(workflowCommand(t,method,changed,true).next,'settings');
+  assert.equal(workflowCommand(t,method,settings).id,'export');
   assert.equal(candidateSpec(t),null);
 });
 test('display changes preserve a candidate while input order invalidates it',()=>{

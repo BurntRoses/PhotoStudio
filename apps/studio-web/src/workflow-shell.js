@@ -5,16 +5,20 @@ import {mountProcessingCatalog,mountStageNavigation} from './vendor/prescription
 import {ProcessView} from './process-view.js';
 
 export class WorkflowShell {
-  constructor({current,method,settings,catalog,persist,navigate,chooseMode,stageChanged,revealResults,restoreRun}){
-    Object.assign(this,{current,method,settings,catalog,persist,navigate,chooseMode,stageChanged,revealResults});
+  constructor({current,method,settings,catalog,hasColmap,persist,navigate,chooseMode,stageChanged,revealResults,restoreRun}){
+    Object.assign(this,{current,method,settings,catalog,hasColmap,persist,navigate,chooseMode,stageChanged,revealResults});
     this.processView=new ProcessView({current,method,settings,stageChanged,restoreRun});
     this.catalogComponent=mountProcessingCatalog($('processing-catalog'));
     $('dock-right').prepend($('workflow-check'));
     this.stageComponent=mountStageNavigation($('workflow-stages'),stage=>{
       const t=current();if(!t)return;t.workflowStage=stage;stageChanged(t);this.render();persist();
     });
-    // A single command and progress area lives beside the stage decisions.
-    $('inspector').append(document.querySelector('.run-bar'));
+    const compact=matchMedia('(max-width: 860px)'), navigation=$('workflow-stages'), commands=document.querySelector('.run-bar');
+    const placeWorkflow=()=>{
+      if(compact.matches)$('compact-workflow').append(navigation,commands);
+      else{$('workflow-check').prepend(navigation);$('inspector').append(commands);}
+    };
+    placeWorkflow();compact.addEventListener('change',placeWorkflow);
     document.querySelector('#tab-settings .processing-options').append($('scene-process'));
     $('workflow-method').onclick=()=>this.open({source:current()});
     $('workflow-focus').onclick=()=>this.focus(!current()?.focusViewing);
@@ -35,7 +39,7 @@ export class WorkflowShell {
     $('processing-source').textContent=this.context?.continuation?'使用当前成品开启下一项处理，保留原任务与来源。':this.context?.source?`使用「${this.context.source.name}」的原素材开启新任务。`:this.context?.ids?.length?`已选 ${this.context.ids.length} 张原素材。`:'选择处理后导入对应照片。';
     $('processing-advanced-label').classList.toggle('hidden',!this.context?.source||!!this.context?.continuation);
     const groups=MODULE_GROUPS.map(group=>({name:group.name,items:catalog.filter(m=>group.ids.includes(m.id)&&(!this.context?.continuation||m.min===1)&&`${m.title} ${m.subtitle} ${m.id} ${m.search||''}`.toLowerCase().includes(query)).map(m=>({
-      id:m.id,icon:moduleIcon(m.id),title:m.title,description:m.preparation?.steps?.[0]||m.subtitle||'',min:m.min||1,output:outputType(m.id),
+      id:m.id,icon:moduleIcon(m.id),title:m.title,description:m.id==='colmap3d'&&!this.hasColmap()?'未检测到 COLMAP，可先检查视角':m.preparation?.steps?.[0]||m.subtitle||'',min:m.min||1,output:outputType(m.id),
     }))})).filter(group=>group.items.length);
     this.catalogComponent.render(groups);
   }
@@ -63,7 +67,8 @@ export class WorkflowShell {
     const processHeading=running?'正在处理':finished?(candidateSpec(t)?'候选已就绪':'处理完成'):['failed','cancelled','interrupted'].includes(run?.status)?'处理未完成':'处理过程';
     const copy={inputs:['检查输入素材',t.preflight?.errors?.[0]||t.preflight?.warnings?.[0]||'检查参与照片、顺序与拍摄条件。'],align:['检查对齐','检查叠加效果、参考帧与保留帧。'],crop:['确认有效裁切','调整裁切框后检查预览。'],settings:[t.methodId==='develop'?'调整照片':'设置当前处理',''],process:[processHeading,''],inspect:['观察候选与诊断',''],result:['结果与导出','']}[stage];
     $('workflow-check-title').textContent=copy[0];$('workflow-check-copy').textContent=copy[1];
-    const stale=candidateStale(t,this.settings(t));$('workflow-version').classList.toggle('hidden',!stale||!['inspect','result'].includes(stage));$('workflow-version').textContent='参数已修改，当前显示上一版本。';
+    const stale=candidateStale(t,this.settings(t));$('workflow-version').classList.toggle('hidden',!stale||stage!=='inspect');$('workflow-version').textContent='素材或设置已改变，当前显示上一版本。';
+    $('colmap-requirement').classList.toggle('hidden',t.methodId!=='colmap3d'||this.hasColmap()||stage==='result');
     const m=this.method(t),included=t.items.filter(i=>i.included!==false).length;
     $('workflow-inputs').classList.toggle('hidden',stage!=='inputs');$('workflow-inputs').textContent=`${included} / ${t.items.length} 张参与处理 · 至少 ${m?.min||1} 张\n${m?.preparation?.steps?.[0]||''}`;
     this.processView.render(t,stage);

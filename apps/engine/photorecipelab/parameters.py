@@ -136,9 +136,9 @@ PARAMETERS: dict[str, list[dict]] = {
             {'value':'auto','label':'自动判断相机和焦距（推荐）'},
             {'value':'shared','label':'同一镜头/焦距，共享内参'},
             {'value':'independent','label':'每张独立估计（混合相机）'}]},
-        {'key':'colmap_dense','label':'CPU 稠密点云预览','type':'select','default':'off','choices':[
-            {'value':'off','label':'仅稀疏重建'},{'value':'on','label':'追加多视角稠密预览'}],
-         'help':'从已解相机计算双目深度，核对左右匹配和第三视角后输出彩色点云。稀疏模型同时保留。'},
+        {'key':'colmap_dense','label':'重建成品','type':'select','default':'off','choices':[
+            {'value':'off','label':'稀疏点云和相机位姿'},{'value':'on','label':'稠密点云与闭合网格'}],
+         'help':'尝试从多视角深度拟合表面。网格通过闭合和覆盖检查后才导出；观测不足时保留点云。'},
         {'key':'colmap_dense_edge','label':'稠密预览边长','type':'number','default':960,'min':480,'max':1600,'step':80,
          'depends_on':{'key':'colmap_dense','value':'on','reason':'开启稠密预览后可调整。'},
          'help':'稠密匹配使用的图像最大边长。较大尺寸保留更多细节，并增加CPU时间和内存用量。'},

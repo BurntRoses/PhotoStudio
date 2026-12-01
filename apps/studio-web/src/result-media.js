@@ -3,7 +3,7 @@ export function resultMedia(data, methodId, viewerName) {
   if(data?.selection_confirmation)return {kind:'selection'};
   const outputs=data?.outputs||[],name=o=>o.name||'',role=r=>outputs.find(o=>o.role===r);
   const selected=methodId==='colmap3d'&&outputs.find(o=>name(o)===viewerName&&/\.html$/i.test(name(o)));
-  const html=selected||role('interactive')||outputs.find(o=>/viewer\.html$/i.test(name(o)))||outputs.find(o=>/\.html$/i.test(name(o)));
+  const html=selected||role('interactive')||outputs.find(o=>name(o)==='viewer_mesh_3d.html')||outputs.find(o=>/viewer\.html$/i.test(name(o)))||outputs.find(o=>/\.html$/i.test(name(o)));
   const video=role('video')||outputs.find(o=>/\.mp4$/i.test(name(o)));
   const photos=outputs.filter(o=>/\.(png|jpe?g|webp)$/i.test(name(o)));
   const image=photos.find(o=>o.role==='primary')||photos.find(o=>/^(result|display_preview|fusion|focus_stack|denoised|panorama|rgb_aligned|moon_stack|local_contrast|deblurred|timeslice|time_gradient|motion_composite)\./i.test(name(o)))||photos.find(o=>/candidate\./i.test(name(o)))||photos.find(o=>/^(hdr_preview|video_contact_sheet|reconstruction_contact_sheet|selection_contact_sheet|contact_sheet|after_overlay)\./i.test(name(o)))||photos.find(o=>o.role!=='diagnostic'&&!/(reference|map|mask|coverage|support|heat|difference|gain|source|confidence|rejection)/i.test(name(o)))||photos[0];

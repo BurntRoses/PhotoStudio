@@ -4,9 +4,11 @@ PhotoStudio 是一款本地摄影工作台，适合把同一场景的多张原�
 
 ## 下载与运行
 
-**[在线 Intro](https://burntroses.github.io/PhotoStudio/)** · **[浏览器工作台](https://burntroses.github.io/PhotoStudio/photo.html)** · [桌面版指南](docs/operations/DESKTOP.md) · [English](README.en.md)
+**[在线 Intro](https://burntroses.github.io/PhotoStudio/)** · **[浏览器工作台](https://burntroses.github.io/PhotoStudio/photo.html)** · **[下载桌面版](https://github.com/BurntRoses/PhotoStudio/releases/latest)** · [English](README.en.md)
 
-浏览器工作台支持照片调整、平均堆栈、星轨合成和原尺寸导出，页面内可下载离线版。自动对齐、焦点堆栈、全景与三维重建请使用桌面版。
+[macOS · Apple 芯片](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-macOS-arm64.dmg) · [Windows · x64](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-Windows-x64-Setup.exe) · [离线 HTML](https://burntroses.github.io/PhotoStudio/PhotoStudio-Browser.html) · [安装指南](docs/operations/DESKTOP.md)
+
+浏览器版可调照片、做平均堆栈和星轨，并按原尺寸导出。桌面版支持自动对齐、焦点堆栈、全景与三维重建。
 
 ## 操作示例
 

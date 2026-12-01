@@ -1,4 +1,5 @@
 import { runTool } from './tool-state.js';
+import { freshRecipe } from './edit-state.js';
 
 // One catalog binds the existing engine checkpoints to navigation and commands.
 const spec = (key, endpoint, receipt, title, options={}) => ({key, endpoint, receipt, title, ...options});
@@ -50,7 +51,10 @@ export function workflowKey(task, settings) {
   return JSON.stringify([task.methodId,task.items.filter(i=>i.included!==false).map(i=>[i.assetId,i.calibrationRole||'auto']),copy,task.preparationReview?.state?.prepared_batch_id||null,task.skyMask||null]);
 }
 export function candidateStale(task, settings) {
-  return !!(task.result?.snapshot?.workflowKey&&task.result.snapshot.workflowKey!==workflowKey(task,settings));
+  const snapshot=task.result?.snapshot;
+  return !!(snapshot?.workflowKey&&snapshot.workflowKey!==workflowKey(task,settings))||
+    (task.methodId==='develop'&&!!snapshot?.settings?.edit_recipe&&
+      JSON.stringify(snapshot.settings.edit_recipe)!==JSON.stringify(task.edit?.recipe||freshRecipe()));
 }
 export function outputType(methodId) {
   return methodId==='colmap3d'?'三维点云':methodId==='spin360'?'旋转序列':['timelapse','deflicker'].includes(methodId)?'视频':['frame_select','photo_cull'].includes(methodId)?'保留照片':'照片';
@@ -165,7 +169,8 @@ export function workflowCommand(task, method, settings, preparationStale=false) 
     if(stage==='crop'&&r.state.stage==='approved')return go('settings','继续检查参数');
     return {id:'prepare'};
   }
-  if(stage==='result'&&task.result&&!candidateSpec(task))return {id:'export',label:`导出${outputType(task.methodId)}`};
+  if(stage==='result'&&task.result&&!candidateSpec(task))return candidateStale(task,settings)||preparationStale
+    ? go('settings','重新检查当前设置') : {id:'export',label:`导出${outputType(task.methodId)}`};
   if(stage==='inspect'&&task.result){
     const s=candidateSpec(task);
     if(!s)return go('result','查看成品与导出');

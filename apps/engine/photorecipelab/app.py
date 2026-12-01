@@ -2058,6 +2058,8 @@ def confirm_reconstruction(job:str,req:ReconstructionStartRequest):
     if item['status']!='finished' or item['method']!='colmap3d':raise HTTPException(409,'请先完成三维准备预览并检查视角及相机信息')
     receipt=item.get('result',{}).get('reconstruction_preparation')
     if receipt is None:raise HTTPException(409,'此任务没有冻结三维视角，请重新预览')
+    if not colmap_binary():
+        raise HTTPException(409,'请先安装 COLMAP，再检查运行环境。已确认的视角会保留。')
     from .reconstruction_preparation import reviewed
     try:reviewed(OUTPUTS/job,receipt,req.keep_frames)
     except (ValueError,OSError,KeyError) as exc:raise HTTPException(409,str(exc)) from exc

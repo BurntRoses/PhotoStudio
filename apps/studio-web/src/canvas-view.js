@@ -36,11 +36,22 @@ export function createCanvasView({ current, commit, curvePaint }) {
     $('compare-labels').classList.toggle('swapped',swap);$('compare-labels').classList.toggle('horizontal',horizontal);
   }
   function displayImage() {
-    return $(mode==='result'?'result-image':'base-image');
+    return $(mode==='result'||mode==='compare'&&!$('result-image').classList.contains('hidden')?'result-image':'base-image');
+  }
+  function checkComparison() {
+    const stage=$('image-stage');
+    if(mode!=='compare'){stage.removeAttribute('data-comparison');return;}
+    const before=$('base-image'),after=$('result-image').classList.contains('hidden')?$('edit-image'):$('result-image');
+    if(!before.naturalWidth||!after.naturalWidth){stage.dataset.comparison='loading';return;}
+    const mismatch=Math.abs(before.naturalWidth*after.naturalHeight-after.naturalWidth*before.naturalHeight)>
+      Math.max(before.naturalWidth,before.naturalHeight,after.naturalWidth,after.naturalHeight)*2;
+    stage.dataset.comparison=mismatch?'unmatched':'ready';
+    if(mismatch)$('canvas-note').textContent='画幅不同，请分别查看原图和结果';
   }
   function updateViewport() {
     const t = current();
     if (!t) return;
+    checkComparison();
     const image = displayImage(),
       rect = $('viewer').getBoundingClientRect();
     if (!image.naturalWidth || !rect.width || !rect.height) return;
@@ -131,7 +142,7 @@ export function createCanvasView({ current, commit, curvePaint }) {
     });
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    $('histogram-caption').textContent = mode==='result'?'结果':edited?'当前调整':'原图';
+    $('histogram-caption').textContent = image.id==='result-image'?'结果':edited?'当前调整':'原图';
     $('histogram-channels').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.channel===channel)));
     $('histogram-clipping').textContent=`阴影 ${count?(shadows/count*100).toFixed(1):0}% · 高光 ${count?(highlights/count*100).toFixed(1):0}%`;
     curvePaint();

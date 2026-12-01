@@ -375,7 +375,7 @@ def read_dense_cloud(path):
     return np.column_stack([records['xyz'],records['rgb']])
 
 
-def reconstruct_dense(model_folder, images_folder, destination, max_edge=960, log=lambda message:None):
+def reconstruct_dense(model_folder, images_folder, destination, max_edge=960, log=lambda message:None, *, surface_builder=None):
     """Write a measured dense preview or a reasoned sparse-only result report."""
     if type(max_edge) is not int or not 480 <= max_edge <= 1600:
         raise ValueError('CPU 稠密预览边长须为480–1600像素')
@@ -425,7 +425,7 @@ def reconstruct_dense(model_folder, images_folder, destination, max_edge=960, lo
                 view['partner']=partner;views[reference]=view;record.update(view['statistics'],status='computed')
             except (DenseUnsupported,cv2.error) as exc:record.update(status='skipped',reason=str(exc)[:400])
             report['pairs'].append(record)
-        cache.clear();clouds=[];colors=[];weights=[];errors=[];tested=0
+        cache.clear();clouds=[];colors=[];weights=[];errors=[];normals=[];surface_cameras=[];tested=0
         spatial=sparse_support_index(model)
         report['reliable_sparse_support_points']=spatial['points']
         for reference,view in views.items():
@@ -440,6 +440,12 @@ def reconstruct_dense(model_folder, images_folder, destination, max_edge=960, lo
                 if pair['reference']==reference:
                     pair.update(tested_candidate_samples=len(world),spatially_supported_samples=int(bounded.sum()),independent_accepted_samples=int(accepted.sum()))
             clouds.append(world[accepted]);colors.append(color[accepted]);weights.append(support[accepted]);errors.append(error[accepted])
+            if surface_builder:
+                from .surface_mesh import depth_normals
+                direction=depth_normals(view,coords[0][accepted],coords[1][accepted])
+                normals.append(direction)
+                if np.count_nonzero(np.linalg.norm(direction,axis=1)>.9)>=100:
+                    surface_cameras.append(-view['translation'] @ view['rotation'])
         report.update(computed_reference_views=len(views),tested_samples=tested,
                       three_view_consistent_samples=sum(len(cloud) for cloud in clouds))
         if views:
@@ -464,6 +470,14 @@ def reconstruct_dense(model_folder, images_folder, destination, max_edge=960, lo
                           median_independent_relative_depth_error=float(np.median(error[selected])),
                           output_file='dense_cloud.ply')
             outputs.insert(0,'dense_cloud.ply')
+            if surface_builder:
+                from .surface_mesh import build_surface
+                log('以多视角深度拟合表面')
+                report['surface']=build_surface(destination/'surface_mesh.ply',cloud,np.concatenate(normals)[selected],
+                                                color,surface_cameras,surface_builder)
+                if report['surface']['status']=='completed':
+                    report['surface_generated']=True
+                    outputs.insert(0,'surface_mesh.ply')
     except DenseUnsupported as exc:report.update(status='unsupported',reason=str(exc))
     except cv2.error as exc:report.update(status='failed',reason=str(exc)[:600])
     (destination/'dense_reconstruction_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
