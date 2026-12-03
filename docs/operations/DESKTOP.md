@@ -7,6 +7,18 @@
 - **[macOS（Apple 芯片）](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-macOS-arm64.dmg)**：打开 DMG，把 PhotoStudio 拖入「应用程序」。构建未做 Apple 公证。
 - **[Windows（x64）](https://github.com/BurntRoses/PhotoStudio/releases/latest/download/PhotoStudio-Windows-x64-Setup.exe)**：运行安装程序，从「开始」菜单打开。需要 Microsoft Edge WebView2 Runtime。
 
+## macOS 首次打开
+
+桌面构建未经过 Apple 公证，macOS 可能显示「无法验证开发者」或「已损坏，无法打开」。确认安装包来自官方 Release，并将 PhotoStudio 放入「应用程序」。先尝试打开，再到「系统设置 → 隐私与安全性」选择「仍要打开」（如可用）。
+
+若没有该选项且已确认安装包来源可信，可打开「终端」执行：
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/PhotoStudio.app"
+```
+
+此命令仅移除指定应用的下载隔离属性，不关闭全局安全保护。若仍提示损坏，重新下载官方安装包；不要绕过明确的恶意软件警告。[Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
 ## 三维重建
 
 macOS 可用 `brew install colmap` 安装。Windows 从 [COLMAP Releases](https://github.com/colmap/colmap/releases) 安装，并把可执行文件所在目录加入 PATH 后重启 PhotoStudio。也可用环境变量 `PRL_COLMAP` 指定可执行文件。
